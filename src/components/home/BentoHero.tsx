@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ClientLogos } from "../ClientLogos";
 import { PillLink } from "../ui";
 import { ON_GOLD_BUTTON, StickerFrame } from "../bento";
+import { ScrollNumber } from "../MotionCraft";
 import { APPLY_HREF, HERO, HERO_BENTO, LOGOS_LABEL } from "../../lib/home";
 import { HomeStickScene } from "../HomeStickScenes";
 
@@ -62,7 +63,7 @@ export function BentoHero() {
           >
             <h1 className="max-w-[19ch] text-[length:clamp(2rem,3.7vw,3.5rem)] leading-[1.16] tracking-[-0.045em] text-midnight">
               {HERO.headlineLead}{" "}
-              <span className="rounded-[0.5rem] bg-white px-[0.18em] py-[0.02em] [-webkit-box-decoration-break:clone] [box-decoration-break:clone]">
+              <span className="gc-pill-reveal rounded-[0.5rem] bg-white px-[0.18em] py-[0.02em] [-webkit-box-decoration-break:clone] [box-decoration-break:clone]">
                 {HERO.headlineMark}
               </span>{" "}
               {HERO.headlineTail}
@@ -106,36 +107,37 @@ export function BentoHero() {
               loading="eager"
               fetchPriority="high"
               decoding="async"
-              className="absolute inset-0 h-full w-full object-cover object-[60%_center]"
+              data-parallax="26"
+              className="absolute inset-0 h-full w-full scale-[1.08] object-cover object-[60%_center]"
             />
 
             <StickerFrame i={2} className="left-[6%] top-[7%] rotate-[-7deg] lg:left-[42%] lg:top-[30%]">
-              <span className="flex flex-col items-start gap-2 rounded-[1.4rem] bg-gold-soft px-4 py-3 font-display text-lg font-extrabold tracking-[-0.03em] text-midnight shadow-[0_18px_40px_-18px_rgba(26,26,36,0.6)] lg:px-6 lg:py-5 lg:text-2xl">
+              <span data-parallax="-18" className="flex flex-col items-start gap-2 rounded-[1.4rem] bg-gold-soft px-4 py-3 font-display text-lg font-extrabold tracking-[-0.03em] text-midnight shadow-[0_18px_40px_-18px_rgba(26,26,36,0.6)] lg:px-6 lg:py-5 lg:text-2xl">
                 <DocIcon />
                 {s.documents}
               </span>
             </StickerFrame>
 
             <StickerFrame i={3} className="right-[5%] top-[8%] rotate-[12deg] lg:top-[44%]">
-              <span className="grid h-28 w-28 place-items-center rounded-full bg-white p-2 text-center font-display text-[10px] font-extrabold uppercase leading-tight tracking-[0.04em] text-midnight shadow-[0_18px_40px_-18px_rgba(26,26,36,0.6)] lg:h-32 lg:w-32 lg:text-[12px]">
+              <span data-parallax="-26" className="grid h-28 w-28 place-items-center rounded-full bg-white p-2 text-center font-display text-[10px] font-extrabold uppercase leading-tight tracking-[0.04em] text-midnight shadow-[0_18px_40px_-18px_rgba(26,26,36,0.6)] lg:h-32 lg:w-32 lg:text-[12px]">
                 {s.place}
               </span>
             </StickerFrame>
 
             <StickerFrame i={4} className="bottom-[7%] left-[6%] rotate-[-9deg] lg:bottom-[10%] lg:left-[8%]">
-              <span className="grid h-24 w-24 place-items-center rounded-full bg-midnight p-3 text-center font-display text-lg font-extrabold leading-tight tracking-[-0.03em] text-gold-soft shadow-[0_18px_40px_-18px_rgba(26,26,36,0.8)] lg:h-40 lg:w-40 lg:text-3xl">
+              <span data-parallax="18" className="grid h-24 w-24 place-items-center rounded-full bg-midnight p-3 text-center font-display text-lg font-extrabold leading-tight tracking-[-0.03em] text-gold-soft shadow-[0_18px_40px_-18px_rgba(26,26,36,0.8)] lg:h-40 lg:w-40 lg:text-3xl">
                 {s.privateAi}
               </span>
             </StickerFrame>
 
             <StickerFrame i={5} className="bottom-[10%] right-[5%] rotate-[-6deg] lg:bottom-[25%] lg:left-[36%] lg:right-auto">
-              <span className="block max-w-[11rem] rounded-2xl bg-white px-4 py-3 font-display text-sm font-extrabold leading-snug tracking-[-0.02em] text-midnight shadow-[0_18px_40px_-18px_rgba(26,26,36,0.6)] sm:max-w-none lg:px-6 lg:py-4 lg:text-xl">
+              <span data-parallax="-14" className="block max-w-[11rem] rounded-2xl bg-white px-4 py-3 font-display text-sm font-extrabold leading-snug tracking-[-0.02em] text-midnight shadow-[0_18px_40px_-18px_rgba(26,26,36,0.6)] sm:max-w-none lg:px-6 lg:py-4 lg:text-xl">
                 {s.data}
               </span>
             </StickerFrame>
 
             <StickerFrame i={6} className="bottom-[4%] right-[6%] hidden rotate-[14deg] lg:block">
-              <span className="relative grid h-36 w-40 place-items-center">
+              <span data-parallax="24" className="relative grid h-36 w-40 place-items-center">
                 <svg viewBox="0 0 100 90" className="absolute inset-0 h-full w-full" aria-hidden="true">
                   <path d="M50 10 L90 80 L10 80 Z" fill="var(--color-gold-soft)" stroke="var(--color-gold-soft)" strokeWidth="16" strokeLinejoin="round" />
                 </svg>
@@ -146,11 +148,13 @@ export function BentoHero() {
 
           {/* ---- The proof card: dashed, under the headline. ---- */}
           <div
-            className="gc-hero-rise flex flex-col justify-between gap-6 rounded-[2rem] border-2 border-dashed border-midnight/25 p-7 md:p-9 lg:col-span-5 lg:col-start-1 lg:row-start-2"
+            className="gc-hero-rise gc-spot flex flex-col justify-between gap-6 rounded-[2rem] border-2 border-dashed border-midnight/25 p-7 md:p-9 lg:col-span-5 lg:col-start-1 lg:row-start-2"
             style={{ "--i": 2 } as CSSProperties}
           >
             <div>
-              <p className="font-display text-6xl font-extrabold leading-none tracking-[-0.05em] text-midnight md:text-7xl">{p.figure}</p>
+              <p className="font-display text-6xl font-extrabold leading-none tracking-[-0.05em] text-midnight md:text-7xl">
+                {/^\d+$/.test(p.figure) ? <ScrollNumber target={Number(p.figure)} duration={560} /> : p.figure}
+              </p>
               <p className="mt-2 font-display text-xl font-extrabold tracking-[-0.03em] text-midnight md:text-2xl">{p.label}</p>
             </div>
             <ul className="flex">

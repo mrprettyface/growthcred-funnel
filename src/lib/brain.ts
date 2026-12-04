@@ -203,6 +203,7 @@ export async function sendBrainEmail(
   try {
     const res = await fetch(`${base}/functions/v1/brain-send`, {
       method: "POST",
+      signal: AbortSignal.timeout(15_000),
       headers: {
         "Content-Type": "application/json",
         Authorization: `Bearer ${key}`,

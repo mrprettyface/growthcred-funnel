@@ -2,6 +2,7 @@ import { Suspense, lazy, useEffect, useMemo, useState, type ReactNode } from "re
 import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { OrderContext, loadOrder, saveOrder, clearOrder, useOrder, type Order } from "./lib/order";
 import { Layout } from "./components/Layout";
+import { MotionField } from "./components/MotionCraft";
 import { ExperienceBoundary } from "./components/webinar/ExperienceBoundary";
 
 /* Split out of the main bundle: each is needed by one or two routes, and every
@@ -38,6 +39,8 @@ const ThankYouPage = lazy(() => import("./pages/ThankYou"));
 const CallPage = lazy(() => import("./pages/Call"));
 
 const ContactPage = lazy(() => import("./pages/Contact"));
+/** Buyer FAQ hub: plain answers to real owner questions. */
+const FaqPage = lazy(() => import("./pages/FaqPage"));
 /** The AI Implementation Guide, and the site-wide card that offers it. */
 const GuidePage = lazy(() => import("./pages/Guide"));
 const GuideOffer = lazy(() => import("./components/GuideOffer").then((m) => ({ default: m.GuideOffer })));
@@ -137,6 +140,7 @@ export default function App() {
     <OrderContext.Provider value={value}>
       <>
         <Metadata />
+        <MotionField />
         <ScrollToTop />
         <Suspense fallback={<LegalLoading />}><Routes>
           {/* Funnel */}
@@ -161,7 +165,7 @@ export default function App() {
           <Route
             path="/playbook"
             element={
-              <Layout>
+              <Layout tone="light">
                 <Suspense fallback={<WebinarLoading />}>
                   <PlaybookPage />
                 </Suspense>
@@ -222,7 +226,7 @@ export default function App() {
           />
           <Route path="/jcci" element={<Navigate to="/toolkit" replace />} />
           <Route path="/intensive" element={<Navigate to="/call" replace />} />
-          <Route path="/ai-implementation-guide" element={<Layout><GuidePage /></Layout>} />
+          <Route path="/ai-implementation-guide" element={<Layout tone="light"><GuidePage /></Layout>} />
           <Route path="/webinar-plain" element={<Navigate to="/webinar" replace />} />
           {/* THE LANDING PAGE — repositioned.
               / now sells the high-ticket strategy call (src/pages/Home.tsx).
@@ -319,13 +323,14 @@ export default function App() {
           />
 
           {/* Backend offer */}
-          <Route path="/call" element={<Layout><CallPage /></Layout>} />
+          <Route path="/call" element={<Layout tone="light"><CallPage /></Layout>} />
           <Route path="/agency" element={<Navigate to="/ai-automation-south-africa" replace />} />
           <Route path="/tools/content-compass" element={<Navigate to="/resources" replace />} />
 
           {/* Front door for anything that is not a funnel step. Deliberately
               out of the header nav: the header sells, the footer serves. */}
-          <Route path="/contact" element={<Layout><ContactPage /></Layout>} />
+          <Route path="/contact" element={<Layout tone="light"><ContactPage /></Layout>} />
+          <Route path="/faq" element={<Layout tone="light"><Suspense fallback={<LegalLoading />}><FaqPage /></Suspense></Layout>} />
 
           {/* The Business Brain builder. Full-screen on purpose — it runs
               live, in the room, on phones, so nothing else competes. */}
@@ -334,18 +339,18 @@ export default function App() {
           {/* Legal */}
           <Route
             path="/terms"
-            element={<Layout><Suspense fallback={<LegalLoading />}><Terms /></Suspense></Layout>}
+            element={<Layout tone="light"><Suspense fallback={<LegalLoading />}><Terms /></Suspense></Layout>}
           />
           <Route
             path="/privacy"
-            element={<Layout><Suspense fallback={<LegalLoading />}><Privacy /></Suspense></Layout>}
+            element={<Layout tone="light"><Suspense fallback={<LegalLoading />}><Privacy /></Suspense></Layout>}
           />
           <Route
             path="/refunds"
-            element={<Layout><Suspense fallback={<LegalLoading />}><Refunds /></Suspense></Layout>}
+            element={<Layout tone="light"><Suspense fallback={<LegalLoading />}><Refunds /></Suspense></Layout>}
           />
 
-          <Route path="*" element={<Layout><SearchRoute /></Layout>} />
+          <Route path="*" element={<Layout tone="light"><SearchRoute /></Layout>} />
         </Routes></Suspense>
         <Suspense fallback={null}>
           <GuideOffer />

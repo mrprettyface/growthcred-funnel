@@ -49,6 +49,7 @@ export function ArticleFigure({
   idSuffix = name,
   motion = false,
   slot = "figure",
+  className = "my-6 rounded-2xl border border-midnight/10 bg-white",
 }: {
   name: ArtName;
   alt: string;
@@ -58,11 +59,12 @@ export function ArticleFigure({
    *  values ("pointer", "bubble", "ring") all mean draw-in now. */
   motion?: boolean | "pointer" | "bubble" | "ring";
   slot?: string;
+  className?: string;
 }) {
   const captionId = `art-${idSuffix}`;
   return (
-    <figure data-slot={slot} className="my-6 overflow-hidden rounded-2xl border border-midnight/10 bg-white">
-      <div className="bg-paper px-4 py-5 md:py-7">
+    <figure data-slot={slot} className={`overflow-hidden ${className}`}>
+      <div className="flex flex-1 items-center justify-center bg-paper px-4 py-5 md:py-7">
         <svg
           viewBox="0 0 200 150"
           role="img"

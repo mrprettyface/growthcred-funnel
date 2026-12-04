@@ -95,6 +95,7 @@ type ResendResult = { id: string } | null;
 
 async function sendEmail(payload: {
   to: string;
+  replyTo?: string;
   subject: string;
   html: string;
   text: string;
@@ -102,13 +103,14 @@ async function sendEmail(payload: {
   if (!RESEND_API_KEY) return null;
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
+    signal: AbortSignal.timeout(15_000),
     headers: {
       Authorization: `Bearer ${RESEND_API_KEY}`,
       "Content-Type": "application/json",
     },
     body: JSON.stringify({
       from: EMAIL_FROM,
-      reply_to: NOTIFY_TO,
+      reply_to: payload.replyTo ?? NOTIFY_TO,
       to: [payload.to],
       subject: payload.subject,
       html: payload.html,
@@ -123,14 +125,30 @@ async function sendEmail(payload: {
   return body.id ? (body as { id: string }) : null;
 }
 
-function ackEmail(name: string, email: string, message: string, receivedAt: string) {
+function ackEmail(name: string, _email: string, message: string, receivedAt: string, source: string) {
   const first = escapeHtml(firstName(name));
-  const subject = `We got your message, ${firstName(name)} — here's what happens next`;
+  const rawFirst = firstName(name);
+  const subject =
+    source === "corporate_enquiry"
+      ? `We got your corporate training request, ${rawFirst}`
+      : source === "call_application"
+        ? `We got your application, ${rawFirst} — we'll talk today`
+        : source === "margin_check"
+          ? `We got your margin check request, ${rawFirst}`
+          : `We got your message, ${rawFirst} — here's what happens next`;
+  const leadLine =
+    source === "corporate_enquiry"
+      ? `Thanks for sending your corporate AI training enquiry on ${receivedAt}. A real person will reply within one business day to arrange a short scoping call.`
+      : source === "call_application"
+        ? `Thanks for applying to GrowthCred on ${receivedAt}. We'll reach out today (or the next working morning if it's after hours) on the number you left.`
+        : source === "margin_check"
+          ? `Thanks for requesting a margin check on ${receivedAt}. A real person will review your note and reply within one business day.`
+          : `Thanks for reaching out to GrowthCred. Your message came through on ${receivedAt} and a real person will reply to you within one business day (Monday to Friday).`;
 
   const text = [
-    `Hi ${firstName(name)},`,
+    `Hi ${rawFirst},`,
     ``,
-    `Thanks for reaching out to GrowthCred. Your message came through on ${receivedAt} and a real person will reply to you within one business day (Monday to Friday).`,
+    leadLine,
     ``,
     `You wrote:`,
     `"${message}"`,
@@ -148,9 +166,9 @@ function ackEmail(name: string, email: string, message: string, receivedAt: stri
     <p style="margin:0;font-size:20px;font-weight:700;color:#14161f;">Growth<span style="color:#c9a24b;">Cred</span><span style="color:#c9a24b;">.</span></p>
     <div style="margin-top:24px;background:#ffffff;border-top:4px solid #c9a24b;border-radius:12px;padding:28px;">
       <p style="margin:0;">Hi ${first},</p>
-      <p style="margin:16px 0 0;">Thanks for reaching out to GrowthCred. Your message came through on ${escapeHtml(receivedAt)} and a real person will reply to you within <strong>one business day</strong> (Monday to Friday).</p>
+      <p style="margin:16px 0 0;">${escapeHtml(leadLine)}</p>
       <p style="margin:16px 0 0;">You wrote:</p>
-      <p style="margin:8px 0 0;border-left:3px solid #c9a24b;padding-left:12px;color:#4a4d59;">&ldquo;${escapeHtml(message)}&rdquo;</p>
+      <p style="margin:8px 0 0;border-left:3px solid #c9a24b;padding-left:12px;color:#4a4d59;white-space:pre-wrap;">&ldquo;${escapeHtml(message)}&rdquo;</p>
       <p style="margin:16px 0 0;">Anything urgent in the meantime? WhatsApp us on <a href="https://wa.me/27662830289" style="color:#c9a24b;">${WHATSAPP_DISPLAY}</a>.</p>
       <p style="margin:24px 0 0;">Talk soon,<br/>Phila Ngwenya<br/><span style="color:#4a4d59;">GrowthCred &mdash; we take it all off your plate</span></p>
     </div>
@@ -276,7 +294,7 @@ Deno.serve(async (request) => {
   // an email failure downgrades the reply rather than losing the contact.
   const receivedAt = new Date().toLocaleString("en-ZA", { timeZone: "Africa/Johannesburg" });
   try {
-    const ack = source === "ai_guide" ? guideEmail(name) : ackEmail(name, email, message, receivedAt);
+    const ack = source === "ai_guide" ? guideEmail(name) : ackEmail(name, email, message, receivedAt, source);
     const result = await sendEmail({ to: email, ...ack });
     await supabase
       .from("contact_messages")
@@ -300,7 +318,10 @@ Deno.serve(async (request) => {
     const note = notifyEmail(name, email, whatsapp, message, id);
     if (source === "ai_guide") note.subject = `New guide sign-up: ${name}`;
     else if (source === "call_application") note.subject = `New /call application: ${name}`;
-    await sendEmail({ to: NOTIFY_TO, ...note });
+    else if (source === "corporate_enquiry") note.subject = `New corporate training enquiry: ${name}`;
+    else if (source === "margin_check") note.subject = `New margin check request: ${name}`;
+    // Reply-To is the lead's own address so hitting Reply in the inbox answers them directly.
+    await sendEmail({ to: NOTIFY_TO, replyTo: email, ...note });
   } catch (error) {
     console.error(
       "[contact-autoresponder] notification failed",

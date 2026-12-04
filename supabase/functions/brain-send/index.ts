@@ -122,7 +122,7 @@ function emailHtml(name: string, brain: string): string {
       <p style="margin:14px 0 0;"><strong>The test:</strong> open a fresh chat and ask for a follow-up message to a quiet client. If it sounds like you, it worked.</p>
       <div style="margin:20px 0 0;background:#f6f4ef;border:1px solid #e2ddd0;border-radius:8px;padding:18px;font-family:Menlo,Consolas,monospace;font-size:12px;line-height:1.7;color:#14161f;white-space:pre-wrap;">${blocks}</div>
       <p style="margin:20px 0 0;">Keep this email. When a client conversation teaches you something new, update a line and re-paste. The document is the asset — the AI just reads it.</p>
-      <p style="margin:20px 0 0;">Ready for the full build? <a href="${SITE_URL}" style="color:#c9a24b;">GrowthCred — Get 10 Hours a Week Back, in One Day.</a></p>
+      <p style="margin:20px 0 0;">Ready for the full build? <a href="${SITE_URL}/workshop" style="color:#c9a24b;">GrowthCred — Get 10 Hours a Week Back, in One Day.</a></p>
       <p style="margin:18px 0 0;">Talk soon,<br/>Phila Ngwenya</p>
     </div>
     <p style="margin:16px 0 0;font-family:monospace;font-size:11px;color:#8a8d98;">You asked for this at ${SITE_URL}/brain. One email, no list.</p>
@@ -150,7 +150,7 @@ function emailText(brain: string): string {
     ``,
     `Keep this email. When a client conversation teaches you something new, update a line and re-paste.`,
     ``,
-    `Ready for the full build? ${SITE_URL}`,
+    `Ready for the full build? ${SITE_URL}/workshop`,
     ``,
     `Phila Ngwenya — GrowthCred`,
   ].join("\n");
@@ -165,6 +165,7 @@ async function sendEmail(payload: {
   if (!RESEND_API_KEY) return null;
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
+    signal: AbortSignal.timeout(15_000),
     headers: {
       Authorization: `Bearer ${RESEND_API_KEY}`,
       "Content-Type": "application/json",

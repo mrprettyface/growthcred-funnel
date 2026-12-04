@@ -1,6 +1,7 @@
 import { useEffect, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { Reveal } from "../components/Reveal";
+import { ScrollNumber } from "../components/MotionCraft";
 import { DarkBackdrop, Faq, PillLink } from "../components/ui";
 import { Bento, Num, ON_GOLD_BUTTON, Sticker, TILE_TEXT, Tile, tileClass, type TileTone } from "../components/bento";
 import { PageScene } from "../components/PageScenes";
@@ -60,7 +61,7 @@ function Label({ children, dark = false }: { children: ReactNode; dark?: boolean
         dark ? "text-cream/55" : "text-muted"
       }`}
     >
-      <span aria-hidden="true" className="h-px w-8 bg-gold" />
+      <span aria-hidden="true" className="gc-hairline-draw h-px w-8 bg-gold" />
       {children}
     </p>
   );
@@ -96,22 +97,24 @@ function StoryCard({ story }: { story: HomeStory }) {
   return (
     <Link
       to={story.href}
-      className={`cc-card group flex flex-col overflow-hidden rounded-[2rem] border no-underline ${
+      className={`cc-card gc-spot group flex flex-col overflow-hidden rounded-[2rem] border no-underline ${
         dark
-          ? "border-gold/30 bg-midnight text-cream shadow-[0_40px_90px_-40px_rgba(26,26,36,0.7)]"
+          ? "gc-spot-dark border-gold/30 bg-midnight text-cream shadow-[0_40px_90px_-40px_rgba(26,26,36,0.7)]"
           : "border-midnight/10 bg-white hover:border-gold/50"
       }`}
     >
       {story.image ? (
-        <img
-          src={story.image.src}
-          alt={story.image.alt}
-          width={story.image.width}
-          height={story.image.height}
-          loading="lazy"
-          decoding="async"
-          className="aspect-[16/10] w-full object-cover"
-        />
+        <div className="gc-curtain overflow-hidden">
+          <img
+            src={story.image.src}
+            alt={story.image.alt}
+            width={story.image.width}
+            height={story.image.height}
+            loading="lazy"
+            decoding="async"
+            className="gc-img-zoom aspect-[16/10] w-full object-cover"
+          />
+        </div>
       ) : null}
       <div className="flex flex-1 flex-col p-7 md:p-8">
         <p className="flex items-center justify-between gap-4 font-mono text-[12px] uppercase tracking-[0.16em]">
@@ -141,7 +144,7 @@ function StoryCard({ story }: { story: HomeStory }) {
             dark ? "text-gold" : "text-midnight group-hover:text-gold"
           }`}
         >
-          {story.href === "/stories" ? "More client stories" : "Read the story"} <span aria-hidden="true">&rarr;</span>
+          {story.href === "/stories" ? "More client stories" : "Read the story"} <span aria-hidden="true" className="gc-arrow gc-arrow-right">&rarr;</span>
         </span>
       </div>
     </Link>
@@ -154,6 +157,7 @@ export default function Home() {
   return (
     <>
       <HomeHeader />
+      <div aria-hidden="true" className="gc-scroll-progress" />
       {/* ---------- 1. Hero: the bento (src/components/home/BentoHero.tsx) ---------- */}
       <BentoHero />
 
@@ -163,7 +167,7 @@ export default function Home() {
       <section id="capacity" className="bg-paper py-16 md:py-24">
         <Reveal className={BWRAP}>
           <Bento>
-            <Tile tone="gold" className="flex flex-col justify-between lg:col-span-7 lg:row-span-3 lg:p-12">
+            <Tile tone="gold" rise={0} className="flex flex-col justify-between lg:col-span-7 lg:row-span-3 lg:p-12">
               <div>
                 <h2 className="max-w-[18ch] text-[length:clamp(2rem,4.2vw,3.5rem)] text-midnight">{CAPACITY.heading}</h2>
                 <p className="mt-6 max-w-[44ch] text-lg leading-relaxed text-midnight/80 md:text-xl">{CAPACITY.gap}</p>
@@ -173,6 +177,7 @@ export default function Home() {
             {CAPACITY.waits.map((row, i) => (
               <Tile
                 key={row.t}
+                rise={i + 1}
                 tone={i === 1 ? "night" : "white"}
                 className="flex items-center justify-between gap-4 py-6 md:py-7 lg:col-span-5"
               >
@@ -180,10 +185,10 @@ export default function Home() {
                 <span className={`text-right ${i === 1 ? "text-cream/75" : "text-ink"}`}>{row.b}</span>
               </Tile>
             ))}
-            <Tile tone="dashed" className="flex items-center lg:col-span-5">
+            <Tile tone="dashed" rise={4} className="flex items-center lg:col-span-5">
               <p className="max-w-[36ch] text-lg leading-relaxed text-midnight md:text-xl">{CAPACITY.lead}</p>
             </Tile>
-            <Tile tone="night" className="lg:col-span-7">
+            <Tile tone="night" rise={5} className="lg:col-span-7">
               <p className="text-cream/60">{CAPACITY.tried}</p>
               <p className="mt-6 border-t border-cream/15 pt-6 font-display text-2xl font-extrabold leading-snug tracking-[-0.03em] text-cream md:text-3xl">
                 {CAPACITY.closeA} <span className="text-gold-soft">{CAPACITY.closeB}</span>
@@ -211,6 +216,7 @@ export default function Home() {
                 <Tile
                   key={item.t}
                   as="article"
+                  rise={i}
                   tone="nightSoft"
                   className={`flex flex-col ${i === 0 ? "lg:col-span-6 lg:row-span-2 lg:justify-between lg:p-12" : "lg:col-span-6"}`}
                 >
@@ -251,7 +257,7 @@ export default function Home() {
               {OWN.items.map((item, i) => {
                 const tone = OWN_TONES[i];
                 return (
-                  <Tile key={item.t} tone={tone} className={OWN_SPANS[i]}>
+                  <Tile key={item.t} rise={i} tone={tone} className={OWN_SPANS[i]}>
                     <Num n={i + 1} dark={tone === "night"} />
                     <HomeScene
                       name={OWN_SCENES[i]}
@@ -399,7 +405,7 @@ export default function Home() {
           <Reveal>
             <ol className="mt-12 grid gap-4 lg:grid-cols-3">
               {METHOD.steps.map((step, i) => (
-                <Tile key={step.t} as="li" tone={i === 1 ? "gold" : "nightSoft"} className="flex flex-col">
+                <Tile key={step.t} as="li" rise={i} tone={i === 1 ? "gold" : "nightSoft"} className="flex flex-col">
                   <div className="flex items-start justify-between gap-4">
                     <Num n={i + 1} dark={i !== 1} />
                   </div>
@@ -432,9 +438,9 @@ export default function Home() {
               return (
                 <article
                   key={stage.name}
-                  className={`cc-card flex flex-col rounded-[2rem] border p-7 md:p-8 ${
+                  className={`cc-card gc-spot gc-bento-rise flex flex-col rounded-[2rem] border p-7 md:p-8 ${
                     featured
-                      ? "border-gold/40 bg-midnight text-cream shadow-[0_40px_90px_-40px_rgba(26,26,36,0.7)]"
+                      ? "gc-spot-dark border-gold/40 bg-midnight text-cream shadow-[0_40px_90px_-40px_rgba(26,26,36,0.7)]"
                       : "border-midnight/10 bg-white hover:border-gold/50"
                   }`}
                 >
@@ -483,7 +489,7 @@ export default function Home() {
       <section id="founder" className="bg-paper pb-16 md:pb-24">
         <Reveal className={BWRAP}>
           <Bento>
-            <div className="relative min-h-[26rem] overflow-hidden rounded-[2rem] lg:col-span-5 lg:row-span-2">
+            <div className="gc-curtain relative min-h-[26rem] overflow-hidden rounded-[2rem] lg:col-span-5 lg:row-span-2">
               {/* Phila with a guest at an event: the photo the site has always used. */}
               <picture>
                 <source
@@ -509,7 +515,7 @@ export default function Home() {
             <Tile tone="white" className="lg:col-span-7">
               <ul className="divide-y divide-midnight/10">
                 {FOUNDER.credentials.map((line) => (
-                  <li key={line} className="flex items-start gap-4 py-4 text-lg text-midnight first:pt-0 last:pb-0">
+                  <li key={line} className="flex items-start gap-4 text-lg text-midnight [&:not(:first-child)]:pt-4 [&:not(:last-child)]:pb-4">
                     <span aria-hidden="true" className="mt-2 h-2 w-2 shrink-0 rotate-45 bg-gold" />
                     {line}
                   </li>
@@ -523,7 +529,7 @@ export default function Home() {
       {/* ---------- 8. The guarantee ---------- */}
       <section id="guarantee" className="bg-paper pb-16 md:pb-24">
         <Reveal className={BWRAP}>
-          <div className="relative isolate overflow-hidden rounded-[2rem] bg-midnight px-7 py-12 text-cream md:px-16 md:py-16">
+          <div className="gc-zoom-arrive gc-spot gc-spot-dark relative isolate overflow-hidden rounded-[2rem] bg-midnight px-7 py-12 text-cream md:px-16 md:py-16">
             <div aria-hidden="true" className="cc-glow pointer-events-none absolute -left-40 -top-40 -z-10 h-[34rem] w-[34rem]" />
             <div className="grid items-center gap-10 md:grid-cols-[auto_1fr] md:gap-14">
               <Seal />
@@ -567,7 +573,7 @@ export default function Home() {
                   <h3 className={`mt-6 text-xl ${gold ? "text-midnight" : "text-cream"}`}>{way.title}</h3>
                   <p className={`mt-3 flex-1 text-sm leading-relaxed ${gold ? "text-midnight/75" : "text-cream/65"}`}>{way.line}</p>
                   <span className={`mt-5 inline-flex items-center gap-2 text-sm font-semibold ${gold ? "text-midnight" : "text-gold"}`}>
-                    Explore <span aria-hidden="true">&rarr;</span>
+                    Explore <span aria-hidden="true" className="gc-arrow gc-arrow-right">&rarr;</span>
                   </span>
                 </Link>
               );
@@ -596,7 +602,7 @@ export default function Home() {
               <Link
                 key={article.path}
                 to={article.path}
-                className="cc-card group flex flex-col rounded-[2rem] border border-midnight/10 bg-white p-6 no-underline hover:border-gold/50"
+                className="cc-card gc-spot gc-bento-rise group flex flex-col rounded-[2rem] border border-midnight/10 bg-white p-6 no-underline hover:border-gold/50"
               >
                 <div aria-hidden="true" className="grid place-items-center rounded-[1.4rem] bg-midnight/[0.03] py-3">
                   <PageScene path={article.path} className="h-24 w-full text-midnight" />
@@ -607,7 +613,7 @@ export default function Home() {
                 <h3 className="mt-3 text-xl text-midnight">{article.heading}</h3>
                 <p className="mt-3 flex-1 text-sm leading-relaxed text-ink">{article.description}</p>
                 <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-midnight group-hover:text-gold">
-                  {article.kind === "tool" ? "Open the calculator" : "Read the guide"} <span aria-hidden="true">&rarr;</span>
+                  {article.kind === "tool" ? "Open the calculator" : "Read the guide"} <span aria-hidden="true" className="gc-arrow gc-arrow-right">&rarr;</span>
                 </span>
               </Link>
             ))}
@@ -672,7 +678,7 @@ export default function Home() {
           The bookend to the hero: one big gold tile, the same white button. */}
       <section id="close" data-tone="light" className="bg-paper pb-16 md:pb-24">
         <div className={BWRAP}>
-          <Tile tone="gold" className="overflow-hidden px-6 py-16 text-center md:px-12 md:py-24">
+          <Tile tone="gold" className="gc-zoom-arrive overflow-hidden px-6 py-16 text-center md:px-12 md:py-24">
             <Sticker i={0} tone="white" className="left-[5%] top-[8%] hidden rotate-[-8deg] md:block" chipClassName="text-lg md:text-xl">
               Own your intelligence
             </Sticker>
@@ -710,21 +716,25 @@ function Seal() {
   const ring = "20% OF YOUR WEEK BACK · OR YOU DON'T PAY · ";
   return (
     <div aria-hidden="true" className="relative mx-auto h-44 w-44 md:h-52 md:w-52">
-      <svg viewBox="0 0 200 200" className="cc-spin h-full w-full text-gold">
-        <defs>
-          <path id="cc-seal-ring" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" />
-        </defs>
-        <circle cx="100" cy="100" r="96" fill="none" stroke="currentColor" strokeOpacity="0.35" />
-        {/* Stretched to the ring's exact circumference (2π·78) so the phrase meets itself. */}
-        <text fill="currentColor" fontFamily="DM Mono, monospace" fontSize="13">
-          <textPath href="#cc-seal-ring" textLength="489" lengthAdjust="spacing">
-            {ring}
-          </textPath>
-        </text>
-      </svg>
+      <div data-parallax="120" data-parallax-mode="spin" className="h-full w-full">
+        <svg viewBox="0 0 200 200" className="cc-spin h-full w-full text-gold">
+          <defs>
+            <path id="cc-seal-ring" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" />
+          </defs>
+          <circle cx="100" cy="100" r="96" fill="none" stroke="currentColor" strokeOpacity="0.35" />
+          {/* Stretched to the ring's exact circumference (2π·78) so the phrase meets itself. */}
+          <text fill="currentColor" fontFamily="DM Mono, monospace" fontSize="13">
+            <textPath href="#cc-seal-ring" textLength="489" lengthAdjust="spacing">
+              {ring}
+            </textPath>
+          </text>
+        </svg>
+      </div>
       <div className="absolute inset-[22%] grid place-items-center rounded-full border border-gold/50 bg-gold/10">
         <span className="text-center">
-          <span className="block font-display text-5xl font-extrabold leading-none tracking-[-0.05em] text-cream">20%</span>
+          <span className="block font-display text-5xl font-extrabold leading-none tracking-[-0.05em] text-cream">
+            <ScrollNumber target={20} suffix="%" duration={720} />
+          </span>
           <span className="mt-1 block font-mono text-[12px] tracking-[0.2em] text-gold">BACK</span>
         </span>
       </div>

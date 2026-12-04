@@ -132,10 +132,17 @@ export function GuideOffer() {
 
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && close();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      if (state !== "done") {
+        remember("dismissed");
+        track("guide_offer_dismiss", { path: pathname });
+      }
+      setOpen(false);
+    };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
-  });
+  }, [open, state, pathname]);
 
   function close() {
     if (state !== "done") {

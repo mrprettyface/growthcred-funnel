@@ -400,7 +400,7 @@ export default function WorkshopPage() {
       <SocialSection />
 
       {/* Sticky CTA, mobile-first conversion aid */}
-      <div className="sticky bottom-0 z-40 border-t border-midnight/10 bg-paper/95 p-3 backdrop-blur md:hidden">
+      <div className="sticky bottom-0 z-40 border-t border-midnight/10 bg-paper/95 p-3 md:hidden">
         <ButtonLink to="/checkout" className="w-full">
           Get my time back <span aria-hidden="true">&#8599;</span>
         </ButtonLink>

@@ -252,10 +252,10 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
     path: "/resources", kind: "hub",
     title: "Practical AI Guides for Business Owners | GrowthCred",
     description: "Practical guides to AI training costs, business context, proposals, follow-ups and automation decisions for South African business owners.",
-    heading: "Put AI to work, one useful task at a time.",
+    heading: "Practical AI guides for South African business owners.",
     intro: "Start with one question. One real task. And a way to check the result. These guides help you decide what to learn, what to build and where you still need a person checking the work.",
     sections: [{title:"Choose your next step", paragraphs:["Not sure whether to learn it or buy it? Compare training and implementation first. Then write down your business context with the business brain guide. Then try one proposal or follow-up with information you're allowed to share.", "The calculator helps you put a value on your time. It won't promise you a saving. Only measuring does that.", "Before you pay for another tool, check the free ones you already have. Our free tools guide lists the ones we open first."]}],
-    related: ["/quoting-uniforms-for-a-security-company", "/senior-dispatcher-on-leave", "/guides/what-to-expect-corporate-ai-training-south-africa", "/guides/popia-safe-ai-policy-staff-training-checklist", "/guides/live-vs-recorded-ai-training-for-teams", "/guides/ppe-quotes-without-the-owner", "/guides/staff-chatgpt-client-files-popia", "/guides/stop-training-every-new-hire", "/guides/can-staff-paste-client-files-into-chatgpt", "/guides/private-ai-popia", "/guides/law-firm-billing-leakage", "/guides/ai-business-proposals-faster", "/guides/choose-ai-tools-small-business", "/guides/ai-challenges-south-africa", "/guides/ai-training-cost-south-africa", "/guides/business-brain", "/guides/ai-proposals-and-follow-ups", "/guides/ai-training-vs-automation", "/guides/ai-automation-cost-south-africa", "/tools/admin-time-calculator", "/guides/free-marketing-tools-before-you-buy", "/stories", "/playbook"],
+    related: ["/guides/cheaper-ai-without-sending-client-files", "/quoting-uniforms-for-a-security-company", "/senior-dispatcher-on-leave", "/guides/what-to-expect-corporate-ai-training-south-africa", "/guides/popia-safe-ai-policy-staff-training-checklist", "/guides/live-vs-recorded-ai-training-for-teams", "/guides/ppe-quotes-without-the-owner", "/guides/staff-chatgpt-client-files-popia", "/guides/stop-training-every-new-hire", "/guides/can-staff-paste-client-files-into-chatgpt", "/guides/private-ai-popia", "/guides/law-firm-billing-leakage", "/guides/ai-business-proposals-faster", "/guides/choose-ai-tools-small-business", "/guides/ai-challenges-south-africa", "/guides/ai-training-cost-south-africa", "/guides/business-brain", "/guides/ai-proposals-and-follow-ups", "/guides/ai-training-vs-automation", "/guides/ai-automation-cost-south-africa", "/guides/how-we-work-first-30-days", "/guides/admin-assistant-vs-ai-automation", "/tools/admin-time-calculator", "/guides/free-marketing-tools-before-you-buy", "/stories", "/playbook"],
   },
   ...TRAINING_PAGES,
   {
@@ -1189,7 +1189,7 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
       { title: "In the AI systems we build", paragraphs: ["Keep confidential customer data out of your first message. During scoping we agree which information each system may use and who can access it. We agree how long it's kept, where a person reviews it and who can approve anything that leaves your business.", "People stay responsible for prices, commitments, compliance documents and anything your customers see."] },
       { title: "If something goes wrong", paragraphs: ["No system is perfectly secure. If personal information is ever accessed by someone who shouldn't have it, POPIA requires us to tell the Information Regulator and you. We'll do both as soon as we reasonably can."] },
     ],
-    related: ["/guides/staff-chatgpt-client-files-popia", "/guides/can-staff-paste-client-files-into-chatgpt", "/guides/private-ai-popia", "/guides/ai-challenges-south-africa", "/privacy", "/contact", "/guides/how-we-work-first-30-days", "/call"],
+    related: ["/guides/cheaper-ai-without-sending-client-files", "/guides/staff-chatgpt-client-files-popia", "/guides/can-staff-paste-client-files-into-chatgpt", "/guides/private-ai-popia", "/guides/ai-challenges-south-africa", "/privacy", "/contact", "/guides/how-we-work-first-30-days", "/call"],
   },
   {
     path: "/tools/admin-time-calculator", kind: "tool",
@@ -1218,6 +1218,106 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
     ],
     ctas: [{ to: "/call", label: "Apply to work with us" }, { to: "/tools/admin-time-calculator", label: "Work out what admin costs you" }],
     related: ["/guides/choose-ai-tools-small-business", "/guides/ai-automation-cost-south-africa", "/tools/admin-time-calculator", "/resources"],
+  },
+  {
+    path: "/guides/cheaper-ai-without-sending-client-files",
+    kind: "guide",
+    published: "2026-12-03",
+    updated: "2026-12-03",
+    title: "Cheaper AI Without Sending Client Files Away | GrowthCred",
+    description: "Stop paying per-seat AI fees that rise with every hire. Run private AI on your own equipment so client files stay in your building.",
+    heading: "Cheaper AI without sending client files outside your firm.",
+    answer: "You cut rising per-seat AI bills and keep client files inside your building by moving repeat work onto private AI you own. You stop renting seats for every new hire. Your documents stay on equipment we set up for you. And a person still approves what goes out.",
+    intro: "Every new hire adds another monthly AI seat. Meanwhile your staff paste client contracts into public tabs just to keep up. You do not have to choose between high seat bills and risking client files.",
+    article: {
+      pain: "Per-seat AI subscriptions grow with every person you hire. Worse, your client files still leave your building every time someone asks a question.",
+      wayOut: "Move repeat document work onto private AI you own. Your monthly seat bill stops climbing. Your client files stay put.",
+      quickAnswer: "Rented AI charges per user every month and processes client files on external servers. Owning private AI on equipment set up for your firm caps per-seat sprawl and keeps sensitive files in-house.",
+      learnItems: [
+        "Why per-seat AI bills multiply as your team grows, and how private AI caps that leak",
+        "How to keep client files inside your building under POPIA without banning AI",
+      ],
+      why: "GrowthCred builds private AI systems from Rosebank, Johannesburg. I have given seven AI talks at WeWork, teach AI at Melsoft Academy, and co-developed an AI system presented at Parliament.",
+      minutes: 4,
+      hero: {
+        name: "lock",
+        alt: "Private AI keeps your client files inside your own building while avoiding per-seat subscription sprawl",
+        caption: "Keep client files inside your building. Stop paying rent on every seat.",
+      },
+    },
+    sections: [
+      {
+        title: "Why rented AI gets more expensive every month",
+        paragraphs: [
+          "Look at your software card statement. Paid AI plans bill you per user, every month. OpenAI prices paid ChatGPT plans per seat.",
+          "One seat feels cheap. Now multiply that by your whole team. Add next year's hires. You pay that bill forever, and you still own nothing at the end.",
+          "Worse, a rented chat tool starts every task from zero. Your team spends half the saved time re-explaining your prices, your rules, and your tone.",
+        ],
+      },
+      {
+        title: "The hidden POPIA bill sitting in your staff's browser tabs",
+        paragraphs: [
+          "Cost is only half the leak. Ask yourself honestly where your quotes, contracts, and client records go right now.",
+          "When staff paste files into public AI tools, those files leave your building. Under POPIA section 21 and section 72, what happens to personal information is still on you.",
+          "Blocking AI does not work either. Staff just use personal phones to get their work done faster. You need a safe route inside your firm, not another banned-tool memo.",
+        ],
+        links: [
+          { index: 1, phrase: "POPIA section 21", href: "/guides/private-ai-popia" },
+        ],
+      },
+      {
+        title: "How private AI cuts seat sprawl and keeps files in-house",
+        paragraphs: [
+          "At some point, you stop renting and buy the house. Private AI runs on equipment we choose, set up, and look after for your business.",
+          "Your documents, price lists, and past proposals stay in your building. Your team queries your own Company Brain instead of pasting files into outside chat windows.",
+          "When you hire person number twenty, you do not open another external subscription tab. You give them access to the system you already own.",
+        ],
+        links: [
+          { index: 1, phrase: "Company Brain", href: "/company-brain" },
+        ],
+      },
+      {
+        title: "Start with one repeat job and measure it",
+        paragraphs: [
+          "Do not rebuild your whole company on day one. Pick one job that waits on you every week. Bulk quotes, follow-ups, intake packs, or new-hire answers.",
+          "We audit that job first and put a rand value on the hours stuck on your desk. Then we build it on your real documents. Your first working result is due in 14 days.",
+          "Your people still check prices, commitments, and anything that goes to a client. You lead. The system handles the repeat prep.",
+        ],
+        links: [
+          { index: 0, phrase: "Bulk quotes", href: "/quote-engine" },
+          { index: 1, phrase: "14 days", href: "/guides/how-we-work-first-30-days" },
+        ],
+      },
+      {
+        title: "Faster, cheaper to scale, and backed by our guarantee",
+        paragraphs: [
+          "You want the work faster, cheaper as your team grows, and safe for client data. That is the whole point of owning your intelligence.",
+          "You do not need an internal IT department. We handle the setup, the updates when your prices change, and monthly tracking of hours saved.",
+          "And our guarantee stays plain. If the Command Core doesn't give you back at least 20% of your week, the engagement is on us.",
+        ],
+      },
+    ],
+    guide: {
+      after: 2,
+      line: "If this sounds like your firm, get the AI Implementation Guide first.",
+    },
+    close: {
+      line: "Stop renting seats and leaking files. Own your intelligence.",
+      ask: "Want us to scope this for your firm? Apply.",
+      cta: { to: "/call", label: "Apply" },
+    },
+    sources: [
+      { label: "OpenAI: ChatGPT plans and per-seat pricing", href: "https://openai.com/chatgpt/pricing/" },
+      { label: "POPIA Section 21: Security safeguards on information processed by an operator", href: "https://popia.co.za/section-21-security-measures-on-information-processed-by-operator/" },
+      { label: "POPIA Section 72: Transfers of personal information outside the Republic", href: "https://popia.co.za/section-72-transfers-of-personal-information-outside-republic/" },
+    ],
+    faq: [
+      { q: "Is private AI cheaper than paying per seat?", a: "When a whole team uses AI every day, per-seat bills grow with every hire forever. Owning your system removes per-seat sprawl. We scope and compare your exact numbers on the call before you commit." },
+      { q: "Do client files ever leave our building?", a: "Private AI runs on equipment we set up around your firm's own documents and rules, so client files stay inside your building instead of being pasted into outside consumer chat tools." },
+      { q: "Do we need our own IT team to maintain it?", a: "No. We choose what fits your business, deploy it, and keep it updated when your prices, team, or documents change." },
+      { q: "How fast can we test it on real work?", a: "Your first working result is due within 14 days of deploy starting, tested on real documents from your business with your team." },
+    ],
+    related: ["/private-ai", "/guides/private-ai-popia", "/guides/ai-automation-cost-south-africa", "/data-and-security", "/faq", "/call"],
   },
 ];
 export const SEARCH_PAGES: SearchPage[] = applyGeminiOverlay(SEARCH_PAGE_SOURCE);

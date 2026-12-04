@@ -21,14 +21,14 @@ export default function CallPage() {
           clicked "Apply" can send it without scrolling. ---- */}
       <section className="mx-auto w-[min(1240px,calc(100%-1.5rem))] pb-6 pt-5 md:pt-8">
         <Bento>
-          <Tile tone="gold" className="flex flex-col justify-center overflow-visible text-center lg:col-span-7 lg:px-12 lg:py-14 lg:text-left">
+          <Tile tone="gold" className="gc-hero-settle flex flex-col justify-center overflow-visible text-center lg:col-span-7 lg:px-12 lg:py-14 lg:text-left">
             <Sticker i={0} tone="night" shape="circle" className="-top-5 right-4 hidden rotate-[10deg] sm:block lg:-right-3" chipClassName="h-24 w-24 text-base">
               Today, not next week
             </Sticker>
             <p className="font-mono text-[12px] uppercase tracking-[0.22em] text-midnight/70">The Command Core</p>
-            <h1 className="mx-auto mt-4 max-w-[14ch] text-[length:clamp(2.25rem,5.4vw,4.5rem)] leading-[1.1] text-midnight lg:mx-0">
+            <h1 className="mx-auto mt-4 max-w-[14ch] text-[length:clamp(2.25rem,5.4vw,4.5rem)] leading-[1.2] text-midnight lg:mx-0">
               We Take It All{" "}
-              <span className="rounded-[0.5rem] bg-white px-[0.18em] [-webkit-box-decoration-break:clone] [box-decoration-break:clone]">
+              <span className="gc-pill-reveal inline-block rounded-[0.5rem] bg-white px-[0.2em] py-[0.04em]">
                 Off Your Plate.
               </span>
             </h1>
@@ -40,12 +40,12 @@ export default function CallPage() {
               so the time comes back without you lifting a finger.
             </p>
           </Tile>
-          <div className="min-w-0 lg:col-span-5 [&>div]:rounded-[2rem] [&>form]:h-full [&>form]:rounded-[2rem] [&>form]:shadow-none">
+          <div className="gc-hero-rise min-w-0 lg:col-span-5 [&>div]:rounded-[2rem] [&>form]:h-full [&>form]:rounded-[2rem] [&>form]:shadow-none">
             <ApplicationForm schedulerUrl={scheduler} />
           </div>
 
           {/* What the engagement includes */}
-          <Tile tone="night" className="flex flex-col lg:col-span-7 lg:row-span-2 lg:p-12">
+          <Tile tone="night" rise={0} className="flex flex-col lg:col-span-7 lg:row-span-2 lg:p-12">
             <p className="font-mono text-[12px] uppercase tracking-[0.22em] text-gold">The engagement</p>
             <h2 className="mt-4 text-3xl text-cream md:text-4xl">We take it all off your plate.</h2>
             <p className="mt-5 leading-relaxed text-cream/80">
@@ -66,7 +66,7 @@ export default function CallPage() {
           </Tile>
 
           {/* Who this is for, and who it is not for */}
-          <Tile tone="white" className="lg:col-span-5">
+          <Tile tone="white" rise={1} className="lg:col-span-5">
             <h3 className="text-xl text-midnight">This is for you if</h3>
             <CheckList
               className="mt-5"
@@ -78,7 +78,7 @@ export default function CallPage() {
               ]}
             />
           </Tile>
-          <Tile tone="dashed" className="lg:col-span-5">
+          <Tile tone="dashed" rise={2} className="lg:col-span-5">
             <h3 className="text-xl text-midnight">This is not for you if</h3>
             <ul className="mt-5 grid gap-3">
               {[

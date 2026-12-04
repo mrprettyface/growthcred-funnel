@@ -19,6 +19,8 @@ type FunnelStep =
   /** /shop merch: the grid, and a product page. */
   | "shop_view"
   | "shop_product_view"
+  /** /faq buyer questions hub. */
+  | "faq_view"
   | "corporate_roi_used"
   | "corporate_enquiry_submit"
   | "corporate_enquiry_failed"

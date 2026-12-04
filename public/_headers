@@ -13,3 +13,37 @@
 # HTTPS only, for a year. Matches the Apache rule; no includeSubDomains/preload.
 /*
   Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+
+/checkout
+  X-Robots-Tag: noindex, follow
+/upsell
+  X-Robots-Tag: noindex, follow
+/downsell
+  X-Robots-Tag: noindex, follow
+/build
+  X-Robots-Tag: noindex, follow
+/thank-you
+  X-Robots-Tag: noindex, follow
+/brain
+  X-Robots-Tag: noindex, follow
+/call
+  X-Robots-Tag: noindex, follow
+/toolkit
+  X-Robots-Tag: noindex, follow
+/webinar/thanks
+  X-Robots-Tag: noindex, follow
+/webinar/vip
+  X-Robots-Tag: noindex, follow
+/ai-implementation-guide
+  X-Robots-Tag: noindex, follow
+/terms
+  X-Robots-Tag: noindex, follow
+/privacy
+  X-Robots-Tag: noindex, follow
+/refunds
+  X-Robots-Tag: noindex, follow
+/404.html
+  X-Robots-Tag: noindex, follow

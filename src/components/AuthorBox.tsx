@@ -11,9 +11,26 @@ export const longDate = (iso: string) => {
 };
 
 /** Who wrote this page and when. scripts/verify-human-layer.mjs looks for exactly this markup. */
-export function Byline({ date, label = "Published", dark = false, className = "" }: { date: string; label?: string; dark?: boolean; className?: string }) {
+export function Byline({
+  date,
+  label = "Published",
+  dark = false,
+  onGold = false,
+  className = "",
+}: {
+  date: string;
+  label?: string;
+  dark?: boolean;
+  onGold?: boolean;
+  className?: string;
+}) {
+  const tone = onGold
+    ? "text-midnight/75 [&_a]:font-semibold [&_a]:text-midnight"
+    : dark
+      ? "text-cream/55 [&_a]:text-cream"
+      : "text-muted [&_a]:text-midnight";
   return (
-    <p className={`text-sm ${dark ? "text-cream/55 [&_a]:text-cream" : "text-muted [&_a]:text-midnight"} ${className}`}>
+    <p className={`text-sm ${tone} ${className}`}>
       By <Link to="/about">{FOUNDER.name}</Link> · {label} <time dateTime={date}>{longDate(date)}</time>
     </p>
   );
@@ -23,7 +40,7 @@ export function Byline({ date, label = "Published", dark = false, className = ""
 export function AuthorBox({ className = "" }: { className?: string }) {
   const here = useLocation().pathname;
   return (
-    <aside aria-label="About the author" className={`flex flex-col gap-5 rounded-3xl border border-midnight/10 bg-white p-6 shadow-[0_30px_80px_-40px_rgba(26,26,36,0.35)] sm:flex-row sm:items-center ${className}`}>
+    <aside aria-label="About the author" className={`gc-bento-rise flex flex-col gap-5 rounded-[2rem] border border-midnight/10 bg-white p-7 md:p-8 sm:flex-row sm:items-center ${className}`}>
       <img src="/images/phila-event-640.webp" width="640" height="853" alt="Phila Ngwenya, founder of GrowthCred" loading="lazy" decoding="async" className="h-28 w-24 shrink-0 rounded-2xl object-cover object-top" />
       <div>
         <p className="font-mono text-[12px] uppercase tracking-[0.16em] text-muted">About the author</p>

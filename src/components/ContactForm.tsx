@@ -16,9 +16,9 @@ import { BrandIcon } from "./BrandIcons";
  */
 
 const fieldCls =
-  "w-full rounded-xl border border-midnight/15 bg-white px-4 py-3 text-base outline-none focus:border-gold";
+  "w-full rounded-xl border border-midnight/15 bg-white px-4 py-3 text-base text-midnight outline-none transition-colors focus:border-gold";
 const labelCls =
-  "mb-1.5 block font-mono text-[11px] uppercase tracking-[0.14em] text-muted";
+  "mb-1.5 block font-mono text-[12px] uppercase tracking-[0.14em] text-muted";
 
 const emailOk = (v: string) => /.+@.+\..+/.test(v.trim());
 
@@ -26,15 +26,36 @@ export function ContactForm({ id, className }: { id?: string; className?: string
   const [form, setForm] = useState({ name: "", email: "", whatsapp: "", message: "", company: "" });
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
   const [message, setMessage] = useState("");
+  const [tried, setTried] = useState(false);
 
   const set =
     (key: keyof typeof form) =>
-    (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+    (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
       setForm((f) => ({ ...f, [key]: e.target.value }));
+      if (state === "error") {
+        setState("idle");
+        setMessage("");
+      }
+    };
+
+  const nameOk = Boolean(form.name.trim());
+  const mailOk = emailOk(form.email);
+  const bodyOk = Boolean(form.message.trim());
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!form.name.trim() || !emailOk(form.email) || !form.message.trim()) return;
+    setTried(true);
+    if (!nameOk || !mailOk || !bodyOk) {
+      setState("error");
+      setMessage(
+        !nameOk
+          ? "Please add your name."
+          : !mailOk
+            ? "Please enter a valid email address so we can reply."
+            : "Please add a short message so we know how to help.",
+      );
+      return;
+    }
     setState("sending");
 
     const result = await submitContactMessage({
@@ -61,14 +82,14 @@ export function ContactForm({ id, className }: { id?: string; className?: string
   }
 
   const shell = cn(
-    "rounded-2xl border-t-4 border-gold bg-paper p-6 text-left shadow-[0_24px_60px_rgba(0,0,0,0.28)] md:p-8",
+    "rounded-[2rem] border border-midnight/10 border-t-4 border-t-gold bg-white p-6 text-left shadow-[0_24px_60px_-28px_rgba(26,26,36,0.22)] md:p-8",
     className,
   );
 
   if (state === "done") {
     return (
       <div id={id} className={shell}>
-        <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-gold">
+        <p className="font-mono text-[12px] uppercase tracking-[0.14em] text-gold">
           Message received
         </p>
         <h2 className="mt-3 text-2xl text-midnight">
@@ -123,6 +144,7 @@ export function ContactForm({ id, className }: { id?: string; className?: string
           type="text"
           autoComplete="name"
           required
+          aria-invalid={tried && !nameOk}
           value={form.name}
           onChange={set("name")}
           placeholder="Thabo"
@@ -137,6 +159,7 @@ export function ContactForm({ id, className }: { id?: string; className?: string
           type="email"
           autoComplete="email"
           required
+          aria-invalid={tried && !mailOk}
           value={form.email}
           onChange={set("email")}
           placeholder="you@yourbusiness.co.za"
@@ -163,6 +186,7 @@ export function ContactForm({ id, className }: { id?: string; className?: string
           id={`${id ?? "contact"}-message`}
           className={cn(fieldCls, "min-h-36 resize-y")}
           required
+          aria-invalid={tried && !bodyOk}
           maxLength={5000}
           value={form.message}
           onChange={set("message")}
@@ -181,7 +205,7 @@ export function ContactForm({ id, className }: { id?: string; className?: string
         </p>
       )}
 
-      <p className="mt-4 text-center font-mono text-[11px] leading-relaxed text-muted">
+      <p className="mt-4 text-center font-mono text-[12px] leading-relaxed text-muted">
         One confirmation email, one reply. No list, no newsletter.
       </p>
     </div>

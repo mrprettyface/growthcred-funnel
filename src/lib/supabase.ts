@@ -344,6 +344,7 @@ export async function submitContactMessage(
   try {
     const res = await fetch(`${base}/functions/v1/contact-autoresponder`, {
       method: "POST",
+      signal: AbortSignal.timeout(15_000),
       headers: {
         "Content-Type": "application/json",
         Authorization: `Bearer ${key}`,

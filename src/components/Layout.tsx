@@ -1,7 +1,8 @@
 import { PAGE_SCENES } from "./PageScenes";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { PillLink, cn } from "./ui";
+import { BackToTop } from "./MotionCraft";
 import { AnalyticsChoice } from "./AnalyticsChoice";
 import { BrandIcon, type Brand } from "./BrandIcons";
 import { IMESSAGE_NUMBER, LINKEDIN_URL, whatsappUrl } from "../lib/contact";
@@ -59,7 +60,7 @@ function MenuScene({ path, light, small = false }: { path: string; light: boolea
     <span
       aria-hidden="true"
       className={cn(
-        "grid shrink-0 place-items-center rounded-lg border",
+        "grid shrink-0 place-items-center rounded-lg border transition-[transform,border-color] duration-200 group-hover:scale-105 group-hover:border-gold/60",
         small ? "h-8 w-8" : "h-10 w-10",
         light ? "border-midnight/10 bg-white text-midnight" : "border-cream/10 bg-midnight-soft text-cream/80",
       )}
@@ -171,11 +172,11 @@ const NAV = [
  * animation, so there is nothing to switch off under reduced motion.
  */
 export function Header({
-  cta = { to: "/checkout", label: "Register" },
+  cta,
   tone = "dark",
 }: {
   cta?: { to: string; label: string };
-  /** "light" over the homepage's white hero; dark everywhere else. */
+  /** "light" over the homepage's white hero and light bento pages; dark on dark funnels. */
   tone?: "dark" | "light";
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -183,7 +184,8 @@ export function Header({
   const headerRef = useRef<HTMLElement>(null);
   const { pathname } = useLocation();
   const light = tone === "light";
-  // /call is already the form: a "Register" button there only pulls people away from it.
+  const resolvedCta = cta ?? (light ? { to: "/call", label: "Apply" } : { to: "/checkout", label: "Register" });
+  // /call is already the form: an action button there only pulls people away from it.
   const showCta = pathname !== "/call";
 
   useEffect(() => {
@@ -223,7 +225,7 @@ export function Header({
     <header
       ref={headerRef}
       className={cn(
-        "sticky top-0 z-50 border-b",
+        "gc-header sticky top-0 z-50 border-b",
         light ? "border-midnight/10 bg-paper/95 text-midnight" : "border-cream/10 bg-midnight/95 text-cream",
       )}
     >
@@ -257,7 +259,7 @@ export function Header({
                     className={itemCls(open || groupActive(item))}
                   >
                     {item.label}
-                    <svg viewBox="0 0 12 12" aria-hidden="true" className={cn("h-3 w-3", open && "rotate-180")}>
+                    <svg viewBox="0 0 12 12" aria-hidden="true" className={cn("h-3 w-3 transition-transform duration-200", open && "rotate-180")}>
                       <path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
                   </button>
@@ -265,7 +267,7 @@ export function Header({
                     id={`nav-panel-${id}`}
                     hidden={!open}
                     className={cn(
-                      "absolute inset-x-0 top-full border-b shadow-[0_30px_60px_-30px_rgba(26,26,36,0.35)]",
+                      "gc-menu-in absolute inset-x-0 top-full border-b shadow-[0_30px_60px_-30px_rgba(26,26,36,0.35)]",
                       light ? "border-midnight/10 bg-paper" : "border-cream/10 bg-midnight",
                     )}
                   >
@@ -283,19 +285,19 @@ export function Header({
                             </p>
                           ) : null}
                           <ul className="space-y-1">
-                            {col.links.map((link) => (
-                              <li key={link.to}>
+                            {col.links.map((link, li) => (
+                              <li key={link.to} className="gc-menu-item" style={{ "--i": c * 4 + li } as CSSProperties}>
                                 <Link
                                   to={link.to}
                                   onClick={() => setOpenGroup(null)}
                                   className={cn(
-                                    "group flex items-center gap-4 rounded-xl px-3 py-2.5 no-underline -mx-3",
+                                    "group flex items-center gap-4 rounded-xl px-3 py-2.5 no-underline -mx-3 transition-colors duration-150",
                                     light ? "hover:bg-midnight/[0.04]" : "hover:bg-cream/[0.05]",
                                   )}
                                 >
                                   <MenuScene path={link.to} light={light} />
                                   <span className="min-w-0">
-                                    <span className={cn("block font-display text-lg font-bold tracking-[-0.02em] group-hover:text-gold", light ? "text-midnight" : "text-cream")}>
+                                    <span className={cn("block font-display text-lg font-bold tracking-[-0.02em] transition-colors group-hover:text-gold", light ? "text-midnight" : "text-cream")}>
                                       {link.label}
                                     </span>
                                     <span className={cn("mt-1 block text-sm leading-relaxed", light ? "text-ink" : "text-cream/60")}>{link.blurb}</span>
@@ -326,8 +328,8 @@ export function Header({
             Menu
           </button>
           {showCta && (
-            <PillLink to={cta.to} size="sm" className="whitespace-nowrap">
-              {cta.label}
+            <PillLink to={resolvedCta.to} size="sm" className="whitespace-nowrap">
+              {resolvedCta.label}
             </PillLink>
           )}
         </div>
@@ -337,7 +339,7 @@ export function Header({
           id="mobile-navigation"
           aria-label="Mobile navigation"
           className={cn(
-            "max-h-[calc(100vh-4rem)] overflow-y-auto border-t px-5 pb-4 pt-2 lg:hidden",
+            "gc-menu-in max-h-[calc(100vh-4rem)] overflow-y-auto border-t px-5 pb-4 pt-2 lg:hidden",
             light ? "border-midnight/10 bg-paper" : "border-cream/10 bg-midnight",
           )}
         >
@@ -440,6 +442,8 @@ const FOOTER: { title: string; links: [string, string][] }[] = [
       ["/shop", "Shop"],
       ["/guides/how-we-work-first-30-days", "How we work"],
       ["/resources", "AI guides"],
+      ["/guides/cheaper-ai-without-sending-client-files", "Cheaper private AI"],
+      ["/faq", "Buyer FAQ"],
       ["/quoting-uniforms-for-a-security-company", "Security uniform quotes"],
       ["/senior-dispatcher-on-leave", "Senior person on leave"],
       ["/playbook", "Free resources"],
@@ -460,6 +464,23 @@ const SOCIAL: { name: Brand; href: string; label: string }[] = [
   { name: "youtube", href: "https://www.youtube.com/@PhilaNgwenyagrowth", label: "GrowthCred on YouTube" },
   { name: "email", href: "mailto:info@growthcred.co.za", label: "Email GrowthCred" },
 ];
+
+/** Shared floating WhatsApp button so bare pages (like /toolkit) match the rest of the site. */
+export function WhatsAppFloat() {
+  return (
+    <a
+      href={whatsappUrl("Hi GrowthCred, I found you through your website and have a question.")}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Message GrowthCred on WhatsApp"
+      title="Message GrowthCred on WhatsApp"
+      className="gc-press fixed bottom-24 right-4 z-50 inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#075e54] text-white shadow-[0_8px_28px_rgba(0,0,0,0.28)] transition-transform duration-200 hover:scale-105 focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-gold md:bottom-6 md:right-6 md:h-auto md:w-auto md:gap-3 md:rounded-full md:px-5 md:py-3"
+    >
+      <BrandIcon name="whatsapp" className="h-6 w-6" />
+      <span className="sr-only md:not-sr-only">Ask us a question</span>
+    </a>
+  );
+}
 
 export function Footer() {
   return (
@@ -519,25 +540,26 @@ export function Footer() {
         <Link to="/refunds" className="text-midnight no-underline hover:text-gold">Refunds</Link>
       </div>
       <AnalyticsChoice />
-      <a
-        href={whatsappUrl("Hi GrowthCred, I found you through your website and have a question.")}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Message GrowthCred on WhatsApp"
-        title="Message GrowthCred on WhatsApp"
-        className="fixed bottom-24 right-4 z-50 inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#075e54] text-white shadow-[0_8px_28px_rgba(0,0,0,0.28)] transition-transform hover:scale-105 focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-gold md:bottom-6 md:right-6 md:h-auto md:w-auto md:gap-3 md:rounded-full md:px-5 md:py-3"
-      >
-        <BrandIcon name="whatsapp" className="h-6 w-6" />
-        <span className="sr-only md:not-sr-only">Ask us a question</span>
-      </a>
+      <BackToTop />
+      <WhatsAppFloat />
     </footer>
   );
 }
 
-export function Layout({ children, bare = false }: { children: ReactNode; bare?: boolean }) {
+export function Layout({
+  children,
+  bare = false,
+  tone = "dark",
+  cta,
+}: {
+  children: ReactNode;
+  bare?: boolean;
+  tone?: "dark" | "light";
+  cta?: { to: string; label: string };
+}) {
   return (
     <>
-      {!bare && <Header />}
+      {!bare && <Header tone={tone} cta={cta} />}
       <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-white focus:p-4">Skip to content</a>
       <main id="main-content">{children}</main>
       {!bare && <Footer />}

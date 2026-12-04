@@ -41,9 +41,28 @@
   h4 {
     font-family: var(--font-display);
     font-weight: 800;
-    letter-spacing: -0.04em;
-    line-height: 1.03;
     color: var(--color-midnight);
+    text-wrap: balance;
+  }
+  h1 {
+    letter-spacing: -0.045em;
+    line-height: 1.04;
+  }
+  h2 {
+    letter-spacing: -0.035em;
+    line-height: 1.1;
+  }
+  h3 {
+    letter-spacing: -0.025em;
+    line-height: 1.18;
+  }
+  h4 {
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+  }
+  p,
+  li {
+    text-wrap: pretty;
   }
   /* Visible focus for keyboard users on every interactive element. */
   :where(a, button, input, select, textarea, [tabindex]):focus-visible {
@@ -804,4 +823,316 @@ h1, h2, h3,
   .shop-tee-lift {
     animation: shopTeeLift 650ms ease both;
   }
+}
+
+/* ============================================================
+   Site-wide micro-animations & scroll polish.
+
+   Same strict contract as the rest of the site:
+   - GPU-composited properties only (transform, translate, scale, opacity).
+   - Zero blur filters, zero transition-all, zero scroll JS.
+   - Fail-open: gated inside @supports and prefers-reduced-motion: no-preference
+     so unsupported browsers and reduced-motion visitors see the finished state.
+   ============================================================ */
+
+/* Reading progress ribbon pinned right below the sticky header.
+   Works natively via CSS scroll-timeline on Chromium and via the lightweight
+   rAF fallback in MotionField on Safari / Firefox. */
+.gc-scroll-progress {
+  position: fixed;
+  top: 4rem;
+  left: 0;
+  right: 0;
+  z-index: 45;
+  height: 3px;
+  pointer-events: none;
+  transform-origin: left center;
+  background: linear-gradient(90deg, var(--color-gold) 0%, #f1d484 55%, var(--color-gold-soft) 100%);
+  transform: scaleX(0);
+  opacity: 0;
+  will-change: transform;
+}
+
+/* Sticky header subtle depth elevation once scrolled past the fold top. */
+.gc-header {
+  transition: box-shadow 260ms var(--gc-ease-out), border-color 260ms ease, background-color 260ms ease;
+}
+html[data-scrolled="1"] .gc-header {
+  box-shadow: 0 12px 32px -20px rgba(26, 26, 36, 0.22);
+}
+
+@keyframes gcScrollProgress {
+  from {
+    transform: scaleX(0);
+    opacity: 0.95;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+@supports (animation-timeline: scroll(root)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .gc-scroll-progress {
+      animation: gcScrollProgress linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+/* Bento tile scroll-reveal with spring-like upward glide + micro-scale settle. */
+@keyframes gcBentoRise {
+  from {
+    opacity: 0;
+    translate: 0 26px;
+    scale: 0.975;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+/* Editorial curtain reveal for photos (clip-path + subtle scale settle, GPU composited). */
+@keyframes gcCurtain {
+  from {
+    clip-path: inset(12% 0 0 0 round 2rem);
+    scale: 1.045;
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 2rem);
+    scale: 1;
+  }
+}
+
+/* Scroll-linked gold hairline divider drawing across left-to-right. */
+@keyframes gcHairlineDraw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Scroll-linked closing bento tile opening up slightly to meet the reader. */
+@keyframes gcZoomArrive {
+  from {
+    opacity: 0.55;
+    scale: 0.955;
+    translate: 0 18px;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+    translate: 0 0;
+  }
+}
+
+/* Subtle scroll-linked parallax float for decorative scenes & photo frames. */
+@keyframes gcScrollFloat {
+  from {
+    translate: 0 12px;
+  }
+  to {
+    translate: 0 -12px;
+  }
+}
+
+/* Circular step number badge pop as it enters the viewport. */
+@keyframes gcNumPop {
+  from {
+    opacity: 0.35;
+    scale: 0.82;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+/* Highlight pill left-to-right highlighter sweep on load.
+   Uses a cloned background gradient instead of clip-path so multi-line inline
+   spans (e.g. hero headline with box-decoration-break: clone) never clip wrapped
+   lines or hide words on Chromium/Safari. */
+@keyframes gcPillReveal {
+  from {
+    background-size: 0% 100%;
+  }
+  to {
+    background-size: 100% 100%;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .gc-bento-rise {
+      animation: gcBentoRise var(--gc-ease-out) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 36%;
+      animation-range: entry calc(var(--i, 0) * 4%) entry calc(36% + var(--i, 0) * 4%);
+    }
+    .gc-curtain {
+      animation: gcCurtain var(--gc-ease-out) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 48%;
+    }
+    .gc-hairline-draw {
+      transform-origin: left center;
+      animation: gcHairlineDraw var(--gc-ease-out) both;
+      animation-timeline: view();
+      animation-range: entry 5% entry 45%;
+    }
+    .gc-zoom-arrive {
+      animation: gcZoomArrive var(--gc-ease-out) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 44%;
+    }
+    .gc-scroll-float {
+      animation: gcScrollFloat linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+    .gc-num-pop {
+      animation: gcNumPop var(--gc-ease-out) both;
+      animation-timeline: view();
+      animation-range: entry 5% entry 40%;
+    }
+  }
+}
+
+/* Cursor-reactive warm gold spotlight sheen on desktop fine-pointer bento tiles.
+   Vars (--spot-x, --spot-y, --spot-o) are set ONLY on the hovered leaf card.
+   Uses a pointer-events:none overlay so child positioning (absolute stickers,
+   glow backdrops) is never altered. */
+.gc-spot {
+  position: relative;
+  overflow: hidden;
+}
+.gc-spot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--spot-o, 0);
+  transition: opacity 280ms ease;
+  background: radial-gradient(
+    360px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    var(--spot-color, rgb(200 160 74 / 0.11)),
+    transparent 65%
+  );
+  z-index: 10;
+}
+.gc-spot-dark {
+  --spot-color: rgb(218 185 99 / 0.18);
+}
+.gc-spot-gold {
+  --spot-color: rgb(255 255 255 / 0.24);
+}
+
+/* Magnetic pull return curve on desktop primary buttons. */
+.gc-magnet {
+  transition:
+    translate 260ms cubic-bezier(0.22, 1.4, 0.36, 1),
+    scale 160ms var(--gc-ease-out),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    box-shadow 220ms ease;
+}
+
+/* Origin-aware mega-menu & mobile nav crisp reveal, plus staggered menu items & FAQ open settle. */
+@keyframes gcMenuIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes gcMenuItemIn {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes gcFaqOpen {
+  from {
+    opacity: 0;
+    translate: 0 -6px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gc-menu-in {
+    transform-origin: top center;
+    animation: gcMenuIn 200ms var(--gc-ease-out) both;
+  }
+  .gc-menu-in .gc-menu-item {
+    animation: gcMenuItemIn 240ms var(--gc-ease-out) both;
+    animation-delay: calc(var(--i, 0) * 26ms);
+  }
+  .gc-pill-reveal {
+    background-color: transparent;
+    background-image: linear-gradient(90deg, #ffffff, #ffffff);
+    background-repeat: no-repeat;
+    background-position: left center;
+    animation: gcPillReveal 680ms var(--gc-ease-out) 140ms both;
+  }
+  details[open] > .gc-faq-body {
+    animation: gcFaqOpen 220ms var(--gc-ease-out) both;
+  }
+  .gc-img-zoom {
+    transition: transform 540ms var(--gc-ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .group:hover .gc-img-zoom {
+      transform: scale(1.04);
+    }
+    /* Sticker playful hover tilt on desktop only */
+    .gc-sticker:hover {
+      scale: 1.06;
+    }
+  }
+}
+
+/* Tactile arrow micro-glide inside interactive cards and links. */
+.gc-arrow {
+  display: inline-block;
+  transition: transform 220ms var(--gc-ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .gc-arrow-right {
+    transform: translateX(4px);
+  }
+  .group:hover .gc-arrow-ne {
+    transform: translate(2.5px, -2.5px);
+  }
+  /* Enhanced hover elevation for interactive bento cards on fine pointers only. */
+  .cc-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 28px 64px -28px rgba(26, 26, 36, 0.28);
+  }
+}
+
+/* Tactile focus ring on form inputs across /call, /contact, /corporate-ai-training. */
+input:not([type="checkbox"]):not([type="radio"]):focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  box-shadow: 0 0 0 4px rgb(200 160 74 / 0.18);
 }

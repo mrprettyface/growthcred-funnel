@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 const TONE = {
   light: "text-midnight underline decoration-gold underline-offset-2 hover:text-gold",
   dark: "text-gold underline decoration-gold/70 underline-offset-2 hover:text-gold-soft",
+  gold: "font-semibold text-midnight underline decoration-midnight/50 underline-offset-2 hover:decoration-midnight",
 } as const;
 
 type Anchor = { phrase: string; href: string };

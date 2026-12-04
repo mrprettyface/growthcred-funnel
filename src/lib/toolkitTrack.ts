@@ -173,19 +173,20 @@ export function startToolkitHeatmap(): () => void {
     });
   };
 
-  const onHide = () => {
+  const onVisibility = () => {
     if (document.visibilityState === "hidden") flush(true);
   };
+  const onPageHide = () => flush(true);
 
   document.addEventListener("click", onClick, { capture: true, passive: true });
   window.addEventListener("scroll", onScroll, { passive: true });
-  document.addEventListener("visibilitychange", onHide);
-  window.addEventListener("pagehide", onHide);
+  document.addEventListener("visibilitychange", onVisibility);
+  window.addEventListener("pagehide", onPageHide);
   return () => {
     document.removeEventListener("click", onClick, { capture: true });
     window.removeEventListener("scroll", onScroll);
-    document.removeEventListener("visibilitychange", onHide);
-    window.removeEventListener("pagehide", onHide);
+    document.removeEventListener("visibilitychange", onVisibility);
+    window.removeEventListener("pagehide", onPageHide);
     if (raf) window.cancelAnimationFrame(raf);
     flush(true);
   };

@@ -1,6 +1,7 @@
 import { useEffect, useId, useMemo, useState, type FormEvent, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { cn } from "../components/ui";
+import { WhatsAppFloat } from "../components/Layout";
 import { BrandIcon } from "../components/BrandIcons";
 import { HeroGraph } from "../components/home/HeroGraph";
 import { captureLead, captureMagnetSignup } from "../lib/supabase";
@@ -44,7 +45,7 @@ const emailOk = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
 
 function TopBar({ onLeave }: { onLeave?: () => void }) {
   return (
-    <div data-hm="topbar" className="relative z-10 border-b border-midnight/10 bg-paper/90 backdrop-blur-sm">
+    <div data-hm="topbar" className="relative z-10 border-b border-midnight/10 bg-paper/95">
       <div className="mx-auto flex w-[min(1180px,calc(100%-2.5rem))] items-center justify-between gap-4 py-5">
         <Link to="/" className="no-underline">
           <span className="font-display text-xl font-extrabold tracking-[-0.04em] text-midnight">
@@ -935,22 +936,28 @@ export default function Toolkit() {
 
   if (access) {
     return (
-      <Vault
-        access={access}
-        onLeave={() => {
-          clearAccess();
-          setAccess(null);
-          window.scrollTo(0, 0);
-        }}
-      />
+      <>
+        <Vault
+          access={access}
+          onLeave={() => {
+            clearAccess();
+            setAccess(null);
+            window.scrollTo(0, 0);
+          }}
+        />
+        <WhatsAppFloat />
+      </>
     );
   }
   return (
-    <Gate
-      onUnlock={(a) => {
-        setAccess(a);
-        window.scrollTo(0, 0);
-      }}
-    />
+    <>
+      <Gate
+        onUnlock={(a) => {
+          setAccess(a);
+          window.scrollTo(0, 0);
+        }}
+      />
+      <WhatsAppFloat />
+    </>
   );
 }

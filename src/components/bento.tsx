@@ -42,9 +42,25 @@ export const TILE_TEXT: Record<TileTone, string> = {
 /** The white button for use on a gold tile (the gold pill would vanish there). */
 export const ON_GOLD_BUTTON = "bg-white shadow-[0_14px_34px_-16px_rgba(26,26,36,0.55)] hover:bg-paper";
 
+const SPOT_CLASS: Record<TileTone, string> = {
+  gold: "gc-spot gc-spot-gold",
+  white: "gc-spot",
+  paper: "gc-spot",
+  night: "gc-spot gc-spot-dark",
+  nightSoft: "gc-spot gc-spot-dark",
+  dashed: "gc-spot",
+  dashedDark: "gc-spot gc-spot-dark",
+};
+
 /** Tile classes for an element that can't be a <Tile> (a router <Link> card). */
 export function tileClass(tone: TileTone, className?: string) {
-  return cn("relative min-w-0 rounded-[2rem] p-7 md:p-9", TONES[tone], className);
+  const allowSpot = !className?.includes("overflow-visible");
+  return cn(
+    "relative min-w-0 rounded-[2rem] p-7 md:p-9",
+    TONES[tone],
+    allowSpot && SPOT_CLASS[tone],
+    className,
+  );
 }
 
 export function Bento({ className, children }: { className?: string; children: ReactNode }) {
@@ -54,18 +70,33 @@ export function Bento({ className, children }: { className?: string; children: R
 export function Tile({
   tone = "white",
   as: As = "div",
+  rise,
   className,
   style,
   children,
 }: {
   tone?: TileTone;
   as?: "div" | "article" | "li";
+  /** Opt-in scroll-driven entrance stagger index (0, 1, 2...). Fail-open CSS only. */
+  rise?: number;
   className?: string;
   style?: CSSProperties;
   children: ReactNode;
 }) {
+  const mergedStyle =
+    rise !== undefined ? ({ "--i": rise, ...style } as CSSProperties) : style;
+  const allowSpot = !className?.includes("overflow-visible");
   return (
-    <As style={style} className={cn("relative min-w-0 rounded-[2rem] p-7 md:p-9", TONES[tone], className)}>
+    <As
+      style={mergedStyle}
+      className={cn(
+        "relative min-w-0 rounded-[2rem] p-7 md:p-9",
+        TONES[tone],
+        allowSpot && SPOT_CLASS[tone],
+        rise !== undefined && "gc-bento-rise",
+        className,
+      )}
+    >
       {children}
     </As>
   );
@@ -130,7 +161,7 @@ export function Num({ n, dark = false }: { n: number; dark?: boolean }) {
   return (
     <span
       className={cn(
-        "inline-grid h-11 w-11 place-items-center rounded-full font-mono text-sm",
+        "gc-num-pop inline-grid h-11 w-11 place-items-center rounded-full font-mono text-sm",
         dark ? "border border-gold/50 text-gold" : "border border-midnight/20 text-midnight",
       )}
     >

@@ -17,7 +17,7 @@ import { ENQUIRY } from "../lib/corporate";
  */
 
 const fieldCls =
-  "w-full rounded-xl border border-midnight/15 bg-white px-4 py-3 text-base outline-none focus:border-gold";
+  "w-full rounded-xl border border-midnight/15 bg-white px-4 py-3 text-base text-midnight outline-none transition-colors focus:border-gold";
 const labelCls = "mb-1.5 block font-mono text-[12px] uppercase tracking-[0.14em] text-muted";
 
 const emailOk = (v: string) => /.+@.+\..+/.test(v.trim());
@@ -37,8 +37,13 @@ export function CorporateEnquiry({ id }: { id: string }) {
 
   const set =
     (key: keyof typeof form) =>
-    (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
+    (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
       setForm((f) => ({ ...f, [key]: e.target.value }));
+      if (state === "error") {
+        setState("idle");
+        setError("");
+      }
+    };
 
   const ready = form.name.trim() && emailOk(form.email) && form.organisation.trim() && form.message.trim();
 
@@ -65,6 +70,7 @@ export function CorporateEnquiry({ id }: { id: string }) {
       whatsapp: form.whatsapp.trim() || null,
       message,
       company: form.company,
+      source: "corporate_enquiry",
     });
 
     if (!result.ok) {

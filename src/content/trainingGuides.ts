@@ -13,7 +13,7 @@ export const TRAINING_PAGES: SearchPage[] = [
     published: TRAINING_PUBLISHED,
     title: "What to Expect From Corporate AI Training | GrowthCred",
     description: "Live corporate AI training for a South African team. In Johannesburg or online. You practise on real documents. A person checks the draft. Quoted per person.",
-    heading: "What to expect from corporate AI training: slow reports and risky chat tabs get a practical fix.",
+    heading: "What to expect from corporate AI training in South Africa.",
     answer: "Corporate AI training at GrowthCred is a live session for your team. It runs in Johannesburg, or online. You practise on the documents you already produce. A person still checks the draft. We quote per person after a short call. The one-day owner workshop is R990. This is not an accredited course. We are not Growth Credit Ltd.",
     intro: "Your people already have the licence. Monday's report still takes as long as it did in March. Or someone is pasting a client file into a public chat because the deadline did not wait. You do not need a lecture. You need the team working on the real document, with a person still signing it.",
     article: {
@@ -373,7 +373,7 @@ export const TRAINING_PAGES: SearchPage[] = [
     published: TRAINING_PUBLISHED,
     title: "Bargaining Council AI Training in South Africa | GrowthCred",
     description: "Live AI training for bargaining councils, statutory bodies and institutes. Accurate drafts, POPIA habits, smaller groups. Quoted per person. Not accredited.",
-    heading: "Sloppy minutes and leaked member files stop with AI training for bargaining councils and statutory bodies.",
+    heading: "AI training for bargaining councils and statutory bodies.",
     answer: "This is live training for a bargaining council, a statutory body or a professional institute. Your people practise on reports, minutes and letters. A person checks every figure before it is used. Personal information stays out of a public chat. Sessions run in Johannesburg or online, in smaller groups. We quote per person. We are not Growth Credit Ltd.",
     intro: "Your reports, notices, minutes and letters feed a formal process. A sloppy sentence is not a small mistake. You still sign them. A leaked member file is worse. And your team is already stretched. Queries, research, records and the ordinary admin all land on the same desks.",
     article: {

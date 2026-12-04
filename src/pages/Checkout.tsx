@@ -60,7 +60,35 @@ export default function CheckoutPage() {
   /* Back from Whop with the payment through: settle it, then on to the upsell. */
   useEffect(() => {
     if (whopReturn?.status !== "succeeded") return;
-    if (order) settlePayment(whopReturn.paymentId, order.bump, order.reference);
+    if (order) {
+      settlePayment(whopReturn.paymentId, order.bump, order.reference);
+    } else {
+      // Private browsing or a wiped tab after 3-D Secure: keep the paying customer
+      // moving through the funnel instead of bouncing back to a blank /checkout.
+      const recoveredRef = `WHOP-${whopReturn.paymentId}`;
+      setOrder({
+        reference: recoveredRef,
+        email: "",
+        name: "",
+        items: ["workshop"],
+        bump: false,
+        paid: true,
+        upsellDecision: null,
+        downsellDecision: null,
+        buildDecision: null,
+        createdAt: new Date().toISOString(),
+      });
+      if (claimPayment(whopReturn.paymentId)) {
+        const paidTotal = sumOffers(["workshop"]);
+        track("checkout_paid", {
+          bump: false,
+          transaction_id: whopReturn.paymentId,
+          ...(activePromo() ? {} : { value: (paidTotal ?? 0) / 100 }),
+          currency: "ZAR",
+        });
+      }
+      void recordPaymentOnce(whopReturn.paymentId, recoveredRef, "paid_workshop");
+    }
     navigate("/upsell", { replace: true });
     // Runs once, for the visit Whop returned with.
   }, []);

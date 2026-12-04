@@ -21,7 +21,7 @@ const VARIANTS: Record<Variant, string> = {
 };
 
 const BASE =
-  "inline-flex items-center justify-center gap-2 rounded-full px-6 min-h-12 font-body text-sm font-semibold no-underline transition hover:-translate-y-0.5 disabled:opacity-50 disabled:pointer-events-none";
+  "gc-press inline-flex items-center justify-center gap-2 rounded-full px-6 min-h-12 font-body text-sm font-semibold no-underline transition-[transform,background-color,border-color,color,box-shadow] duration-200 hover:-translate-y-0.5 disabled:opacity-50 disabled:pointer-events-none";
 
 export function Button({
   variant = "gold",
@@ -78,7 +78,7 @@ export function PillLink({
   className?: string;
 }) {
   const cls = cn(
-    "cc-shine group inline-flex items-center justify-center gap-3 rounded-full bg-gold font-body font-semibold text-midnight no-underline shadow-[0_10px_40px_-10px_rgba(200,160,74,0.7)] transition-colors hover:bg-gold-soft",
+    "cc-shine gc-press gc-magnet group inline-flex items-center justify-center gap-3 rounded-full bg-gold font-body font-semibold text-midnight no-underline shadow-[0_10px_40px_-10px_rgba(200,160,74,0.7)] hover:bg-gold-soft",
     size === "lg" ? "min-h-14 px-8 text-base" : "min-h-11 px-5 text-sm",
     className,
   );
@@ -87,7 +87,7 @@ export function PillLink({
       {children}
       <span
         aria-hidden="true"
-        className="grid h-7 w-7 place-items-center rounded-full bg-midnight text-sm text-gold transition-transform group-hover:translate-x-0.5"
+        className="grid h-7 w-7 place-items-center rounded-full bg-midnight text-sm text-gold transition-transform duration-200 group-hover:scale-110 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
       >
         &#8599;
       </span>
@@ -250,10 +250,10 @@ export function Faq({ items }: { items: { q: ReactNode; a: ReactNode; mark?: Faq
     <div className="mx-auto max-w-[760px] divide-y divide-midnight/10 border-y border-midnight/10">
       {items.map((item, i) => (
         <details key={i} className="group py-2">
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-3 font-display text-lg font-bold tracking-[-0.02em] text-midnight">
+          <summary className="gc-press flex cursor-pointer list-none items-center justify-between gap-4 py-3 font-display text-lg font-bold tracking-[-0.02em] text-midnight transition-colors hover:text-gold" style={{ "--gc-press": "0.99" } as React.CSSProperties}>
             <span className="flex items-center gap-3">
               {item.mark ? (
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-gold/10 text-gold">
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-gold/10 text-gold transition-transform duration-200 group-hover:scale-105">
                   <FaqMark name={item.mark} />
                 </span>
               ) : null}
@@ -261,12 +261,12 @@ export function Faq({ items }: { items: { q: ReactNode; a: ReactNode; mark?: Faq
             </span>
             <span
               aria-hidden="true"
-              className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-midnight/15 text-gold transition group-open:rotate-45"
+              className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-midnight/15 text-gold transition-transform duration-200 group-hover:border-gold group-open:rotate-45 group-open:bg-midnight group-open:text-gold-soft"
             >
               +
             </span>
           </summary>
-          <div className={cn("max-w-[62ch] pb-4 text-ink", items.some((x) => x.mark) && "pl-14")}>
+          <div className={cn("gc-faq-body max-w-[62ch] pb-4 text-ink", items.some((x) => x.mark) && "pl-14")}>
             {item.a}
           </div>
         </details>

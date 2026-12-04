@@ -2,6 +2,7 @@ import { useEffect, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { Reveal } from "../components/Reveal";
 import { Button, DarkBackdrop, Faq, PillLink } from "../components/ui";
+import { Bento, ON_GOLD_BUTTON, Tile } from "../components/bento";
 import { Footer, Header } from "../components/Layout";
 import { AuthorBox, Byline } from "../components/AuthorBox";
 import { PrivateAiScene } from "../components/PrivateAiScenes";
@@ -102,33 +103,43 @@ export default function PrivateAi() {
   return (
     <>
       <Header cta={{ to: APPLY, label: "Apply" }} tone="light" />
+      <div aria-hidden="true" className="gc-scroll-progress" />
 
       {/* ---------- Hero ---------- */}
       <section id="hero" data-tone="light" className="relative isolate overflow-hidden bg-paper text-midnight">
-        <div aria-hidden="true" className="cc-grid-light pointer-events-none absolute inset-0 -z-10" />
-        <div className={`${WRAP} grid items-center gap-10 pb-16 pt-14 md:pb-24 md:pt-24 lg:grid-cols-[1.25fr_0.75fr]`}>
-          <div>
-          <Label>{HERO.eyebrow}</Label>
-          <h1 className="mt-6 max-w-[14ch] text-[length:clamp(2.75rem,7.5vw,6rem)] leading-[0.98] tracking-[-0.055em] text-midnight">
-            {HERO.headlineLead} <span className="cc-marker">{HERO.headlineMark}</span>
-          </h1>
-          <p className="mt-8 max-w-[52ch] text-lg leading-relaxed text-ink md:text-xl">{HERO.sub}</p>
-          <div className="mt-10 flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-8">
-            <PillLink to={APPLY} className="w-full whitespace-nowrap px-5 sm:w-auto sm:px-8">
-              {HERO.cta}
-            </PillLink>
-            <a
-              href="#cost"
-              className="inline-flex min-h-11 items-center gap-2 self-start border-b-2 border-midnight font-semibold text-midnight no-underline hover:border-gold hover:text-gold sm:self-auto"
-            >
-              {HERO.secondary} <span aria-hidden="true">&darr;</span>
-            </a>
-          </div>
-          <Byline date={PUBLISHED} label="Checked against sources" className="mt-10" />
-          </div>
-          <div className="mx-auto w-full max-w-[480px]">
-            <PrivateAiScene name="hero" size="hero" className="w-full shadow-[0_40px_90px_-40px_rgba(26,26,36,0.45)]" />
-          </div>
+        <div className="mx-auto w-[min(1240px,calc(100%-1.5rem))] pb-12 pt-5 md:pb-16 md:pt-8">
+          <Bento>
+            <Tile tone="gold" className="gc-hero-settle flex flex-col justify-between lg:col-span-7 lg:px-12 lg:py-12">
+              <div>
+                <p className="font-mono text-[12px] uppercase tracking-[0.22em] text-midnight/70">{HERO.eyebrow}</p>
+                <h1 className="mt-5 max-w-[14ch] text-[length:clamp(2.4rem,5.4vw,4.5rem)] leading-[1.15] tracking-[-0.045em] text-midnight">
+                  {HERO.headlineLead}{" "}
+                  <span className="inline-block rounded-[0.5rem] bg-white px-[0.18em] py-[0.03em]">
+                    {HERO.headlineMark}
+                  </span>
+                </h1>
+                <p className="mt-6 max-w-[52ch] text-lg leading-relaxed text-midnight/85 md:text-xl">{HERO.sub}</p>
+                <div className="mt-8 flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-8">
+                  <PillLink to={APPLY} className={`w-full whitespace-nowrap px-5 sm:w-auto sm:px-8 ${ON_GOLD_BUTTON}`}>
+                    {HERO.cta}
+                  </PillLink>
+                  <a
+                    href="#cost"
+                    className="inline-flex min-h-11 items-center gap-2 self-start border-b-2 border-midnight font-semibold text-midnight no-underline hover:border-white sm:self-auto"
+                  >
+                    {HERO.secondary} <span aria-hidden="true">&darr;</span>
+                  </a>
+                </div>
+              </div>
+              <Byline onGold date={PUBLISHED} label="Checked against sources" className="mt-8 border-t border-midnight/15 pt-5" />
+            </Tile>
+
+            <Tile tone="white" className="gc-hero-frame flex items-center justify-center lg:col-span-5">
+              <div className="w-full max-w-[440px]">
+                <PrivateAiScene name="hero" size="hero" className="w-full" />
+              </div>
+            </Tile>
+          </Bento>
         </div>
       </section>
 

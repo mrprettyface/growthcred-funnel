@@ -11,6 +11,7 @@ const PLAN_TO_OFFER = {
   plan_UCryhOI0svT2W: "bump",
   plan_Lrt0EkLTJD5nx: "upsell",
   plan_Pbw4zu8ngelfI: "downsell",
+  plan_p4azvJzT5gWRg: "vip-seat",
 } as const;
 
 const OFFER_LABELS: Record<string, string> = {
@@ -18,6 +19,7 @@ const OFFER_LABELS: Record<string, string> = {
   bump: "Skip the Setup",
   upsell: "Done With You: Get Your Time Back",
   downsell: "Do It Yourself: Get Your Time Back",
+  "vip-seat": "VIP Seat — Live AI Class & Full Toolkit",
 };
 
 type JsonRecord = Record<string, unknown>;
@@ -147,6 +149,7 @@ async function sendConfirmation({
   const message = buildEmail({ name, email, reference, items, offer, total, currency });
   const response = await fetch("https://api.resend.com/emails", {
     method: "POST",
+    signal: AbortSignal.timeout(15_000),
     headers: {
       Authorization: `Bearer ${RESEND_API_KEY}`,
       "Content-Type": "application/json",
@@ -172,7 +175,7 @@ async function sendConfirmation({
   return id;
 }
 
-async function handlePayment(event: JsonRecord, webhookId: string): Promise<void> {
+async function handlePayment(event: JsonRecord, webhookId: string): Promise<"ok" | "ignored"> {
   const payment = getPayment(event);
   const paymentId = getString(payment.id);
   const plan = (payment.plan && typeof payment.plan === "object" ? payment.plan : {}) as JsonRecord;
@@ -180,6 +183,10 @@ async function handlePayment(event: JsonRecord, webhookId: string): Promise<void
   const offer = planId ? PLAN_TO_OFFER[planId as keyof typeof PLAN_TO_OFFER] : undefined;
   const user = (payment.user && typeof payment.user === "object" ? payment.user : {}) as JsonRecord;
   const email = getString(user.email);
+  if (planId && !offer) {
+    // Unmanaged Whop plan on the same company: acknowledge so Whop doesn't retry forever.
+    return "ignored";
+  }
   if (!paymentId || !planId || !offer || !email) {
     throw new Error("payment.succeeded is missing payment id, supported plan, or customer email");
   }
@@ -195,7 +202,7 @@ async function handlePayment(event: JsonRecord, webhookId: string): Promise<void
     .eq("payment_id", paymentId)
     .maybeSingle();
   if (existingError) throw new Error(`payment event lookup failed: ${existingError.message}`);
-  if (existing?.email_status === "sent") return;
+  if (existing?.email_status === "sent") return "ok";
 
   const order = await findOrder(supabase, email, offer);
   const orderItems = order && Array.isArray(order.items) ? order.items : [];
@@ -249,6 +256,7 @@ async function handlePayment(event: JsonRecord, webhookId: string): Promise<void
       .update({ email_status: "sent", email_provider_id: emailId, last_error: null })
       .eq("payment_id", paymentId);
     if (sentError) throw new Error(`payment event finalization failed: ${sentError.message}`);
+    return "ok";
   } catch (error) {
     const message = error instanceof Error ? error.message : "confirmation email failed";
     await supabase
@@ -282,8 +290,8 @@ Deno.serve(async (request) => {
   if (type !== "payment.succeeded") return new Response("Ignored", { status: 200 });
 
   try {
-    await handlePayment(event, webhookId);
-    return new Response("OK", { status: 200 });
+    const outcome = await handlePayment(event, webhookId);
+    return new Response(outcome === "ignored" ? "Ignored" : "OK", { status: 200 });
   } catch (error) {
     console.error("[whop-webhook] payment handling failed", {
       webhookId,

@@ -60,7 +60,7 @@ export function analyticsEvent(event:string,payload:Record<string,unknown>={}){
     sentPayments.add(id);try{sessionStorage.setItem(`gc_ga_paid_${id}`,'1');}catch{/* memory fallback */}
     window.gtag?.('event','purchase',{...safe,currency:'ZAR'});return;
   }
-  if(['webinar_register','class_optin','contact_submit','call_apply','build_apply'].includes(event)){
+  if(['webinar_register','class_optin','contact_submit','call_apply','build_apply','corporate_enquiry_submit','margin_check_submit','guide_offer_claim','magnet_signup','toolkit_unlock'].includes(event)){
     if(safe.configured===false)return;
     window.gtag?.('event','generate_lead',{method:event,...safe});
   }

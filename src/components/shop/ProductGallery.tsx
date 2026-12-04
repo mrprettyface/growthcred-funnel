@@ -46,13 +46,13 @@ export function ProductGallery({
               aria-pressed={i === active}
               aria-label={`Show ${image.label}`}
               className={cn(
-                "overflow-hidden rounded-xl border-2 transition",
+                "gc-press overflow-hidden rounded-xl border-2 transition-[transform,border-color] duration-200",
                 i === active ? "border-midnight" : "border-transparent hover:border-midnight/25",
               )}
             >
               <img
                 src={image.src}
-                alt=""
+                alt={image.alt}
                 width={96}
                 height={120}
                 className="h-20 w-16 object-cover md:h-24 md:w-20"

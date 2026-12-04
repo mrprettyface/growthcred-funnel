@@ -1,5 +1,6 @@
 import { SEARCH_PAGES, REVIEWED } from "../content/searchPages";
 import { FAQ as HOME_FAQ, FOUNDER } from "../lib/home";
+import { FAQ_HUB_ITEMS, FAQ_HUB_PATH, FAQ_HUB_PUBLISHED } from "../lib/faqHub";
 import { FAQ as CORPORATE_FAQ, CORPORATE_PATH, CORPORATE_SERVICE, CORPORATE_ANSWER } from "../lib/corporateSeo";
 import { PRIVATE_AI_FAQ, PRIVATE_AI_PATH, PRIVATE_AI_SERVICE } from "../lib/privateAiSeo";
 import { WEBINAR, hasFutureSession } from "../lib/webinar";
@@ -19,6 +20,7 @@ export const ROUTES: RouteMeta[] = [
   {path:"/workshop",title:"Online AI Workshop for Business Owners | GrowthCred SA",description:"Build practical AI workflows in GrowthCred’s one-day online workshop for South African business owners. R990. Session details confirmed on registration.",index:true,modified:REVIEWED},
   ...SEARCH_PAGES.map(p=>({path:p.path,title:p.title,description:p.description,index:!p.draft&&!p.noindex,modified:p.updated??p.published??REVIEWED,published:(p.kind==="guide"||p.kind==="story")?(p.published??REVIEWED):undefined})),
   {path:"/contact",title:"Contact GrowthCred | AI Training & Automation, Johannesburg",description:"Contact GrowthCred in Johannesburg about online AI workshops, team training requests or business automation. Email and WhatsApp contact options.",index:true,modified:REVIEWED},
+  {path:FAQ_HUB_PATH,title:"AI Implementation & Private AI FAQ (SA) | GrowthCred",description:"Plain answers to the questions South African business owners ask before buying private AI, automation or corporate AI training.",index:true,published:FAQ_HUB_PUBLISHED,modified:FAQ_HUB_PUBLISHED},
   {path:"/webinar",title:`Free AI Webinar for SA Owners, ${WEBINAR.shortWhen} | GrowthCred`,description:`Free live webinar with JCCI on ${WEBINAR.dayLabel} at ${WEBINAR.timeLabel}: how to set up AI that already knows your business, so it does your repeat work for you.`,index:true,modified:"2026-11-11"},
   {path:"/class",title:"Free Online AI Class | GrowthCred",description:"Register for our next online AI class.",index:false,canonical:"/webinar"},
   /* The two outcomes of the registration form. Not indexed: they are the inside
@@ -92,7 +94,7 @@ export function structuredData(meta:RouteMeta) {
   const event=eventNode(eventSession(meta.path));
   if(event) graph.push(event);
   /* FAQPage only where the same questions are visible on the page. */
-  const faq=meta.path==="/"?HOME_FAQ:meta.path===CORPORATE_PATH?CORPORATE_FAQ:meta.path===PRIVATE_AI_PATH?PRIVATE_AI_FAQ:meta.path==="/webinar"?[...JCCI_FAQ,{q:WHY_FREE.q,a:WHY_FREE.a}]:page?.faq;
+  const faq=meta.path==="/"?HOME_FAQ:meta.path===FAQ_HUB_PATH?FAQ_HUB_ITEMS:meta.path===CORPORATE_PATH?CORPORATE_FAQ:meta.path===PRIVATE_AI_PATH?PRIVATE_AI_FAQ:meta.path==="/webinar"?[...JCCI_FAQ,{q:WHY_FREE.q,a:WHY_FREE.a}]:page?.faq;
   if(faq?.length) graph.push({"@type":"FAQPage","@id":`${url}#faq`,mainEntity:faq.map(f=>({"@type":"Question",name:f.q,acceptedAnswer:{"@type":"Answer",text:f.a}}))});
   if(meta.path!=="/"){
     const crumbs: {name:string; item:string}[]=[{name:"Home",item:SITE+"/"}];

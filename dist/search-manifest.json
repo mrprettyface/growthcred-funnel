@@ -543,12 +543,32 @@
       "prerendered": true
     },
     {
+      "path": "/guides/cheaper-ai-without-sending-client-files",
+      "title": "Cheaper AI Without Sending Client Files Away | GrowthCred",
+      "description": "Stop paying per-seat AI fees that rise with every hire. Run private AI on your own equipment so client files stay in your building.",
+      "index": true,
+      "modified": "2026-12-03",
+      "published": "2026-12-03",
+      "file": "guides/cheaper-ai-without-sending-client-files.html",
+      "prerendered": true
+    },
+    {
       "path": "/contact",
       "title": "Contact GrowthCred | AI Training & Automation, Johannesburg",
       "description": "Contact GrowthCred in Johannesburg about online AI workshops, team training requests or business automation. Email and WhatsApp contact options.",
       "index": true,
       "modified": "2026-09-20",
       "file": "contact.html",
+      "prerendered": true
+    },
+    {
+      "path": "/faq",
+      "title": "AI Implementation & Private AI FAQ (SA) | GrowthCred",
+      "description": "Plain answers to the questions South African business owners ask before buying private AI, automation or corporate AI training.",
+      "index": true,
+      "published": "2026-12-03",
+      "modified": "2026-12-03",
+      "file": "faq.html",
       "prerendered": true
     },
     {

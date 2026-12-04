@@ -2,6 +2,7 @@ import { useEffect, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { Reveal } from "../components/Reveal";
 import { DarkBackdrop, Faq, PillLink } from "../components/ui";
+import { Bento, ON_GOLD_BUTTON, Tile } from "../components/bento";
 import { Footer, Header } from "../components/Layout";
 import { CorporateScene } from "../components/CorporateScenes";
 import { CorporateRoi } from "../components/CorporateRoi";
@@ -73,63 +74,71 @@ export default function Corporate() {
   return (
     <>
       <Header cta={{ to: ENQUIRE_ANCHOR, label: "Enquire" }} tone="light" />
+      <div aria-hidden="true" className="gc-scroll-progress" />
 
       {/* ---------- 1. Hero ---------- */}
       <section id="hero" data-tone="light" className="relative isolate overflow-hidden bg-paper text-midnight">
-        <div aria-hidden="true" className="cc-grid-light pointer-events-none absolute inset-0 -z-10" />
-        <div className={`${WRAP} grid items-center gap-12 pb-16 pt-14 md:pb-24 md:pt-24 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16`}>
-          <div>
-            <Label>{HERO.eyebrow}</Label>
-            <h1 className="mt-6 max-w-[13ch] text-[length:clamp(2.75rem,7.5vw,6rem)] leading-[0.98] tracking-[-0.055em] text-midnight">
-              {HERO.headlineLead} <span className="cc-marker whitespace-nowrap">{HERO.headlineMark}</span>
-            </h1>
-            <p data-direct-answer className="mt-6 max-w-[62ch] border-l-2 border-gold pl-4 text-base leading-relaxed text-ink">{HERO.answer}</p>
-            <p className="mt-8 max-w-[52ch] text-lg leading-relaxed text-ink md:text-xl">{HERO.sub}</p>
-            <div className="mt-10 flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-8">
-              <PillLink to={ENQUIRE_ANCHOR} className="w-full sm:w-auto">
-                {HERO.cta}
-              </PillLink>
-              <a
-                href={ROI_ANCHOR}
-                className="inline-flex min-h-11 items-center gap-2 self-start border-b-2 border-midnight font-semibold text-midnight no-underline hover:border-gold hover:text-gold sm:self-auto"
-              >
-                {HERO.secondary} <span aria-hidden="true">&darr;</span>
-              </a>
-            </div>
-            <ul className="mt-10 flex flex-wrap gap-2.5">
-              {HERO.chips.map((chip) => (
-                <li
-                  key={chip}
-                  className="rounded-full border border-midnight/10 bg-white px-4 py-2 font-mono text-[12px] uppercase tracking-[0.1em] text-ink"
-                >
-                  <span aria-hidden="true" className="mr-2 text-gold">&#9670;</span>
-                  {chip}
-                </li>
-              ))}
-            </ul>
-            <Byline date={PUBLISHED} className="mt-8" />
-          </div>
+        <div className="mx-auto w-[min(1240px,calc(100%-1.5rem))] pb-12 pt-5 md:pb-16 md:pt-8">
+          <Bento>
+            <Tile tone="gold" className="gc-hero-settle flex flex-col justify-between lg:col-span-7 lg:px-12 lg:py-12">
+              <div>
+                <p className="font-mono text-[12px] uppercase tracking-[0.22em] text-midnight/70">{HERO.eyebrow}</p>
+                <h1 className="mt-5 max-w-[14ch] text-[length:clamp(2.4rem,5.4vw,4.5rem)] leading-[1.15] tracking-[-0.045em] text-midnight">
+                  {HERO.headlineLead}{" "}
+                  <span className="inline-block whitespace-nowrap rounded-[0.5rem] bg-white px-[0.18em] py-[0.03em]">
+                    {HERO.headlineMark}
+                  </span>
+                </h1>
+                <p data-direct-answer className="mt-6 max-w-[58ch] rounded-[1.25rem] bg-white/85 px-5 py-4 text-base leading-relaxed text-midnight">
+                  {HERO.answer}
+                </p>
+                <p className="mt-6 max-w-[52ch] text-lg leading-relaxed text-midnight/85">{HERO.sub}</p>
+                <div className="mt-8 flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-8">
+                  <PillLink to={ENQUIRE_ANCHOR} className={`w-full sm:w-auto ${ON_GOLD_BUTTON}`}>
+                    {HERO.cta}
+                  </PillLink>
+                  <a
+                    href={ROI_ANCHOR}
+                    className="inline-flex min-h-11 items-center gap-2 self-start border-b-2 border-midnight font-semibold text-midnight no-underline hover:border-white sm:self-auto"
+                  >
+                    {HERO.secondary} <span aria-hidden="true">&darr;</span>
+                  </a>
+                </div>
+                <ul className="mt-8 flex flex-wrap gap-2">
+                  {HERO.chips.map((chip) => (
+                    <li
+                      key={chip}
+                      className="rounded-full bg-white/80 px-4 py-2 font-mono text-[12px] uppercase tracking-[0.1em] text-midnight"
+                    >
+                      <span aria-hidden="true" className="mr-2 text-gold">&#9670;</span>
+                      {chip}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <Byline onGold date={PUBLISHED} className="mt-8 border-t border-midnight/15 pt-5" />
+            </Tile>
 
-          <figure className="mx-auto w-full max-w-[520px]">
-            <div className="relative">
-              <div aria-hidden="true" className="absolute inset-0 translate-x-4 translate-y-4 rounded-3xl border border-gold/60" />
-              <picture>
-                <source type="image/webp" srcSet={HERO.photo.webp} />
-                <img
-                  src={HERO.photo.src}
-                  alt={HERO.photo.alt}
-                  width={HERO.photo.width}
-                  height={HERO.photo.height}
-                  fetchPriority="high"
-                  decoding="async"
-                  className="relative aspect-[4/3] w-full rounded-3xl object-cover shadow-[0_40px_90px_-40px_rgba(26,26,36,0.6)]"
-                />
-              </picture>
-            </div>
-            <figcaption className="mt-8 font-mono text-[12px] uppercase tracking-[0.14em] text-muted">
-              {HERO.photo.caption}
-            </figcaption>
-          </figure>
+            <figure className="gc-hero-frame flex flex-col overflow-hidden rounded-[2rem] border border-midnight/10 bg-white lg:col-span-5">
+              <div className="relative flex-1 overflow-hidden bg-midnight">
+                <picture>
+                  <source type="image/webp" srcSet={HERO.photo.webp} />
+                  <img
+                    src={HERO.photo.src}
+                    alt={HERO.photo.alt}
+                    width={HERO.photo.width}
+                    height={HERO.photo.height}
+                    fetchPriority="high"
+                    decoding="async"
+                    className="h-full min-h-[20rem] w-full object-cover"
+                  />
+                </picture>
+              </div>
+              <figcaption className="px-6 py-4 font-mono text-[12px] uppercase tracking-[0.14em] text-muted">
+                {HERO.photo.caption}
+              </figcaption>
+            </figure>
+          </Bento>
         </div>
 
         <div className="border-t border-midnight/10 bg-paper/70 py-10 md:py-12">

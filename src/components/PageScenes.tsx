@@ -542,6 +542,50 @@ export const PAGE_SCENES: Record<string, ReactElement> = {
     </>
   ),
 
+  /* Staff pasting client files into ChatGPT — file shielded from public chat. */
+  "/guides/can-staff-paste-client-files-into-chatgpt": (
+    <>
+      <Figure x={38} y={62} arms="M0 10 l-12 12 M0 10 l22 -4" />
+      <rect x="92" y="34" width="48" height="62" rx="4" />
+      <path d="M102 50h28M102 62h22M102 74h26" />
+      <path d="M150 48c12 0 22 6 22 18 0 14-10 24-22 30-12-6-22-16-22-30 0-12 10-18 22-18z" fill={GOLD} stroke="none" />
+      <path d="M144 68l5 5 10-11" stroke={INK} strokeWidth={2.5} />
+    </>
+  ),
+
+  /* Private AI and POPIA — client record kept inside your own lockable perimeter. */
+  "/guides/private-ai-popia": (
+    <>
+      <Figure x={38} y={62} arms="M0 10 l-12 12 M0 10 l20 -6" />
+      <path d="M90 66l42-32 42 32M98 60v50h68V60" />
+      <rect x="120" y="76" width="24" height="22" rx="4" fill={GOLD} stroke="none" />
+      <path d="M126 76v-7a6 6 0 0 1 12 0v7" />
+    </>
+  ),
+
+  /* Cheaper AI without sending client files — lock inside your building with lower ongoing bill. */
+  "/guides/cheaper-ai-without-sending-client-files": (
+    <>
+      <Figure x={38} y={62} arms="M0 10 l-12 12 M0 10 l22 -4" />
+      <path d="M88 64l42-32 42 32M96 58v52h68V58" />
+      <rect x="114" y="72" width="32" height="26" rx="4" fill={GOLD} stroke="none" />
+      <path d="M122 85l5 5 11-11" stroke={INK} strokeWidth={2.5} />
+    </>
+  ),
+
+  /* Buyer FAQ — stacked questions with clear gold check answers. */
+  "/faq": (
+    <>
+      <Figure x={42} y={62} arms="M0 10 l-13 12 M0 10 l20 -10" />
+      <rect x="96" y="34" width="68" height="26" rx="6" />
+      <path d="M108 47h30" />
+      <circle cx="150" cy="47" r="5" fill={GOLD} stroke="none" />
+      <rect x="96" y="70" width="68" height="26" rx="6" />
+      <path d="M108 83h26" />
+      <circle cx="150" cy="83" r="5" fill={GOLD} stroke="none" />
+    </>
+  ),
+
   /* Shop — a tee on a hanger, gold mark on the chest. */
   "/shop": (
     <>
@@ -554,7 +598,16 @@ export const PAGE_SCENES: Record<string, ReactElement> = {
   ),
 };
 
+const DEFAULT_SCENE: ReactElement = (
+  <>
+    <Figure x={42} y={62} arms="M0 10 l-13 12 M0 10 l22 -6" />
+    <rect x="96" y="34" width="66" height="76" rx="6" />
+    <path d="M108 54h42M108 68h34M108 82h42" />
+    <circle cx="152" cy="96" r="9" fill={GOLD} stroke="none" />
+  </>
+);
+
 export function PageScene({ path, className }: { path: string; className?: string }) {
-  const scene = PAGE_SCENES[path];
-  return scene ? <Scene className={className}>{scene}</Scene> : null;
+  const scene = PAGE_SCENES[path] ?? DEFAULT_SCENE;
+  return <Scene className={className}>{scene}</Scene>;
 }
