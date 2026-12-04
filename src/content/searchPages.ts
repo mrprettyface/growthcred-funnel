@@ -255,7 +255,7 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
     heading: "Practical AI guides for South African business owners.",
     intro: "Start with one question. One real task. And a way to check the result. These guides help you decide what to learn, what to build and where you still need a person checking the work.",
     sections: [{title:"Choose your next step", paragraphs:["Not sure whether to learn it or buy it? Compare training and implementation first. Then write down your business context with the business brain guide. Then try one proposal or follow-up with information you're allowed to share.", "The calculator helps you put a value on your time. It won't promise you a saving. Only measuring does that.", "Before you pay for another tool, check the free ones you already have. Our free tools guide lists the ones we open first."]}],
-    related: ["/guides/cheaper-ai-without-sending-client-files", "/quoting-uniforms-for-a-security-company", "/senior-dispatcher-on-leave", "/guides/what-to-expect-corporate-ai-training-south-africa", "/guides/popia-safe-ai-policy-staff-training-checklist", "/guides/live-vs-recorded-ai-training-for-teams", "/guides/ppe-quotes-without-the-owner", "/guides/staff-chatgpt-client-files-popia", "/guides/stop-training-every-new-hire", "/guides/can-staff-paste-client-files-into-chatgpt", "/guides/private-ai-popia", "/guides/law-firm-billing-leakage", "/guides/ai-business-proposals-faster", "/guides/choose-ai-tools-small-business", "/guides/ai-challenges-south-africa", "/guides/ai-training-cost-south-africa", "/guides/business-brain", "/guides/ai-proposals-and-follow-ups", "/guides/ai-training-vs-automation", "/guides/ai-automation-cost-south-africa", "/guides/how-we-work-first-30-days", "/guides/admin-assistant-vs-ai-automation", "/tools/admin-time-calculator", "/guides/free-marketing-tools-before-you-buy", "/stories", "/playbook"],
+    related: ["/tools/quotation-template-south-africa", "/tools/ai-seat-cost-calculator", "/tools/popia-ai-policy-template", "/guides/ai-for-small-business-south-africa", "/guides/cheaper-ai-without-sending-client-files", "/quoting-uniforms-for-a-security-company", "/senior-dispatcher-on-leave", "/guides/what-to-expect-corporate-ai-training-south-africa", "/guides/popia-safe-ai-policy-staff-training-checklist", "/guides/live-vs-recorded-ai-training-for-teams", "/guides/ppe-quotes-without-the-owner", "/guides/staff-chatgpt-client-files-popia", "/guides/stop-training-every-new-hire", "/guides/can-staff-paste-client-files-into-chatgpt", "/guides/private-ai-popia", "/guides/law-firm-billing-leakage", "/guides/ai-business-proposals-faster", "/guides/choose-ai-tools-small-business", "/guides/ai-challenges-south-africa", "/guides/ai-training-cost-south-africa", "/guides/business-brain", "/guides/ai-proposals-and-follow-ups", "/guides/ai-training-vs-automation", "/guides/ai-automation-cost-south-africa", "/guides/how-we-work-first-30-days", "/guides/admin-assistant-vs-ai-automation", "/tools/admin-time-calculator", "/guides/free-marketing-tools-before-you-buy", "/stories", "/playbook"],
   },
   ...TRAINING_PAGES,
   {
@@ -1058,7 +1058,7 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
       { q: "What does a Quote Engine cost?", a: "There is no price on this page. We look at one product line in an audit, then we quote the work. Contact us if you would rather write first." },
     ],
     ctas: [{ to: "/call", label: "Ask for an audit" }, { to: "/contact", label: "Contact us" }],
-    related: ["/quote-engine", "/company-brain", "/ai-proposal-automation", "/guides/ai-proposals-and-follow-ups", "/guides/how-we-work-first-30-days", "/call"],
+    related: ["/tools/quotation-template-south-africa", "/quote-engine", "/company-brain", "/ai-proposal-automation", "/guides/ai-proposals-and-follow-ups", "/guides/how-we-work-first-30-days", "/call"],
   },
   {
     path: "/guides/staff-chatgpt-client-files-popia", kind: "guide", published: "2026-10-25",
@@ -1132,7 +1132,7 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
       { q: "Do you have a PPE client result I can see?", a: "Not on this page. I won't name a supplier, and I won't invent a before and after. When someone gives permission and a measured result, it can go on the site." },
     ],
     ctas: [{ to: "/call", label: "Ask for an audit" }, { to: "/contact", label: "Contact us" }],
-    related: ["/guides/ppe-quotes-without-the-owner", "/company-brain", "/ai-proposal-automation", "/private-ai", "/guides/how-we-work-first-30-days", "/call"],
+    related: ["/tools/quotation-template-south-africa", "/guides/ppe-quotes-without-the-owner", "/company-brain", "/ai-proposal-automation", "/private-ai", "/guides/how-we-work-first-30-days", "/call"],
   },
   {
     path: "/company-brain", kind: "service", published: "2026-10-25",
@@ -1324,24 +1324,25 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
     kind: "tool",
     published: "2026-12-04",
     updated: "2026-12-04",
-    title: "AI Subscription Cost Calculator (ZAR) | GrowthCred",
-    description: "Calculate your 3-year per-seat AI subscription cost in rands as your team grows. Compare rented seats with owning private AI in South Africa.",
+    title: "AI Seat Cost: ChatGPT, Claude & Copilot | GrowthCred",
+    description: "Compare official ChatGPT, Claude, and Microsoft Copilot prices in rands for 5, 20, and 50 seats. Edit USD/ZAR and VAT assumptions. Updated Dec 2026.",
     heading: "What are monthly AI seats costing your firm?",
-    answer: "Paid AI tools charge per user every month. Multiply that seat fee by your team and future hires over three years. You pay rent forever and still own nothing.",
-    intro: "One monthly AI seat looks harmless on your card statement. Now count your whole team. Add next year's hires. Use this calculator to see your three-year seat cost in rands.",
+    answer: "ChatGPT Business, Claude Team, and Microsoft 365 Copilot all bill you per user in US dollars. At R17.46 per dollar before VAT, twenty standard seats cost you R83 808 to R125 712 a year. Every person you hire adds another monthly licence.",
+    intro: "One monthly AI seat looks small on your card statement. Now count five, twenty, or fifty seats in rands. Compare official ChatGPT, Claude, and Copilot prices below, then model your own three-year bill.",
     sections: [
       {
-        title: "Why per-seat AI bills creep up quietly",
+        title: "Why your per-seat AI bills creep up quietly",
         paragraphs: [
-          "OpenAI and other software vendors price paid team plans per user, every month. One seat feels tiny. Twelve seats across sales, admin, and management add up fast.",
-          "Every new hire adds another licence. You pay that bill forever. Meanwhile, your team still pastes company documents into outside chat tabs.",
+          "OpenAI, Anthropic, and Microsoft all bill you per user in US dollars. One seat feels tiny. Twenty seats across your sales, admin, and leadership team add up fast.",
+          "Every person you hire adds another licence. You pay that bill forever. When the rand weakens, your software bill jumps overnight without giving you a single new feature.",
+          "Worse, your team still types your prices and rules into outside chat tabs every morning. You pay rent every month, and you own nothing at the end of year three.",
         ],
       },
       {
-        title: "Use your own numbers, then compare",
+        title: "Check your own exchange rate and VAT",
         paragraphs: [
-          "Move the sliders to match your team size, your monthly spend per user in rands, and your yearly hires. The calculator shows plain arithmetic from your inputs.",
-          "Want to stop renting seats and keep files inside your building? Read our cheaper private AI guide or ask us to scope your firm.",
+          "We checked the official list prices above on 4 December 2026 at the Xe mid-market rate of R17.46 per dollar. Put your own bank rate in, or tick 15% SA VAT to match your card statement.",
+          "Want to stop renting seats and keep your client files inside your building? Read our cheaper private AI guide, or ask us to scope your firm.",
         ],
         links: [
           { index: 1, phrase: "cheaper private AI guide", href: "/guides/cheaper-ai-without-sending-client-files" },
@@ -1350,18 +1351,23 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
       },
     ],
     sources: [
-      { label: "OpenAI: ChatGPT plans and per-seat pricing", href: "https://openai.com/chatgpt/pricing/" },
+      { label: "OpenAI: ChatGPT Business plans and per-seat pricing", href: "https://openai.com/business/pricing/" },
+      { label: "OpenAI Help Center: ChatGPT Business Standard & Premium seats", href: "https://help.openai.com/en/articles/8792828-chatgpt-business-overview" },
+      { label: "Anthropic: Claude Pro and Team pricing", href: "https://claude.com/pricing" },
+      { label: "Microsoft South Africa: Microsoft 365 Copilot Business pricing", href: "https://www.microsoft.com/en-za/copilot/pricing/business" },
+      { label: "Xe: USD to ZAR mid-market rate (4 December 2026)", href: "https://www.xe.com/en-us/currencyconverter/convert/?Amount=1&From=USD&To=ZAR" },
     ],
     faq: [
-      { q: "Does this calculator assume a fixed ChatGPT or Copilot price?", a: "No. Exchange rates and vendor tiers move. You enter your own monthly spend per user in rands so the total matches what you actually pay." },
-      { q: "When does owning private AI start making sense?", a: "When several people use AI every week on repeat work, seat bills and data exposure grow together. We scope your exact numbers before you commit." },
-      { q: "What else does private AI fix besides seat fees?", a: "Your files stay on equipment set up for you. Your team queries your own Company Brain instead of re-explaining your rules in every prompt." },
+      { q: "How much does ChatGPT Business cost you in South Africa?", a: "OpenAI lists ChatGPT Business Standard seats at $25 per user per month billed monthly, or $20 billed annually. At R17.46 per dollar before VAT, 20 seats cost you about R83 808 to R104 760 a year." },
+      { q: "How do Claude Team and Microsoft Copilot compare for your team?", a: "Claude Team Standard seats match ChatGPT Business at $20 annual or $25 monthly per user. Microsoft 365 Copilot Business lists at $21 annual excl. VAT. Enterprise lists at $30 annual." },
+      { q: "When does owning private AI start making sense for you?", a: "When several people on your team use AI every week on repeat work, your seat bills and data exposure grow together. We scope your exact numbers before you commit." },
+      { q: "Does the table include your bank FX spreads and VAT?", a: "Our default table uses mid-market rates without VAT or bank fees. Tick the 15% SA VAT box or type your bank rate to match your real invoice." },
     ],
     ctas: [
       { to: "/call", label: "Scope owned private AI" },
       { to: "/guides/cheaper-ai-without-sending-client-files", label: "Read the cheaper private AI guide" },
     ],
-    related: ["/guides/cheaper-ai-without-sending-client-files", "/private-ai", "/tools/admin-time-calculator", "/guides/ai-automation-cost-south-africa", "/faq", "/call"],
+    related: ["/guides/cheaper-ai-without-sending-client-files", "/tools/quotation-template-south-africa", "/private-ai", "/tools/admin-time-calculator", "/guides/ai-automation-cost-south-africa", "/faq", "/call"],
   },
   {
     path: "/tools/popia-ai-policy-template",
@@ -1369,23 +1375,23 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
     published: "2026-12-04",
     updated: "2026-12-04",
     title: "Free POPIA Staff AI Policy Template (SA) | GrowthCred",
-    description: "Build and print a one-page POPIA-aware staff AI policy for your South African firm in two minutes. Free browser tool. Not legal advice.",
+    description: "Build and print a one-page POPIA staff AI policy with five everyday staff scenarios and a formal reviewer sign-off block. Free browser tool. Not legal advice.",
     heading: "Free POPIA staff AI policy template for SA firms.",
-    answer: "A one-page AI policy tells your team which tools you approve and what client data stays out of public chats. You also set who signs off work before it goes out.",
-    intro: "Banning AI pushes your staff onto personal phones. Ignoring it puts your client files into public tabs. Build your one-page policy below, then review it with your Information Officer.",
+    answer: "Your one-page AI policy tells your team which tools you approve. It shows five everyday scenarios. It also names who signs off your workflows before client data enters them.",
+    intro: "Banning AI pushes your staff onto personal phones. Ignoring it puts your client files into public tabs. Check the five everyday scenarios below, draft your policy, and hand it to your reviewer to sign off.",
     sections: [
       {
         title: "What your South African AI policy should cover",
         paragraphs: [
-          "Keep it short enough that your staff remember it on a busy Tuesday. Name your approved tools. List what must never go into public chat windows.",
-          "Name who approves each workflow under POPIA sections 19, 20, 21, and 72. Make sure a person checks every quote, figure, and client draft before sending.",
+          "Keep it short enough that your staff remember it on a busy Tuesday. Name your approved tools. Give your team concrete yes-and-no scenarios instead of vague legal theory.",
+          "Name who approves each workflow under POPIA sections 19, 20, 21, and 72. Include a reviewer sign-off block so your Information Officer or attorney checks your policy before rollout.",
         ],
       },
       {
         title: "Pair your policy with a safe route inside your firm",
         paragraphs: [
-          "Your policy works best when your team has a safe tool for real work. Pair it with our POPIA staff training checklist or move repeat work onto private AI inside your building.",
-          "This builder gives you an operational starting template, not legal advice. Have your Information Officer or attorney check it against your client mandates.",
+          "Your policy works best when your team has a safe tool for real work. Pair it with our POPIA staff training checklist or move your repeat work onto private AI inside your building.",
+          "We give you an operational starting template here, not legal advice. Have your Information Officer or attorney check it against your client mandates.",
         ],
         links: [
           { index: 0, phrase: "POPIA staff training checklist", href: "/guides/popia-safe-ai-policy-staff-training-checklist" },
@@ -1398,15 +1404,79 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
       { label: "Information Regulator: Condition 7 security safeguards, sections 19–22", href: "https://inforegulator.org.za/knowledge-base/category/popia/chapter-3-conditions-for-lawful-processing/part-a-processing-of-personal-information-in-general/condition-7-security-safeguards/" },
     ],
     faq: [
-      { q: "Is this free POPIA AI policy template legal advice?", a: "No. It gives you a practical starting template. Have your Information Officer or attorney adapt it to your contracts and sector rules." },
+      { q: "Is this free POPIA AI policy template legal advice?", a: "No. We give you a practical starting template with everyday staff scenarios and a reviewer sign-off block. Have your Information Officer or attorney adapt it to your contracts." },
       { q: "Does the builder save or send my company details anywhere?", a: "No. Everything runs locally in your browser. Nothing you type leaves your computer." },
-      { q: "How do we stop staff pasting client files into ChatGPT?", a: "Give your team a safe alternative. Train them on redacted examples, or deploy private AI inside your firm so client files stay in your building." },
+      { q: "How do we stop staff pasting client files into ChatGPT?", a: "Give your team clear examples and a safe route. Train your staff on redacted examples, or let us deploy private AI inside your firm so your client files stay put." },
     ],
     ctas: [
       { to: "/call", label: "Ask about private AI for your firm" },
       { to: "/guides/can-staff-paste-client-files-into-chatgpt", label: "Read the POPIA & ChatGPT guide" },
     ],
-    related: ["/guides/can-staff-paste-client-files-into-chatgpt", "/guides/private-ai-popia", "/guides/popia-safe-ai-policy-staff-training-checklist", "/data-and-security", "/private-ai", "/call"],
+    related: ["/guides/can-staff-paste-client-files-into-chatgpt", "/guides/private-ai-popia", "/guides/popia-safe-ai-policy-staff-training-checklist", "/tools/quotation-template-south-africa", "/data-and-security", "/private-ai", "/call"],
+  },
+  {
+    path: "/tools/quotation-template-south-africa",
+    kind: "tool",
+    published: "2026-12-04",
+    updated: "2026-12-04",
+    title: "Free Quotation Template SA (Excel & PDF) | GrowthCred",
+    description: "Free South African quotation template for Excel (.xlsx) and PDF. Includes a worked PPE quote, 15% VAT, and WhatsApp follow-up copy. No signup.",
+    heading: "Free quotation template for South Africa (Excel & PDF).",
+    answer: "Download our editable South African Excel quotation workbook or build your 15% VAT PDF quote right in your browser. You get a worked PPE quote example, WhatsApp follow-up copy, and a quote time tracker with zero signup.",
+    intro: "Need to get your quote out today without signing up for another app? Grab our Excel workbook or build your PDF quote below, then copy your WhatsApp follow-up in one click.",
+    sections: [
+      {
+        title: "What you get on this page",
+        paragraphs: [
+          "Most free quote sites trap you behind a login wall. We give you the whole workflow on one page. No account. No watermark.",
+          "Your Excel workbook has three sheets. You get a blank South African quote with automatic 15% VAT formulas, a worked PPE sample, and a quote time tracker.",
+          "Need your PDF right now? Edit your lines above, click Print or Save PDF, and copy your ready-to-send WhatsApp message. Nothing you type leaves your browser.",
+        ],
+      },
+      {
+        title: "Measure your quoting speed before you automate it",
+        paragraphs: [
+          "Do not guess how long quotes take in your business. Measure ten to twenty real quotes first. Use the Quote Time Tracker tab inside your Excel download above.",
+          "Record four facts for every quote you send. Log when the enquiry landed. Log when your draft was ready. Log when you approved and sent it, and confirm a person signed off the price.",
+          "I will not invent a before-and-after quote time on this page. Measure your own median turnaround first. Then you can see whether automation pays back for your team.",
+        ],
+        table: {
+          caption: "How you document your quoting workflow baseline before and after AI assistance",
+          headers: ["Stage", "What you record", "Who stays in charge", "Why it matters to you"],
+          rows: [
+            ["1. Enquiry", "When your request arrives", "Your sales or admin desk", "Sets your real clock start"],
+            ["2. Draft", "Minutes to pull your prices and VAT", "Your template or Quote Engine", "Shows where your typing stalls"],
+            ["3. Approval", "Minutes waiting for your price check", "You approve every price", "Keeps your margins safe"],
+            ["4. Follow-up", "Your 48-hour WhatsApp chase", "Your sales rep sends it", "Stops your quotes going cold"],
+          ],
+        },
+      },
+      {
+        title: "When manual templates stop being enough for you",
+        paragraphs: [
+          "A spreadsheet works great when you send three quotes a week. When you send ten or thirty bulk quotes a week, typing every line still traps you at your desk.",
+          "If your PPE, uniform, or service quotes still wait on you, read our PPE quoting guide or see how our Quote Engine drafts from your price list while you approve every send.",
+        ],
+        links: [
+          { index: 1, phrase: "PPE quoting guide", href: "/guides/ppe-quotes-without-the-owner" },
+          { index: 1, phrase: "Quote Engine", href: "/quote-engine" },
+        ],
+      },
+    ],
+    sources: [
+      { label: "SARS: Value-Added Tax (VAT) in South Africa (15% standard rate)", href: "https://www.sars.gov.za/types-of-tax/value-added-tax/" },
+    ],
+    faq: [
+      { q: "Is this South African quotation template free without signing up?", a: "Yes. You can download our Excel (.xlsx) workbook, print your PDF quote, and copy your WhatsApp follow-up right here with no account and no email gate." },
+      { q: "Does it handle 15% South African VAT and non-VAT vendors?", a: "Yes. Tick or untick the 15% SA VAT box in your browser builder. In Excel, change your VAT rate cell from 15% to 0%." },
+      { q: "Are the PPE prices in the worked example real supplier prices?", a: "No. Our worked PPE quote uses illustrative sample numbers so you can see the layout and formulas. Replace every line with your own approved price list before you send it." },
+      { q: "How do I know when to move from templates to a Quote Engine?", a: "Log twenty real quotes in your Quote Time Tracker tab. When quoting still waits on you or eats hours every week, ask us for a quoting audit." },
+    ],
+    ctas: [
+      { to: "/quote-engine", label: "See the Quote Engine" },
+      { to: "/call", label: "Ask for a quoting audit" },
+    ],
+    related: ["/quote-engine", "/guides/ppe-quotes-without-the-owner", "/ai-proposal-automation", "/tools/ai-seat-cost-calculator", "/tools/popia-ai-policy-template", "/call"],
   },
   {
     path: "/guides/ai-for-small-business-south-africa",

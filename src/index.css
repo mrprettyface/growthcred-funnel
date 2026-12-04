@@ -1136,3 +1136,36 @@ textarea:focus-visible,
 select:focus-visible {
   box-shadow: 0 0 0 4px rgb(200 160 74 / 0.18);
 }
+
+/* Clean A4 PDF printing for the Quotation Toolkit and POPIA Policy Builder. */
+@media print {
+  header,
+  footer,
+  aside,
+  nav,
+  .gc-no-print,
+  .gc-scroll-progress,
+  a[aria-label="Message GrowthCred on WhatsApp"] {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #1a1a24 !important;
+  }
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .gc-print-sheet {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+  .gc-print-sheet pre {
+    max-height: none !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+  }
+}

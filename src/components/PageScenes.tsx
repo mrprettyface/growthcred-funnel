@@ -212,6 +212,16 @@ export const PAGE_SCENES: Record<string, ReactElement> = {
     </>
   ),
 
+  /* Quotation template South Africa — itemised quote sheet with Excel grid and gold total bar. */
+  "/tools/quotation-template-south-africa": (
+    <>
+      <Figure x={38} y={62} arms="M0 10 l-13 12 M0 10 l22 -6" />
+      <rect x="92" y="24" width="66" height="86" rx="5" />
+      <path d="M102 42h46M102 56h28M138 56h10M102 70h28M138 70h10" />
+      <rect x="102" y="84" width="46" height="14" rx="3" fill={GOLD} stroke="none" />
+    </>
+  ),
+
   /* AI for small business South Africa — owner standing beside one connected hub. */
   "/guides/ai-for-small-business-south-africa": (
     <>

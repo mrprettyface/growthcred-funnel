@@ -7,6 +7,7 @@ import { AuthorBox, Byline } from "../components/AuthorBox";
 import { CostCalculator } from "../components/CostCalculator";
 import { AiSeatCalculator } from "../components/AiSeatCalculator";
 import { PopiaPolicyBuilder } from "../components/PopiaPolicyBuilder";
+import { QuotationToolkit } from "../components/QuotationToolkit";
 import { PageScene } from "../components/PageScenes";
 import { FaqMark } from "../components/FaqMarks";
 import { GUIDE_OFFER, requestGuide } from "../lib/guide";
@@ -18,17 +19,19 @@ import { scenesForCaptions } from "../components/article/articleScenes";
 const BWRAP = "mx-auto w-[min(1240px,calc(100%-1.5rem))]";
 
 const kindLabel = (page?: Page) =>
-  page?.path.includes("policy")
-    ? "Template"
-    : page?.kind === "tool"
-      ? "Calculator"
-      : page?.kind === "story"
-        ? "Client story"
-        : page?.kind === "service"
-          ? "Service"
-          : page?.kind === "situation"
-            ? "Situation"
-            : "Guide";
+  page?.path.includes("quotation")
+    ? "Toolkit"
+    : page?.path.includes("policy")
+      ? "Template"
+      : page?.kind === "tool"
+        ? "Calculator"
+        : page?.kind === "story"
+          ? "Client story"
+          : page?.kind === "service"
+            ? "Service"
+            : page?.kind === "situation"
+              ? "Situation"
+              : "Guide";
 
 const labels: Record<string, string> = {
   "/workshop": "Online AI workshop",
@@ -390,6 +393,21 @@ export function SearchPage({ page }: { page: Page }) {
         <section className={`${BWRAP} py-8 md:py-12`}>
           <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-12">
             <article className="min-w-0 max-w-[46rem]">
+              {page.path === "/tools/quotation-template-south-africa" && (
+                <div className="mb-10">
+                  <QuotationToolkit />
+                </div>
+              )}
+              {page.path === "/tools/ai-seat-cost-calculator" && (
+                <div className="mb-10">
+                  <AiSeatCalculator />
+                </div>
+              )}
+              {page.path === "/tools/popia-ai-policy-template" && (
+                <div className="mb-10">
+                  <PopiaPolicyBuilder />
+                </div>
+              )}
               {page.sections.map((section, i) => (
                 <section
                   id={`section-${i + 1}`}
@@ -473,16 +491,6 @@ export function SearchPage({ page }: { page: Page }) {
               {page.path === "/tools/admin-time-calculator" && (
                 <div className="my-8">
                   <CostCalculator linkQuotes />
-                </div>
-              )}
-              {page.path === "/tools/ai-seat-cost-calculator" && (
-                <div className="my-8">
-                  <AiSeatCalculator />
-                </div>
-              )}
-              {page.path === "/tools/popia-ai-policy-template" && (
-                <div className="my-8">
-                  <PopiaPolicyBuilder />
                 </div>
               )}
 

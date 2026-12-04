@@ -450,6 +450,7 @@ const FOOTER: { title: string; links: [string, string][] }[] = [
       ["/playbook", "Free resources"],
       ["/guides/free-marketing-tools-before-you-buy", "Free marketing tools"],
       ["/tools/admin-time-calculator", "Admin time calculator"],
+      ["/tools/quotation-template-south-africa", "Quotation template (SA)"],
       ["/tools/ai-seat-cost-calculator", "AI seat cost calculator"],
       ["/tools/popia-ai-policy-template", "POPIA AI policy template"],
       ["/brain", "Business Brain builder"],

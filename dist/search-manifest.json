@@ -554,8 +554,8 @@
     },
     {
       "path": "/tools/ai-seat-cost-calculator",
-      "title": "AI Subscription Cost Calculator (ZAR) | GrowthCred",
-      "description": "Calculate your 3-year per-seat AI subscription cost in rands as your team grows. Compare rented seats with owning private AI in South Africa.",
+      "title": "AI Seat Cost: ChatGPT, Claude & Copilot | GrowthCred",
+      "description": "Compare official ChatGPT, Claude, and Microsoft Copilot prices in rands for 5, 20, and 50 seats. Edit USD/ZAR and VAT assumptions. Updated Dec 2026.",
       "index": true,
       "modified": "2026-12-04",
       "file": "tools/ai-seat-cost-calculator.html",
@@ -564,10 +564,19 @@
     {
       "path": "/tools/popia-ai-policy-template",
       "title": "Free POPIA Staff AI Policy Template (SA) | GrowthCred",
-      "description": "Build and print a one-page POPIA-aware staff AI policy for your South African firm in two minutes. Free browser tool. Not legal advice.",
+      "description": "Build and print a one-page POPIA staff AI policy with five everyday staff scenarios and a formal reviewer sign-off block. Free browser tool. Not legal advice.",
       "index": true,
       "modified": "2026-12-04",
       "file": "tools/popia-ai-policy-template.html",
+      "prerendered": true
+    },
+    {
+      "path": "/tools/quotation-template-south-africa",
+      "title": "Free Quotation Template SA (Excel & PDF) | GrowthCred",
+      "description": "Free South African quotation template for Excel (.xlsx) and PDF. Includes a worked PPE quote, 15% VAT, and WhatsApp follow-up copy. No signup.",
+      "index": true,
+      "modified": "2026-12-04",
+      "file": "tools/quotation-template-south-africa.html",
       "prerendered": true
     },
     {

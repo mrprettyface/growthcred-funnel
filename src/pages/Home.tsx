@@ -592,6 +592,12 @@ export default function Home() {
             </div>
             <div className="flex flex-wrap items-center gap-4">
               <Link
+                to="/tools/quotation-template-south-africa"
+                className="gc-press rounded-full border border-midnight/15 bg-white px-4 py-2 text-sm font-semibold text-midnight no-underline transition-colors hover:border-gold hover:text-gold"
+              >
+                Free Quotation Template (Excel &amp; PDF)
+              </Link>
+              <Link
                 to="/tools/ai-seat-cost-calculator"
                 className="gc-press rounded-full border border-midnight/15 bg-white px-4 py-2 text-sm font-semibold text-midnight no-underline transition-colors hover:border-gold hover:text-gold"
               >
@@ -622,12 +628,24 @@ export default function Home() {
                   <PageScene path={article.path} className="h-24 w-full text-midnight" />
                 </div>
                 <span className="mt-5 self-start rounded-full bg-gold-soft/60 px-3 py-1 font-mono text-[12px] uppercase tracking-[0.14em] text-midnight">
-                  {article.path.includes("policy") ? "Template" : article.kind === "tool" ? "Calculator" : "Guide"}
+                  {article.path.includes("quotation")
+                    ? "Toolkit"
+                    : article.path.includes("policy")
+                      ? "Template"
+                      : article.kind === "tool"
+                        ? "Calculator"
+                        : "Guide"}
                 </span>
                 <h3 className="mt-3 text-xl text-midnight">{article.heading}</h3>
                 <p className="mt-3 flex-1 text-sm leading-relaxed text-ink">{article.description}</p>
                 <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-midnight group-hover:text-gold">
-                  {article.path.includes("policy") ? "Build your policy" : article.kind === "tool" ? "Open the calculator" : "Read the guide"}{" "}
+                  {article.path.includes("quotation")
+                    ? "Open the toolkit"
+                    : article.path.includes("policy")
+                      ? "Build your policy"
+                      : article.kind === "tool"
+                        ? "Open the calculator"
+                        : "Read the guide"}{" "}
                   <span aria-hidden="true" className="gc-arrow gc-arrow-right">&rarr;</span>
                 </span>
               </Link>
