@@ -590,12 +590,26 @@ export default function Home() {
               <Label>{GUIDES.eyebrow}</Label>
               <h2 className="mt-5 text-[length:clamp(2.25rem,5vw,3.75rem)]">{GUIDES.heading}</h2>
             </div>
-            <Link
-              to="/resources"
-              className="inline-flex min-h-11 shrink-0 items-center gap-2 font-semibold text-midnight no-underline hover:text-gold"
-            >
-              {GUIDES.all} <span aria-hidden="true">&rarr;</span>
-            </Link>
+            <div className="flex flex-wrap items-center gap-4">
+              <Link
+                to="/tools/ai-seat-cost-calculator"
+                className="gc-press rounded-full border border-midnight/15 bg-white px-4 py-2 text-sm font-semibold text-midnight no-underline transition-colors hover:border-gold hover:text-gold"
+              >
+                AI Seat Cost Calculator
+              </Link>
+              <Link
+                to="/tools/popia-ai-policy-template"
+                className="gc-press rounded-full border border-midnight/15 bg-white px-4 py-2 text-sm font-semibold text-midnight no-underline transition-colors hover:border-gold hover:text-gold"
+              >
+                Free POPIA AI Policy
+              </Link>
+              <Link
+                to="/resources"
+                className="inline-flex min-h-11 shrink-0 items-center gap-2 font-semibold text-midnight no-underline hover:text-gold"
+              >
+                {GUIDES.all} <span aria-hidden="true">&rarr;</span>
+              </Link>
+            </div>
           </div>
           <Reveal className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {ARTICLES.map((article) => (
@@ -608,12 +622,13 @@ export default function Home() {
                   <PageScene path={article.path} className="h-24 w-full text-midnight" />
                 </div>
                 <span className="mt-5 self-start rounded-full bg-gold-soft/60 px-3 py-1 font-mono text-[12px] uppercase tracking-[0.14em] text-midnight">
-                  {article.kind === "tool" ? "Calculator" : "Guide"}
+                  {article.path.includes("policy") ? "Template" : article.kind === "tool" ? "Calculator" : "Guide"}
                 </span>
                 <h3 className="mt-3 text-xl text-midnight">{article.heading}</h3>
                 <p className="mt-3 flex-1 text-sm leading-relaxed text-ink">{article.description}</p>
                 <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-midnight group-hover:text-gold">
-                  {article.kind === "tool" ? "Open the calculator" : "Read the guide"} <span aria-hidden="true" className="gc-arrow gc-arrow-right">&rarr;</span>
+                  {article.path.includes("policy") ? "Build your policy" : article.kind === "tool" ? "Open the calculator" : "Read the guide"}{" "}
+                  <span aria-hidden="true" className="gc-arrow gc-arrow-right">&rarr;</span>
                 </span>
               </Link>
             ))}
@@ -670,6 +685,14 @@ export default function Home() {
               <h2 className="mt-5 text-[length:clamp(2.25rem,5vw,3.75rem)]">Questions owners actually ask.</h2>
             </div>
             <Faq items={FAQ} />
+            <div className="mt-8 border-t border-midnight/10 pt-6 text-center">
+              <Link
+                to="/faq"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-midnight no-underline hover:text-gold"
+              >
+                Read all 15 buyer questions on the FAQ hub <span aria-hidden="true">&rarr;</span>
+              </Link>
+            </div>
           </Tile>
         </div>
       </section>

@@ -61,6 +61,10 @@ export function BentoHero() {
             className="gc-hero-settle relative z-10 rounded-[2rem] bg-gold-soft px-6 py-9 sm:px-10 sm:py-12 lg:col-span-7 lg:col-start-1 lg:row-start-1 lg:px-12 lg:py-14 lg:shadow-[0_0_0_1rem_var(--color-paper)]"
             style={{ "--i": 0 } as CSSProperties}
           >
+            <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-white/75 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-midnight">
+              <span aria-hidden="true" className="h-2 w-2 rounded-full bg-midnight" />
+              GrowthCred &middot; Private AI &middot; Rosebank, Johannesburg
+            </p>
             <h1 className="max-w-[19ch] text-[length:clamp(2rem,3.7vw,3.5rem)] leading-[1.16] tracking-[-0.045em] text-midnight">
               {HERO.headlineLead}{" "}
               <span className="gc-pill-reveal rounded-[0.5rem] bg-white px-[0.18em] py-[0.02em] [-webkit-box-decoration-break:clone] [box-decoration-break:clone]">

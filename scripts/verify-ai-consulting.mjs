@@ -36,7 +36,7 @@ assert.equal((page.match(/"@type":"Question"/g) || []).length, 5);
 assert.match(page, /"@type":"FAQPage"/);
 assert.doesNotMatch(body, /Demure|Macaela|every client|hours back guaranteed/i);
 
-assert.equal(title(home), "Private AI Implementation in South Africa | GrowthCred");
+assert.equal(title(home), "GrowthCred | Private AI Implementation in South Africa");
 assert.ok(title(home).length <= 60, "homepage title is over 60 characters");
 assert.match(home, /href="\/ai-consulting-south-africa"/);
 assert.match(home, /href="\/playbook"/);

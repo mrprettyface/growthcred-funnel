@@ -2,8 +2,8 @@
   "routes": [
     {
       "path": "/",
-      "title": "Private AI Implementation in South Africa | GrowthCred",
-      "description": "Private AI implementation and AI automation in South Africa. Your own AI on equipment we deploy, built around your business. No per-seat subscriptions.",
+      "title": "GrowthCred | Private AI Implementation in South Africa",
+      "description": "GrowthCred builds private AI and AI automation for South African owners. Own your intelligence on equipment we deploy — no per-seat fees.",
       "index": true,
       "modified": "2026-09-20",
       "file": "index.html",
@@ -355,7 +355,7 @@
     },
     {
       "path": "/ai-for-law-firms",
-      "title": "AI Workflows for South African Law Firms | GrowthCred",
+      "title": "AI for Law Firms in South Africa | GrowthCred",
       "description": "Practical AI workflows for South African law firms: controlled intake, matter summaries, chronologies and client updates with practitioner verification.",
       "index": true,
       "modified": "2026-09-25",
@@ -439,7 +439,7 @@
     },
     {
       "path": "/guides/can-staff-paste-client-files-into-chatgpt",
-      "title": "Can Staff Paste Client Files into ChatGPT? | POPIA Guide",
+      "title": "POPIA & ChatGPT: Can Staff Paste Client Files? | GrowthCred",
       "description": "POPIA does not give a blanket yes or no. Check purpose, authority, safeguards, operators, cross-border transfers and your client duties first.",
       "index": true,
       "modified": "2026-10-13",
@@ -449,7 +449,7 @@
     },
     {
       "path": "/guides/private-ai-popia",
-      "title": "ChatGPT, POPIA and Private AI in South Africa | GrowthCred",
+      "title": "POPIA AI Compliance & Private AI (SA) | GrowthCred",
       "description": "A paid ChatGPT plan does not make a workflow POPIA-compliant. Private AI can change where work runs. You still need a lawful workflow. Not legal advice.",
       "index": true,
       "modified": "2026-11-17",
@@ -489,7 +489,7 @@
     },
     {
       "path": "/quote-engine",
-      "title": "Quote Engine for PPE and Uniform Quotes | GrowthCred",
+      "title": "AI Quote Automation & Quote Engine (SA) | GrowthCred",
       "description": "A Quote Engine drafts PPE and uniform quotes from your price list and your rules. You approve every price and every send. Ask for an audit.",
       "index": true,
       "modified": "2026-10-25",
@@ -507,7 +507,7 @@
     },
     {
       "path": "/new-hire-trainer",
-      "title": "New Hire Trainer So You Stop Training | GrowthCred",
+      "title": "AI Staff Onboarding & SOP Assistant | GrowthCred",
       "description": "A New Hire Trainer teaches one role from your scripts and calls. It stays inside the business. You still sign off. Ask us for a quote.",
       "index": true,
       "modified": "2026-10-25",
@@ -550,6 +550,34 @@
       "modified": "2026-12-03",
       "published": "2026-12-03",
       "file": "guides/cheaper-ai-without-sending-client-files.html",
+      "prerendered": true
+    },
+    {
+      "path": "/tools/ai-seat-cost-calculator",
+      "title": "AI Subscription Cost Calculator (ZAR) | GrowthCred",
+      "description": "Calculate your 3-year per-seat AI subscription cost in rands as your team grows. Compare rented seats with owning private AI in South Africa.",
+      "index": true,
+      "modified": "2026-12-04",
+      "file": "tools/ai-seat-cost-calculator.html",
+      "prerendered": true
+    },
+    {
+      "path": "/tools/popia-ai-policy-template",
+      "title": "Free POPIA Staff AI Policy Template (SA) | GrowthCred",
+      "description": "Build and print a one-page POPIA-aware staff AI policy for your South African firm in two minutes. Free browser tool. Not legal advice.",
+      "index": true,
+      "modified": "2026-12-04",
+      "file": "tools/popia-ai-policy-template.html",
+      "prerendered": true
+    },
+    {
+      "path": "/guides/ai-for-small-business-south-africa",
+      "title": "AI for Small Business in South Africa | GrowthCred",
+      "description": "How South African small business owners use practical AI for quotes, admin, follow-ups, and onboarding without leaking client files under POPIA.",
+      "index": true,
+      "modified": "2026-12-04",
+      "published": "2026-12-04",
+      "file": "guides/ai-for-small-business-south-africa.html",
       "prerendered": true
     },
     {

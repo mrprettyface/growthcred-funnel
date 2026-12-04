@@ -738,7 +738,7 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
   },
   {
     path: "/ai-for-law-firms", kind: "service", published: "2026-09-25",
-    title: "AI Workflows for South African Law Firms | GrowthCred",
+    title: "AI for Law Firms in South Africa | GrowthCred",
     description: "Practical AI workflows for South African law firms: controlled intake, matter summaries, chronologies and client updates with practitioner verification.",
     heading: "AI for law firms, without outsourcing professional judgement.",
     intro: "You don't need faster plausible text. You need a repeatable way to collect the facts, organise the matter and prepare first drafts. While a legal practitioner stays responsible for every authority, proposition, deadline and client commitment.",
@@ -984,7 +984,7 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
   },
   {
     path: "/guides/can-staff-paste-client-files-into-chatgpt", kind: "guide", published: "2026-10-13",
-    title: "Can Staff Paste Client Files into ChatGPT? | POPIA Guide",
+    title: "POPIA & ChatGPT: Can Staff Paste Client Files? | GrowthCred",
     description: "POPIA does not give a blanket yes or no. Check purpose, authority, safeguards, operators, cross-border transfers and your client duties first.",
     heading: "Can your staff paste client files into ChatGPT?",
     intro: "Short answer: don't paste an identifiable client file into a public AI tool until your firm has approved that exact workflow. POPIA doesn't ban every use of AI. It does require you to understand what information moves, why, who processes it and how it is protected. If you are responsible for that workflow, you need those answers first. Your Information Officer can help you decide what to check.",
@@ -1010,7 +1010,7 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
   },
   {
     path: "/guides/private-ai-popia", kind: "guide", published: "2026-10-13", updated: SEO_UPDATED,
-    title: "ChatGPT, POPIA and Private AI in South Africa | GrowthCred",
+    title: "POPIA AI Compliance & Private AI (SA) | GrowthCred",
     description: "A paid ChatGPT plan does not make a workflow POPIA-compliant. Private AI can change where work runs. You still need a lawful workflow. Not legal advice.",
     heading: "How can private AI help with POPIA?",
     answer: "Private AI does not make you POPIA-compliant. A paid ChatGPT plan does not either. Private AI can keep processing on equipment inside your business. That can reduce some exposure. You still need a lawful purpose, a limit on the data, and a person who checks the output. I am not your lawyer. Have one review your own workflow.",
@@ -1114,7 +1114,7 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
   },
   {
     path: "/quote-engine", kind: "service", published: "2026-10-25",
-    title: "Quote Engine for PPE and Uniform Quotes | GrowthCred",
+    title: "AI Quote Automation & Quote Engine (SA) | GrowthCred",
     description: "A Quote Engine drafts PPE and uniform quotes from your price list and your rules. You approve every price and every send. Ask for an audit.",
     heading: "Quotes go out. You still own the price.",
     intro: "You want PPE and uniform quotes to leave the building without you pricing every line. That is the Quote Engine. It drafts from your price list and your rules. You approve the price and the send. We quote the build after an audit. There is no price on this page.",
@@ -1158,7 +1158,7 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
   },
   {
     path: "/new-hire-trainer", kind: "service", published: "2026-10-25",
-    title: "New Hire Trainer So You Stop Training | GrowthCred",
+    title: "AI Staff Onboarding & SOP Assistant | GrowthCred",
     description: "A New Hire Trainer teaches one role from your scripts and calls. It stays inside the business. You still sign off. Ask us for a quote.",
     heading: "New hires learn the job without you in the chair.",
     intro: "You want to stop training every new person yourself. The New Hire Trainer teaches one role from your scripts, your notes and your calls. It stays inside the business. Nothing a customer sees. You still sign off. We price it after an audit. There is no price on this page.",
@@ -1317,7 +1317,208 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
       { q: "Do we need our own IT team to maintain it?", a: "No. We choose what fits your business, deploy it, and keep it updated when your prices, team, or documents change." },
       { q: "How fast can we test it on real work?", a: "Your first working result is due within 14 days of deploy starting, tested on real documents from your business with your team." },
     ],
-    related: ["/private-ai", "/guides/private-ai-popia", "/guides/ai-automation-cost-south-africa", "/data-and-security", "/faq", "/call"],
+    related: ["/private-ai", "/guides/private-ai-popia", "/guides/ai-automation-cost-south-africa", "/tools/ai-seat-cost-calculator", "/data-and-security", "/faq", "/call"],
+  },
+  {
+    path: "/tools/ai-seat-cost-calculator",
+    kind: "tool",
+    published: "2026-12-04",
+    updated: "2026-12-04",
+    title: "AI Subscription Cost Calculator (ZAR) | GrowthCred",
+    description: "Calculate your 3-year per-seat AI subscription cost in rands as your team grows. Compare rented seats with owning private AI in South Africa.",
+    heading: "What are monthly AI seats costing your firm?",
+    answer: "Paid AI tools charge per user every month. Multiply that seat fee by your team and future hires over three years. You pay rent forever and still own nothing.",
+    intro: "One monthly AI seat looks harmless on your card statement. Now count your whole team. Add next year's hires. Use this calculator to see your three-year seat cost in rands.",
+    sections: [
+      {
+        title: "Why per-seat AI bills creep up quietly",
+        paragraphs: [
+          "OpenAI and other software vendors price paid team plans per user, every month. One seat feels tiny. Twelve seats across sales, admin, and management add up fast.",
+          "Every new hire adds another licence. You pay that bill forever. Meanwhile, your team still pastes company documents into outside chat tabs.",
+        ],
+      },
+      {
+        title: "Use your own numbers, then compare",
+        paragraphs: [
+          "Move the sliders to match your team size, your monthly spend per user in rands, and your yearly hires. The calculator shows plain arithmetic from your inputs.",
+          "Want to stop renting seats and keep files inside your building? Read our cheaper private AI guide or ask us to scope your firm.",
+        ],
+        links: [
+          { index: 1, phrase: "cheaper private AI guide", href: "/guides/cheaper-ai-without-sending-client-files" },
+          { index: 1, phrase: "ask us to scope", href: "/call" },
+        ],
+      },
+    ],
+    sources: [
+      { label: "OpenAI: ChatGPT plans and per-seat pricing", href: "https://openai.com/chatgpt/pricing/" },
+    ],
+    faq: [
+      { q: "Does this calculator assume a fixed ChatGPT or Copilot price?", a: "No. Exchange rates and vendor tiers move. You enter your own monthly spend per user in rands so the total matches what you actually pay." },
+      { q: "When does owning private AI start making sense?", a: "When several people use AI every week on repeat work, seat bills and data exposure grow together. We scope your exact numbers before you commit." },
+      { q: "What else does private AI fix besides seat fees?", a: "Your files stay on equipment set up for you. Your team queries your own Company Brain instead of re-explaining your rules in every prompt." },
+    ],
+    ctas: [
+      { to: "/call", label: "Scope owned private AI" },
+      { to: "/guides/cheaper-ai-without-sending-client-files", label: "Read the cheaper private AI guide" },
+    ],
+    related: ["/guides/cheaper-ai-without-sending-client-files", "/private-ai", "/tools/admin-time-calculator", "/guides/ai-automation-cost-south-africa", "/faq", "/call"],
+  },
+  {
+    path: "/tools/popia-ai-policy-template",
+    kind: "tool",
+    published: "2026-12-04",
+    updated: "2026-12-04",
+    title: "Free POPIA Staff AI Policy Template (SA) | GrowthCred",
+    description: "Build and print a one-page POPIA-aware staff AI policy for your South African firm in two minutes. Free browser tool. Not legal advice.",
+    heading: "Free POPIA staff AI policy template for SA firms.",
+    answer: "A one-page AI policy tells your team which tools you approve and what client data stays out of public chats. You also set who signs off work before it goes out.",
+    intro: "Banning AI pushes your staff onto personal phones. Ignoring it puts your client files into public tabs. Build your one-page policy below, then review it with your Information Officer.",
+    sections: [
+      {
+        title: "What your South African AI policy should cover",
+        paragraphs: [
+          "Keep it short enough that your staff remember it on a busy Tuesday. Name your approved tools. List what must never go into public chat windows.",
+          "Name who approves each workflow under POPIA sections 19, 20, 21, and 72. Make sure a person checks every quote, figure, and client draft before sending.",
+        ],
+      },
+      {
+        title: "Pair your policy with a safe route inside your firm",
+        paragraphs: [
+          "Your policy works best when your team has a safe tool for real work. Pair it with our POPIA staff training checklist or move repeat work onto private AI inside your building.",
+          "This builder gives you an operational starting template, not legal advice. Have your Information Officer or attorney check it against your client mandates.",
+        ],
+        links: [
+          { index: 0, phrase: "POPIA staff training checklist", href: "/guides/popia-safe-ai-policy-staff-training-checklist" },
+          { index: 0, phrase: "private AI inside your building", href: "/private-ai" },
+        ],
+      },
+    ],
+    sources: [
+      { label: "South African Government: Protection of Personal Information Act 4 of 2013", href: "https://www.gov.za/documents/protection-personal-information-act" },
+      { label: "Information Regulator: Condition 7 security safeguards, sections 19–22", href: "https://inforegulator.org.za/knowledge-base/category/popia/chapter-3-conditions-for-lawful-processing/part-a-processing-of-personal-information-in-general/condition-7-security-safeguards/" },
+    ],
+    faq: [
+      { q: "Is this free POPIA AI policy template legal advice?", a: "No. It gives you a practical starting template. Have your Information Officer or attorney adapt it to your contracts and sector rules." },
+      { q: "Does the builder save or send my company details anywhere?", a: "No. Everything runs locally in your browser. Nothing you type leaves your computer." },
+      { q: "How do we stop staff pasting client files into ChatGPT?", a: "Give your team a safe alternative. Train them on redacted examples, or deploy private AI inside your firm so client files stay in your building." },
+    ],
+    ctas: [
+      { to: "/call", label: "Ask about private AI for your firm" },
+      { to: "/guides/can-staff-paste-client-files-into-chatgpt", label: "Read the POPIA & ChatGPT guide" },
+    ],
+    related: ["/guides/can-staff-paste-client-files-into-chatgpt", "/guides/private-ai-popia", "/guides/popia-safe-ai-policy-staff-training-checklist", "/data-and-security", "/private-ai", "/call"],
+  },
+  {
+    path: "/guides/ai-for-small-business-south-africa",
+    kind: "guide",
+    published: "2026-12-04",
+    updated: "2026-12-04",
+    title: "AI for Small Business in South Africa | GrowthCred",
+    description: "How South African small business owners use practical AI for quotes, admin, follow-ups, and onboarding without leaking client files under POPIA.",
+    heading: "AI for small business in South Africa.",
+    answer: "Start small. Pick one repeat job that still waits on you: quotes, follow-ups, admin, or new-hire questions. Write your rules down first, keep client data safe under POPIA, and measure hours saved.",
+    intro: "Most AI advice is built for overseas teams with huge IT budgets. If you run a South African small business, you want fewer late nights, faster quotes, and safe client files. Here is how to start without the hype.",
+    article: {
+      pain: "You wear every hat in the business. Quotes, staff questions, follow-ups, and admin all queue on your desk while you try to grow.",
+      wayOut: "Capture your rules once, automate one repeat bottleneck at a time, and keep your team in control of every client send.",
+      quickAnswer: "Start with one repeat bottleneck — quotes, proposals, follow-ups, or onboarding. Back it with your Business Brain and clear POPIA boundaries.",
+      learnItems: [
+        "Which four jobs pay back fastest for South African small business owners",
+        "How to keep client files safe under POPIA and avoid rising per-seat AI rent",
+      ],
+      why: "GrowthCred builds private AI and runs hands-on training from Rosebank, Johannesburg. I have given seven AI talks at WeWork, teach AI at Melsoft Academy, and co-developed an AI system presented at Parliament.",
+      minutes: 5,
+      hero: {
+        name: "brain",
+        alt: "Practical AI for South African small businesses organised around one Business Brain and repeatable workflows",
+        caption: "One Business Brain. Clear rules. Less work stuck on the owner's desk.",
+      },
+    },
+    sections: [
+      {
+        title: "Why most South African SMEs stall after buying a chat subscription",
+        paragraphs: [
+          "You sign up for ChatGPT or Copilot. You try a few prompts. The answers sound American, generic, and wrong on your pricing.",
+          "So you go back to doing it yourself. The problem is not the AI. A rented tool starts every morning knowing nothing about your firm.",
+          "Fix that first. Write down your Business Brain: what you sell, your prices, your rules, your tone, and what must never go wrong.",
+        ],
+        links: [
+          { index: 2, phrase: "Business Brain", href: "/brain" },
+        ],
+      },
+      {
+        title: "Four jobs that pay back fastest for small businesses",
+        paragraphs: [
+          "Do not automate everything at once. Pick one task that waits on you every single week.",
+          "Quotes and proposals come first: draft from your price list with a Quote Engine while you approve the number. Lead follow-ups come next so warm leads stop going cold.",
+          "New-hire onboarding is third: a New Hire Trainer answers repeat role questions from your own notes. Finally, price your busy work with our admin time calculator.",
+        ],
+        links: [
+          { index: 1, phrase: "Quote Engine", href: "/quote-engine" },
+          { index: 1, phrase: "Lead follow-ups", href: "/ai-follow-up-automation" },
+          { index: 2, phrase: "New Hire Trainer", href: "/new-hire-trainer" },
+          { index: 2, phrase: "admin time calculator", href: "/tools/admin-time-calculator" },
+        ],
+      },
+      {
+        title: "Custom AI workflows vs. renting per-seat software",
+        paragraphs: [
+          "Every paid seat adds another monthly bill on your card. OpenAI prices paid team plans per user every month. Check your three-year total with our AI seat cost calculator.",
+          "Custom AI workflows and private AI work differently. We build around your real files and set up equipment inside your firm. Your team stops waiting on you.",
+          "Your people still approve every price, contract, and client email. AI handles the repeat prep. You lead.",
+        ],
+        links: [
+          { index: 0, phrase: "AI seat cost calculator", href: "/tools/ai-seat-cost-calculator" },
+          { index: 1, phrase: "private AI", href: "/private-ai" },
+        ],
+      },
+      {
+        title: "Keep client files safe under POPIA from day one",
+        paragraphs: [
+          "Ask yourself where your client IDs, quotes, and contracts go right now. Under POPIA sections 21 and 72, personal information stays your responsibility.",
+          "Start with a plain one-page rule your team can follow. Build a starting draft in two minutes with our free POPIA staff AI policy template.",
+          "When you handle sensitive legal, financial, or client files daily, keep them inside your building on private AI instead of public chat tabs.",
+        ],
+        links: [
+          { index: 1, phrase: "POPIA staff AI policy template", href: "/tools/popia-ai-policy-template" },
+          { index: 2, phrase: "private AI", href: "/guides/private-ai-popia" },
+        ],
+      },
+      {
+        title: "Three ways to start this week",
+        paragraphs: [
+          "Want to learn the method and build your first workflow yourself? Join our one-day online workshop at R990.",
+          "Want your whole staff trained on their own real documents? Look at live corporate AI training in Johannesburg or online.",
+          "Want us to build and hand over your own private AI with a first working result in 14 days? Apply for a scoping call. If the Command Core doesn't give you back at least 20% of your week, the engagement is on us.",
+        ],
+        links: [
+          { index: 0, phrase: "one-day online workshop", href: "/workshop" },
+          { index: 1, phrase: "corporate AI training", href: "/corporate-ai-training" },
+          { index: 2, phrase: "Apply for a scoping call", href: "/call" },
+        ],
+      },
+    ],
+    guide: {
+      after: 1,
+      line: "Want all seven implementation steps in one place? Grab the free AI Implementation Guide.",
+    },
+    close: {
+      line: "Stop being the bottleneck in your own small business.",
+      ask: "Pick one repeat job and let us scope it with you.",
+      cta: { to: "/call", label: "Apply to work with us" },
+    },
+    sources: [
+      { label: "OpenAI: ChatGPT plans and per-seat pricing", href: "https://openai.com/chatgpt/pricing/" },
+      { label: "POPIA Section 21: Security safeguards on information processed by an operator", href: "https://popia.co.za/section-21-security-measures-on-information-processed-by-operator/" },
+      { label: "POPIA Section 72: Transfers of personal information outside the Republic", href: "https://popia.co.za/section-72-transfers-of-personal-information-outside-republic/" },
+    ],
+    faq: [
+      { q: "What is the best first AI project for a South African small business?", a: "Start with one repeat job that slows cashflow or waits on you. Bulk quotes, proposals, follow-ups, or new-hire onboarding pay back fastest." },
+      { q: "How much does it cost to get started with GrowthCred?", a: "Our live one-day online workshop for owners is R990 at the founding rate. Corporate training is priced per employee, and Command Core builds are scoped on your call." },
+      { q: "Can small businesses use AI safely under POPIA?", a: "Yes. Set clear rules on external tools, keep human sign-off on client outputs, and move sensitive files onto private AI inside your firm." },
+      { q: "Do I need a technical team to run private AI?", a: "No. We choose the equipment, set it up around your files, train your people, and maintain it for you." },
+    ],
+    related: ["/private-ai", "/tools/ai-seat-cost-calculator", "/tools/popia-ai-policy-template", "/workshop", "/corporate-ai-training", "/faq", "/call"],
   },
 ];
 export const SEARCH_PAGES: SearchPage[] = applyGeminiOverlay(SEARCH_PAGE_SOURCE);

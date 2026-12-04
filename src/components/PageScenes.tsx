@@ -190,6 +190,38 @@ export const PAGE_SCENES: Record<string, ReactElement> = {
     </>
   ),
 
+  /* AI seat cost calculator — rising stacked monthly seat blocks vs one solid home base. */
+  "/tools/ai-seat-cost-calculator": (
+    <>
+      <Figure x={38} y={62} arms="M0 10 l-13 12 M0 10 l20 -6" />
+      <rect x="90" y="76" width="16" height="32" rx="3" />
+      <rect x="114" y="56" width="16" height="52" rx="3" />
+      <rect x="138" y="34" width="16" height="74" rx="3" fill={GOLD} stroke="none" />
+      <path d="M84 114h76" />
+    </>
+  ),
+
+  /* POPIA staff AI policy template — one-page policy shield with check ticks. */
+  "/tools/popia-ai-policy-template": (
+    <>
+      <Figure x={40} y={62} arms="M0 10 l-13 12 M0 10 l20 -4" />
+      <rect x="92" y="26" width="56" height="78" rx="6" />
+      <path d="M104 46h32M104 60h26M104 74h20" />
+      <circle cx="144" cy="92" r="14" fill={GOLD} stroke="none" />
+      <path d="M138 92l4 4 8-9" stroke="#1a1a24" />
+    </>
+  ),
+
+  /* AI for small business South Africa — owner standing beside one connected hub. */
+  "/guides/ai-for-small-business-south-africa": (
+    <>
+      <Figure x={40} y={62} arms="M0 10 l-13 12 M0 10 l22 -4" />
+      <rect x="94" y="42" width="56" height="52" rx="8" />
+      <circle cx="122" cy="68" r="11" fill={GOLD} stroke="none" />
+      <path d="M82 54h12M82 82h12M150 54h12M150 82h12" />
+    </>
+  ),
+
   /* Free resources — a folder that is open and ready to use. */
   "/playbook": (
     <>

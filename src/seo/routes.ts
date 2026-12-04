@@ -10,7 +10,7 @@ import { WORKSHOP } from "../lib/offers";
 export const SITE = "https://growthcred.co.za";
 export type RouteMeta = {path:string; title:string; description:string; index:boolean; canonical?:string; modified?:string; published?:string};
 export const ROUTES: RouteMeta[] = [
-  {path:"/",title:"Private AI Implementation in South Africa | GrowthCred",description:"Private AI implementation and AI automation in South Africa. Your own AI on equipment we deploy, built around your business. No per-seat subscriptions.",index:true,modified:REVIEWED},
+  {path:"/",title:"GrowthCred | Private AI Implementation in South Africa",description:"GrowthCred builds private AI and AI automation for South African owners. Own your intelligence on equipment we deploy — no per-seat fees.",index:true,modified:REVIEWED},
   {path:PRIVATE_AI_PATH,title:"Private AI South Africa: Own Your Intelligence | GrowthCred",description:"Your own AI, on your own equipment, set up around your business. Why firms are moving AI in-house, what owning costs, and when it's the wrong call.",index:true,published:"2026-09-29",modified:"2026-09-29"},
   {path:CORPORATE_PATH,title:"Corporate AI Training in South Africa | GrowthCred",description:"Live AI training for South African teams. Onsite in Johannesburg or online. We time your reports, then measure. Quoted per person. Not a video course.",index:true,published:"2026-09-25",modified:"2026-11-17"},
   {path:"/shop",title:"GrowthCred Shop | Tees Printed in South Africa",description:"GC Mark, Dream and FREE WiFi tees from GrowthCred. Printed on demand in South Africa. Ships in 5 to 7 working days. S to 3XL.",index:true,published:"2026-11-25",modified:"2026-11-25"},
