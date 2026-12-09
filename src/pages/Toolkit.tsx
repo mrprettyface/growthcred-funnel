@@ -28,7 +28,7 @@ import {
 } from "../lib/toolkit";
 
 /**
- * /toolkit — the JCCI members' resource vault.
+ * /toolkit — the 10 Hours Back System, GrowthCred's free AI kit.
  *
  * Two states on one route. Locked: a single short form (first name, email, a
  * ticked yes to one email a day). Unlocked: the whole kit, laid out so nobody
@@ -107,12 +107,12 @@ function Punch({ children, dark = false }: { children: ReactNode; dark?: boolean
   );
 }
 
-/** Who the kit is from, and a way out for a shared device. */
+/** What this is, and a way out for a shared device. */
 function PartnerStrip({ onLeave }: { onLeave?: () => void }) {
   return (
     <div data-hm="topbar" className={`${BWRAP} flex items-center justify-between gap-4 pt-5`}>
       <span className="font-mono text-[12px] uppercase tracking-[0.18em] text-muted">
-        {TOOLKIT.partner} &times; GrowthCred &middot; Members&rsquo; toolkit
+        GrowthCred &middot; {TOOLKIT.name}
       </span>
       {onLeave ? (
         <button
@@ -127,15 +127,12 @@ function PartnerStrip({ onLeave }: { onLeave?: () => void }) {
   );
 }
 
-/** The promise and where the kit came from, then the site footer. */
+/** The kit's own promise line, then the site footer. */
 function PageEnd() {
   return (
     <>
       <div data-hm="v-footer" className={`${WRAP} pt-14 font-mono text-[12px] uppercase leading-relaxed tracking-[0.12em] text-muted`}>
         <p>{TOOLKIT.promiseLine}</p>
-        <p className="mt-2">
-          Made for the {TOOLKIT.partner} webinar, {TOOLKIT.when}
-        </p>
       </div>
       <Footer />
     </>
@@ -241,7 +238,7 @@ function Gate({ onUnlock }: { onUnlock: (a: ToolkitAccess) => void }) {
           <Bento>
             <Tile tone="gold" className="gc-hero-settle flex flex-col justify-between lg:col-span-7 lg:px-12 lg:py-12">
               <div data-hm="gate-hero">
-                <Label onGold>For the people who were in the room</Label>
+                <Label onGold>Free AI toolkit for business owners</Label>
                 <h1 className="mt-5 max-w-[19ch] text-[length:clamp(2.3rem,4.6vw,4rem)] leading-[1.15] tracking-[-0.045em] text-midnight">
                   {TOOLKIT.headlineLead}{" "}
                   <span className="inline rounded-[0.5rem] bg-white px-[0.18em] py-[0.03em] [box-decoration-break:clone] [-webkit-box-decoration-break:clone]">
@@ -254,7 +251,7 @@ function Gate({ onUnlock }: { onUnlock: (a: ToolkitAccess) => void }) {
                 {[
                   [String(counts.total), "playbooks & tools"],
                   [String(counts.files), "PDF, Word & Excel"],
-                  ["R0", "for you tonight"],
+                  ["R0", "to open it today"],
                 ].map(([n, l]) => (
                   <div key={l} className="bg-gold-soft px-3 py-4 md:px-5">
                     <dt className="sr-only">{l}</dt>
@@ -344,6 +341,7 @@ function Gate({ onUnlock }: { onUnlock: (a: ToolkitAccess) => void }) {
           <div className="max-w-[60ch]">
             <Label dark>{TOOLKIT.name}</Label>
             <h2 className={`mt-5 ${H2} text-cream`}>What&rsquo;s behind the door</h2>
+            <p className="mt-6 max-w-[52ch] text-lg leading-relaxed text-cream/75">{TOOLKIT.doorSub}</p>
           </div>
           <Reveal className="mt-12 grid gap-5 sm:grid-cols-2">
             {GROUPS.map((g, gi) => (
@@ -355,7 +353,7 @@ function Gate({ onUnlock }: { onUnlock: (a: ToolkitAccess) => void }) {
               </article>
             ))}
           </Reveal>
-          <Punch dark>{TOOLKIT.headlineMark}</Punch>
+          <Punch dark>{TOOLKIT.doorPunch}</Punch>
           <div className="mt-10 text-center">
             <PillLink to="#gate-top" className="whitespace-nowrap px-5 sm:px-8">
               Open my toolkit
@@ -802,7 +800,7 @@ function Vault({ access, onLeave }: { access: ToolkitAccess; onLeave: () => void
                 Ten days. <span className="cc-gold-text">Thirty minutes a day.</span>
               </h2>
               <p className="mt-6 text-lg leading-relaxed text-cream/75">
-                One small job a day, in the order that pays back fastest. Do Day 0 tonight while the talk is fresh. Tap any day to open the file it uses.
+                One small job a day, in the order that pays back fastest. Do Day 0 tonight. Then watch Day 4: it’s the day AI starts to sound like you. Tap any day to open the file it uses.
               </p>
             </div>
             <PrivateAiScene name="seed" size="inline" className="w-full max-w-[340px] shrink-0" />
@@ -849,6 +847,7 @@ function Vault({ access, onLeave }: { access: ToolkitAccess; onLeave: () => void
               {ind ? <>, and how a <strong>{ind.label.toLowerCase()}</strong> business uses it</> : <>, and how it plays out in your industry</>}.
               PDFs to read. Word and Excel files to make your own.
             </p>
+            <p className="mt-4 border-l-2 border-gold pl-4 text-lg leading-relaxed text-midnight">{TOOLKIT.kitLoop}</p>
           </div>
 
           {GROUPS.map((g, gi) => {
@@ -939,10 +938,10 @@ function Vault({ access, onLeave }: { access: ToolkitAccess; onLeave: () => void
               <p className="font-mono text-[12px] uppercase tracking-[0.18em] text-gold">Stuck on a file?</p>
               <h2 className="mt-3 text-3xl text-cream md:text-4xl">Ask me. On WhatsApp.</h2>
               <p className="mt-4 flex-1 leading-relaxed text-cream/75">
-                Tell me which file and where you got stuck. You were in the room, so you&rsquo;re not a stranger. The message opens with that already typed.
+                Tell me which file and where you got stuck. The message opens with that already typed, so all you add is the question.
               </p>
               <a
-                href={whatsappUrl(`Hi Phila, I'm ${first} from the ${TOOLKIT.partner} webinar. I'm stuck on the toolkit: `)}
+                href={whatsappUrl(`Hi Phila, I'm ${first}. I'm using the 10 Hours Back System and I'm stuck on: `)}
                 target="_blank"
                 rel="noreferrer"
                 data-track="whatsapp"

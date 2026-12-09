@@ -44,8 +44,12 @@
 > **9 Dec 2026 — the `/private-ai` look (Phila).** Site header and footer, a
 > gold bento hero, dark DarkBackdrop bands, the `/private-ai` stick scenes
 > (`PrivateAiScene`, 10 on the vault, 5 on the gate), Reveal, cc-card hovers,
-> Punch lines and the Johannesburg photo close. Same copy, behaviour and
-> tracking. Gates: [GATES-toolkit-look.md](GATES-toolkit-look.md). The live
+> Punch lines and the Johannesburg photo close. Same behaviour and tracking.
+> The copy no longer mentions JCCI: it is written for any owner, about the
+> value, with one open loop ("one file makes every other one work", teased in
+> the hero, the door section and the welcome, closed in the kit by naming the
+> Brain Builder) and a "So what's the catch?" FAQ. The kit's Word files never
+> named JCCI or the webinar (checked 9 Dec), so the files need no change. Gates: [GATES-toolkit-look.md](GATES-toolkit-look.md). The live
 > project has no `toolkit_events` table yet (inserts 404), so the insights
 > page is empty until `supabase/toolkit-events.sql` is run.
 

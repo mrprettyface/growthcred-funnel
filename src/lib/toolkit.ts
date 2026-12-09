@@ -1,5 +1,7 @@
 /**
- * The 10 Hours Back System, as handed to the JCCI webinar room.
+ * The 10 Hours Back System: GrowthCred's free AI kit at /toolkit. First made
+ * for a chamber webinar in Nov 2026; since 9 Dec 2026 (Phila) it is written for
+ * any owner, about the value they get, with open loops for the sceptical reader.
  *
  * Every resource here is a real file in public/downloads/toolkit/. The guides
  * (where, how, win, ideas, by industry) are written from what each file
@@ -47,15 +49,17 @@ const docx = (f: string, cta = "Edit in Word"): FileRef => ({ kind: "docx", href
 const xlsx = (f: string, cta = "Open in Excel"): FileRef => ({ kind: "xlsx", href: `${D}${f}.xlsx`, cta });
 
 export const TOOLKIT = {
-  partner: "JCCI",
-  when: "18 November 2026",
   name: "The 10 Hours Back System",
-  headlineLead: "You came for the talk.",
-  headlineMark: "Take the whole system home.",
-  sub: "The 10 Hours Back System: the playbooks, templates and trackers behind tonight’s session. It’s normally a paid GrowthCred package. If you were in the room, it’s yours.",
+  headlineLead: "You do the same jobs every week.",
+  headlineMark: "Hand them to AI.",
+  sub: "The 10 Hours Back System is twelve playbooks, templates and trackers I hand to business owners. Ten days, thirty minutes a day. It’s normally a paid GrowthCred package. Here, it’s free. And one file in it makes every other one work. It’s not the one you’d guess.",
+  /** Open loop: `sub` and `welcomeSub` tease the one file that matters most; `kitLoop` names it (the Brain Builder). */
+  doorSub: "Four shelves. Open them in order. The second shelf holds the file that makes the rest work. You’ll be tempted to skip it, because it feels like homework. Don’t.",
+  doorPunch: "Two fields. Twelve tools. One of them changes how AI answers you.",
+  kitLoop: "The file that makes the rest work is 01, the Brain Builder. It feels like homework. It’s fifteen minutes of writing your business down, and then AI stops answering like it has never met you. The other three engines run on it.",
   welcomeTail: "Your kit is ready.",
   welcomeSub:
-    "Here’s the thing about free kits. Most people download them and never open them. So this page doesn’t just hand you files. It tells you which one to open first, what to do with it, and what it looks like in a business like yours.",
+    "Here’s the thing about free kits. Most people download them and never open them. So this page doesn’t just hand you files. It tells you which one to open first, what to do with it, and what it looks like in a business like yours. And one file matters more than all the others. Keep reading.",
   closeTitle: "Want it built for you instead?",
   closeBody:
     "The kit teaches the system. It can’t sit next to you, catch your mistakes or hold you to a deadline. If you’d rather we set it up in your business with you, apply. I’ll tell you honestly if it’s a fit.",
@@ -613,7 +617,7 @@ export const PAINS: { key: string; label: string; start: string; why: string }[]
     key: "explain",
     label: "AI gives me generic answers. I keep re-explaining my business.",
     start: "brain",
-    why: "That’s the Chat Trap from the talk. The fix isn’t a better prompt. It’s writing your business down once. Fifteen minutes and AI knows you.",
+    why: "That’s the Chat Trap. Every new chat starts from zero, so you explain yourself again. The fix isn’t a better prompt. It’s writing your business down once. Fifteen minutes and AI knows you.",
   },
   {
     key: "whatsapp",
@@ -660,7 +664,11 @@ export const FIRST_WEEK: { day: string; task: string; detail: string; resource: 
 export const TOOLKIT_FAQ: { q: string; a: string }[] = [
   {
     q: "Is this really free?",
-    a: "Yes. The kit is normally a paid GrowthCred package. Because you came to the JCCI session, it’s yours. No card, no trial. The only thing you agreed to is one short email a day, and you can stop those whenever you like.",
+    a: "Yes. The kit is normally a paid GrowthCred package. Here, it’s yours. No card, no trial. The only thing you agree to is one short email a day, and you can stop those whenever you like.",
+  },
+  {
+    q: "So what’s the catch?",
+    a: "There isn’t one. There is a reason, though. Some owners use the kit, see what it does, and decide they’d rather we build it for them. That’s how it pays for itself. If you’d rather do it all yourself, that’s completely fine. You keep every file.",
   },
   {
     q: "Do I need to be technical?",
