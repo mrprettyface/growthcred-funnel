@@ -41,6 +41,13 @@
 > downloads, guides and tabs, and draws a click heatmap per screen.
 > **Nothing sends the daily email yet** — the consent is stored; connect the
 > rows to an email tool with an unsubscribe link before the first send.
+> **9 Dec 2026 — the `/private-ai` look (Phila).** Site header and footer, a
+> gold bento hero, dark DarkBackdrop bands, the `/private-ai` stick scenes
+> (`PrivateAiScene`, 10 on the vault, 5 on the gate), Reveal, cc-card hovers,
+> Punch lines and the Johannesburg photo close. Same copy, behaviour and
+> tracking. Gates: [GATES-toolkit-look.md](GATES-toolkit-look.md). The live
+> project has no `toolkit_events` table yet (inserts 404), so the insights
+> page is empty until `supabase/toolkit-events.sql` is run.
 
 > **11 November 2026 — `/webinar` is the JCCI registration funnel.** Phila's
 > brief for the JCCI × GrowthCred webinar on **Wednesday 18 November 2026,
