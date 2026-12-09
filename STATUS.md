@@ -263,6 +263,11 @@
 > `/ai-implementation-guide`) opens about a second after arrival on
 > desktop and after 8 s or 25% scroll on phones (Phila, 26 Sep), never on form/checkout pages, and rests 14 days once closed.
 > Opt-ins go to `magnet_signups` (slug `ai-implementation-guide`).
+> **Since 9 Dec 2026 (Phila):** the card delivers the JCCI toolkit, the 10 Hours
+> Back System at `/toolkit`, as it is (JCCI wording kept). A sign-up also unlocks
+> the toolkit's gate in that browser, and the guide email links `/toolkit`
+> (needs the `contact-autoresponder` redeploy). The article stays at
+> `/ai-implementation-guide` for the links that point to it.
 > **Capture (26 Sep, n8n parked):** live project `xnybzdbnbovirqwtpddn` has
 > every table; anon inserts into `applications` and `magnet_signups` verified
 > with rows the database had to reject (nothing written). Each /call

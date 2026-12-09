@@ -962,7 +962,7 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
         "Who am I to tell you this? I've given seven AI talks at WeWork Johannesburg. I co-developed an AI system presented at Parliament. I've built five companies with AI. I won't show you a law-firm case study, because I haven't published one yet. That's exactly why the guarantee exists.",
       ] },
     ],
-    guide: { after: 4, line: "If this sounds like your firm, get the free AI Implementation Guide. Seven steps to put AI into the way you already work, inside the tools you already use. No new software. No rebuild." },
+    guide: { after: 4, line: "If this sounds like your firm, get the free AI Implementation Guide. Playbooks, templates and trackers that put AI into the way you already work, inside the tools you already use. No new software. No rebuild." },
     close: {
       line: "Faster, cheaper, no risk. You don't have to be convinced. You just have to look at the 7% you never collect, and ask how long you want to leave it on the table. You practise law. We handle the rest.",
       ask: "Want us to do this for you? Apply.",

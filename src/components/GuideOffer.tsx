@@ -4,7 +4,8 @@ import { Button } from "./ui";
 import { GuideCover } from "./GuideCover";
 import { captureMagnetSignup, submitContactMessage } from "../lib/supabase";
 import { track } from "../lib/analytics";
-import { GUIDE_EVENT, GUIDE_OFFER, GUIDE_PATH, GUIDE_SLUG } from "../lib/guide";
+import { GUIDE_DELIVERY_PATH, GUIDE_EVENT, GUIDE_OFFER, GUIDE_PATH, GUIDE_SLUG } from "../lib/guide";
+import { saveAccess } from "../lib/toolkitAccess";
 
 /**
  * The site-wide offer of the AI Implementation Guide.
@@ -27,8 +28,12 @@ import { GUIDE_EVENT, GUIDE_OFFER, GUIDE_PATH, GUIDE_SLUG } from "../lib/guide";
  * `contact-autoresponder` function as source "ai_guide", which emails the
  * visitor the guide and tells the business inbox. That flag waits until the
  * function version with the guide email is deployed: the older one would send
- * its generic "we got your message" reply instead. The guide opens on the spot
+ * its generic "we got your message" reply instead. The kit opens on the spot
  * either way.
+ *
+ * What they get (Phila, 9 Dec 2026): the JCCI toolkit at /toolkit, as it is.
+ * Signing up here also unlocks the toolkit's own gate in this browser, so
+ * nobody fills in a second form for the thing they just asked for.
  */
 
 const KEY = "gc_guide_offer";
@@ -79,7 +84,7 @@ export function GuideOffer() {
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
   const [tried, setTried] = useState(false);
   const shown = useRef(false);
-  const emailing = import.meta.env.VITE_GUIDE_EMAIL === "1";
+  const emailing = import.meta.env.VITE_GUIDE_EMAIL !== "0" && import.meta.env.VITE_GUIDE_EMAIL !== "false";
 
   const eligible = !SKIP.some((p) => pathname === p || pathname.startsWith(p + "/"));
 
@@ -113,7 +118,7 @@ export function GuideOffer() {
     const openNow = () => {
       flagged.__gcGuideRequested = false;
       if (claimed()) {
-        navigate(GUIDE_PATH);
+        navigate(GUIDE_DELIVERY_PATH);
         return;
       }
       shown.current = true;
@@ -185,6 +190,7 @@ export function GuideOffer() {
       return;
     }
     remember("claimed");
+    saveAccess({ name: name.trim(), email: email.trim(), at: new Date().toISOString() });
     track("guide_offer_claim", { path: pathname });
     setState("done");
   }
@@ -225,7 +231,7 @@ export function GuideOffer() {
             </div>
           </div>
           <Link
-            to={GUIDE_PATH}
+            to={GUIDE_DELIVERY_PATH}
             onClick={() => setOpen(false)}
             className="mt-5 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-gold px-6 font-semibold text-midnight no-underline hover:bg-gold-soft"
           >

@@ -22,6 +22,8 @@ export default function BuildPage() {
   const { order, setOrder } = useOrder();
 
   const [timing, setTiming] = useState("");
+  const [contactName, setContactName] = useState(order?.name ?? "");
+  const [contactEmail, setContactEmail] = useState(order?.email ?? "");
   const [industry, setIndustry] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
   const [availability, setAvailability] = useState("");
@@ -32,14 +34,17 @@ export default function BuildPage() {
 
   useEffect(() => track("build_view"), []);
 
-  const ready = timing !== "" && industry.trim() !== "" && whatsapp.trim() !== "";
+  const applicantName = (order?.name || contactName).trim();
+  const applicantEmail = (order?.email || contactEmail).trim();
+  const emailOk = /.+@.+\..+/.test(applicantEmail);
+  const ready = timing !== "" && industry.trim() !== "" && whatsapp.trim() !== "" && (Boolean(order?.email) || emailOk);
 
   const customSystemEmail = mailtoHref("I want a custom system", [
     "Hey, I want a custom system.",
     "",
     `Order reference: ${order?.reference ?? ""}`,
-    `Name: ${order?.name ?? ""}`,
-    `Email: ${order?.email ?? ""}`,
+    `Name: ${applicantName}`,
+    `Email: ${applicantEmail}`,
     `Industry: ${industry}`,
     `When I want to start: ${timing}`,
     `Availability for an audit call: ${availability}`,
@@ -60,8 +65,8 @@ export default function BuildPage() {
 
     const result = await submitBuildRequest({
       reference: order?.reference ?? "NO-REF",
-      name: order?.name ?? "",
-      email: order?.email ?? "",
+      name: applicantName,
+      email: applicantEmail,
       whatsapp,
       industry,
       invest_timing: timing,
@@ -189,6 +194,35 @@ export default function BuildPage() {
           </fieldset>
 
           <div className="mt-6 grid gap-5">
+            {!order?.email && (
+              <>
+                <div>
+                  <label htmlFor="build-name" className="mb-1.5 block text-sm font-semibold text-midnight">
+                    Your name
+                  </label>
+                  <input
+                    id="build-name"
+                    value={contactName}
+                    onChange={(e) => setContactName(e.target.value)}
+                    placeholder="Thabo Mokoena"
+                    className="min-h-12 w-full rounded-xl border border-midnight/15 px-4 outline-none focus:border-gold"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="build-email" className="mb-1.5 block text-sm font-semibold text-midnight">
+                    Your email <span className="text-muted">(so we can confirm your audit)</span>
+                  </label>
+                  <input
+                    id="build-email"
+                    type="email"
+                    value={contactEmail}
+                    onChange={(e) => setContactEmail(e.target.value)}
+                    placeholder="you@company.co.za"
+                    className="min-h-12 w-full rounded-xl border border-midnight/15 px-4 outline-none focus:border-gold"
+                  />
+                </div>
+              </>
+            )}
             <div>
               <label htmlFor="industry" className="mb-1.5 block text-sm font-semibold text-midnight">
                 What industry are you in?
@@ -251,7 +285,9 @@ export default function BuildPage() {
           )}
           {!ready && (
             <p className="mt-2 text-center text-xs text-muted">
-              Answer the timing, industry and WhatsApp above to continue.
+              {!order?.email && !emailOk
+                ? "Add your email, timing, industry and WhatsApp above to continue."
+                : "Answer the timing, industry and WhatsApp above to continue."}
             </p>
           )}
         </form>

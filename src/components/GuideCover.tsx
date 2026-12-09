@@ -36,7 +36,7 @@ export function GuideCover({ className = "w-28" }: { className?: string }) {
 
       <g fontFamily="var(--font-mono)" fill="#c8a04a" fontSize="6" letterSpacing="1.4">
         <text x="18" y="22">GROWTHCRED</text>
-        <text x="18" y="152">7 STEPS · FREE GUIDE</text>
+        <text x="18" y="152">12 FILES · FREE KIT</text>
       </g>
       <path d="M18 30h22" stroke="#c8a04a" strokeWidth="1.2" />
 

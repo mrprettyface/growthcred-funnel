@@ -91,6 +91,7 @@ export function structuredData(meta:RouteMeta) {
   const course=courseFor(meta,url);
   if(course) graph.push(course);
   if(page?.kind==="service"||page?.kind==="situation") graph.push({"@type":"Service",name:page.heading,description:page.intro,provider:{"@id":`${SITE}/#organization`},areaServed:{"@type":"Country",name:"South Africa"},url});
+  if(page?.kind==="tool") graph.push({"@type":"WebApplication","@id":`${url}#app`,name:page.heading.replace(/\.$/,""),url,description:page.description,applicationCategory:"BusinessApplication",operatingSystem:"Any",inLanguage:"en-ZA",isAccessibleForFree:true,offers:{"@type":"Offer",price:"0.00",priceCurrency:"ZAR",availability:"https://schema.org/InStock",url},provider:{"@id":`${SITE}/#organization`}});
   const event=eventNode(eventSession(meta.path));
   if(event) graph.push(event);
   /* FAQPage only where the same questions are visible on the page. */
@@ -98,7 +99,7 @@ export function structuredData(meta:RouteMeta) {
   if(faq?.length) graph.push({"@type":"FAQPage","@id":`${url}#faq`,mainEntity:faq.map(f=>({"@type":"Question",name:f.q,acceptedAnswer:{"@type":"Answer",text:f.a}}))});
   if(meta.path!=="/"){
     const crumbs: {name:string; item:string}[]=[{name:"Home",item:SITE+"/"}];
-    if(page?.kind==="guide") crumbs.push({name:"Resources",item:`${SITE}/resources`});
+    if(page?.kind==="guide"||page?.kind==="tool") crumbs.push({name:"Resources",item:`${SITE}/resources`});
     else if(page?.kind==="story") crumbs.push({name:"Stories",item:`${SITE}/stories`});
     crumbs.push({name:page?.heading??(meta.path===CORPORATE_PATH?"Corporate AI training":meta.path===PRIVATE_AI_PATH?"Private AI":meta.title.replace(/ \| GrowthCred.*$/,"")),item:url});
     graph.push({"@type":"BreadcrumbList",itemListElement:crumbs.map((crumb,i)=>({"@type":"ListItem",position:i+1,name:crumb.name,item:crumb.item}))});

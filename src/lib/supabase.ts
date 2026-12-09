@@ -7,6 +7,8 @@ import { activeSegmentSlug } from "./segments";
 const url = import.meta.env.VITE_SUPABASE_URL;
 const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
 
+const hasEmail = (v?: string | null): v is string => Boolean(v && /.+@.+\..+/.test(v.trim()));
+
 /** True only once the .env keys are present. Mirrors the Fumba pattern. */
 export const isSupabaseConfigured = Boolean(url && anonKey);
 
@@ -60,7 +62,18 @@ export async function captureLead(lead: Lead): Promise<{ ok: boolean; error?: st
   const c = await client();
   if ("error" in c) return { ok: false, error: c.error };
   const supabase = c.db;
-  const { error } = await supabase.from("leads").insert(lead);
+  const mail =
+    lead.source === "free_class" && hasEmail(lead.email)
+      ? submitContactMessage({
+          name: lead.email.trim().split("@")[0] || "there",
+          email: lead.email.trim(),
+          whatsapp: null,
+          message: "Free online AI class opt-in (/class)",
+          company: "",
+          source: "free_class",
+        }).catch(() => ({ ok: false }))
+      : Promise.resolve({ ok: false });
+  const [{ error }] = await Promise.all([supabase.from("leads").insert(lead), mail]);
   return error ? { ok: false, error: error.message } : { ok: true };
 }
 
@@ -147,7 +160,26 @@ export async function submitBuildRequest(
   const c = await client();
   if ("error" in c) return { ok: false, error: c.error };
   const supabase = c.db;
-  const { error } = await supabase.from("build_requests").insert(req);
+  const mail = hasEmail(req.email)
+    ? submitContactMessage({
+        name: req.name?.trim() || req.email.trim().split("@")[0] || "there",
+        email: req.email.trim(),
+        whatsapp: req.whatsapp?.trim() || null,
+        message: [
+          "Custom system request (/build)",
+          req.industry && `Industry: ${req.industry}`,
+          req.invest_timing && `Start timing: ${req.invest_timing}`,
+          req.availability && `Availability: ${req.availability}`,
+          req.notes && `Notes: ${req.notes}`,
+          req.reference && `Ref: ${req.reference}`,
+        ]
+          .filter(Boolean)
+          .join("\n"),
+        company: "",
+        source: "build_request",
+      }).catch(() => ({ ok: false }))
+    : Promise.resolve({ ok: false });
+  const [{ error }] = await Promise.all([supabase.from("build_requests").insert(req), mail]);
   return error ? { ok: false, error: error.message } : { ok: true };
 }
 
@@ -274,7 +306,25 @@ export async function registerForWebinar(
     })
     .catch(() => "network_error");
 
-  const [supaResult, gformResult] = await Promise.all([supaErr, gform]);
+  const autoresponder = hasEmail(reg.email)
+    ? submitContactMessage({
+        name: reg.name?.trim() || reg.email.trim().split("@")[0] || "there",
+        email: reg.email.trim(),
+        whatsapp: reg.whatsapp?.trim() || null,
+        message: [
+          `Live class registration: ${reg.webinar}`,
+          reg.seat && `Seat: ${reg.seat.toUpperCase()}`,
+          reg.business && `Business: ${reg.business}`,
+          reg.source && `Via: ${reg.source}`,
+        ]
+          .filter(Boolean)
+          .join(" · "),
+        company: "",
+        source: "webinar_registration",
+      }).catch(() => ({ ok: false }))
+    : Promise.resolve({ ok: false });
+
+  const [supaResult, gformResult] = await Promise.all([supaErr, gform, autoresponder]);
 
   if (supaResult === null) return { ok: true, confirmed: true };
   // An opaque Google response proves only that a request was sent, not saved.
@@ -309,7 +359,19 @@ export async function captureMagnetSignup(
   const c = await client();
   if ("error" in c) return { ok: false, error: c.error };
   const supabase = c.db;
-  const { error } = await supabase.from("magnet_signups").insert(signup);
+  // GuideOffer.tsx already triggers contact-autoresponder directly with source "ai_guide".
+  const mail =
+    signup.magnet !== "ai-implementation-guide" && hasEmail(signup.email)
+      ? submitContactMessage({
+          name: signup.name?.trim() || signup.email.trim().split("@")[0] || "there",
+          email: signup.email.trim(),
+          whatsapp: signup.whatsapp?.trim() || null,
+          message: `Resource sign-up: ${signup.magnet}${signup.company ? ` (${signup.company})` : ""}`,
+          company: "",
+          source: signup.source === "toolkit_jcci" ? "toolkit_unlock" : "magnet_signup",
+        }).catch(() => ({ ok: false }))
+      : Promise.resolve({ ok: false });
+  const [{ error }] = await Promise.all([supabase.from("magnet_signups").insert(signup), mail]);
   return error ? { ok: false, error: error.message } : { ok: true };
 }
 

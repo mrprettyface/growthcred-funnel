@@ -261,7 +261,7 @@ export const TRAINING_PAGES: SearchPage[] = [
       ask: "Want your team to practise the rule on real tasks in Johannesburg or online? Ask for a quote.",
       cta: { to: "/call", label: "Ask for a quote" },
     },
-    related: ["/corporate-ai-training", "/data-and-security", "/guides/private-ai-popia", "/guides/what-to-expect-corporate-ai-training-south-africa", "/contact"],
+    related: ["/tools/popia-ai-policy-template", "/corporate-ai-training", "/data-and-security", "/guides/private-ai-popia", "/guides/what-to-expect-corporate-ai-training-south-africa", "/contact"],
   },
   {
     path: "/guides/live-vs-recorded-ai-training-for-teams",

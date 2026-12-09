@@ -26,16 +26,24 @@ export function requestGuide(): void {
   window.dispatchEvent(new Event(GUIDE_EVENT));
 }
 
+/**
+ * Since 9 Dec 2026 (Phila) the card delivers the JCCI toolkit, the 10 Hours
+ * Back System at /toolkit, as it is, instead of the seven-step article. The
+ * name "AI Implementation Guide" stays because the articles offer it by name.
+ * The article at GUIDE_PATH stays online for the links that point to it.
+ */
+export const GUIDE_DELIVERY_PATH = "/toolkit";
+
 export const GUIDE_OFFER = {
-  eyebrow: "Free guide",
+  eyebrow: "Free kit",
   title: "The AI Implementation Guide",
-  promise: "Put AI to work in your business without changing the way you work or the platforms you work in.",
-  points: ["Seven steps, in the order that pays back", "Works inside the tools you already use", "A brief you can copy today"],
+  promise: "The 10 Hours Back System. The playbooks, templates and trackers I hand to business owners to put AI to work in the tools they already use.",
+  points: ["12 playbooks, templates and trackers", "PDF to read, Word and Excel to fill in", "It tells you which one to open first"],
   cta: "Send me the guide",
   consent: "Send me the guide and the occasional practical email from GrowthCred. Unsubscribe any time.",
   done: "It's yours.",
-  read: "Read it now",
-  emailed: (email: string) => `We've also sent a copy to ${email}.`,
+  read: "Open your kit",
+  emailed: (email: string) => `We've also sent the link to ${email}.`,
 };
 
 export type GuideStep = { n: string; t: string; body: string[]; list?: string[] };
