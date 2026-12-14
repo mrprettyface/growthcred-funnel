@@ -1003,6 +1003,379 @@ html[data-scrolled="1"] .gc-header {
   }
 }
 
+/* ============================================================
+   The scroll journey (14 Dec 2026, src/components/ScrollJourney.tsx).
+
+   How every page moves as you go down it. `data-journey` is set on <html> by
+   the component, so the pages that must stay plain (the paid funnel, /brain,
+   and /workshop, which has its own) never get any of this.
+
+   1. Chapters. A dark band arrives as a rounded panel and opens to the full
+      width of the screen; on the way out it closes again. md and up only: it
+      repaints a large area, which a mid-range phone should not be asked to do.
+   2. Headings lift into place just ahead of what they introduce.
+   3. Tiles (.gc-bento-rise) travel further than they used to, so you see it.
+
+   Same contract as everything above: view timelines only, resting state is the
+   finished state, no filter, and nothing here under reduced motion.
+   ============================================================ */
+@keyframes gcChapterOpen {
+  from {
+    clip-path: inset(0 4.5% 0 4.5% round 3rem 3rem 0 0);
+  }
+  to {
+    clip-path: inset(0 0% 0 0% round 0 0 0 0);
+  }
+}
+@keyframes gcChapterClose {
+  from {
+    clip-path: inset(0 0% 0 0% round 0 0 0 0);
+  }
+  to {
+    clip-path: inset(0 4.5% 0 4.5% round 0 0 3rem 3rem);
+  }
+}
+@keyframes gcHeadingIn {
+  from {
+    opacity: 0;
+    translate: 0 44px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes gcTileIn {
+  from {
+    opacity: 0;
+    translate: 0 64px;
+    scale: 0.955;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html[data-journey="1"] main section h2:not([data-seen]):not(:is(.gc-reveal, .gc-bento-rise, .gc-zoom-arrive, .gc-rise, .ev-film) h2) {
+      animation: gcHeadingIn var(--gc-ease-out) both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 24%;
+    }
+    html[data-journey="1"] .gc-bento-rise {
+      animation: gcTileIn var(--gc-ease-out) both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 26%;
+      animation-range: entry calc(var(--i, 0) * 7%) cover calc(26% + var(--i, 0) * 2%);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) and (min-width: 768px) {
+    html[data-journey="1"] main section[data-tone="dark"]:not(#hero, [data-flat], [data-seen]) {
+      animation:
+        gcChapterOpen linear backwards,
+        gcChapterClose linear forwards;
+      animation-timeline: view(), view();
+      animation-range:
+        entry 0% entry min(100%, 70vh),
+        exit calc(100% - 45vh) exit 100%;
+    }
+  }
+}
+
+/* The chapter rail: where you are on a long page, and a way to jump. */
+.gc-rail {
+  position: fixed;
+  right: 1.1rem;
+  top: 50%;
+  z-index: 30;
+  display: none;
+  translate: 0 -50%;
+  color: var(--color-midnight);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms ease, color 220ms ease;
+}
+.gc-rail[data-on="1"] {
+  opacity: 1;
+  pointer-events: auto;
+}
+.gc-rail[data-tone="dark"] {
+  color: var(--color-cream);
+}
+@media (min-width: 1360px) and (min-height: 620px) {
+  .gc-rail {
+    display: block;
+  }
+}
+.gc-rail a {
+  position: relative;
+  display: flex;
+  height: 1.5rem;
+  width: 1.75rem;
+  align-items: center;
+  justify-content: flex-end;
+  color: inherit;
+  text-decoration: none;
+}
+.gc-rail-mark {
+  height: 3px;
+  width: 1.75rem;
+  border-radius: 2px;
+  background: currentColor;
+  opacity: 0.32;
+  transform: scaleX(0.4);
+  transform-origin: right center;
+  transition:
+    transform 220ms var(--gc-ease-out),
+    opacity 220ms ease,
+    background-color 220ms ease;
+}
+.gc-rail a[aria-current] .gc-rail-mark {
+  background: var(--color-gold);
+  opacity: 1;
+  transform: none;
+}
+.gc-rail-label {
+  position: absolute;
+  right: 2.35rem;
+  width: max-content;
+  max-width: 19rem;
+  border-radius: 0.9rem;
+  background: var(--color-midnight);
+  color: var(--color-cream);
+  padding: 0.5rem 0.9rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.3;
+  opacity: 0;
+  transform: translateX(6px);
+  pointer-events: none;
+  transition:
+    opacity 140ms ease,
+    transform 180ms var(--gc-ease-out);
+}
+.gc-rail[data-tone="dark"] .gc-rail-label {
+  background: white;
+  color: var(--color-midnight);
+}
+.gc-rail a:focus-visible .gc-rail-label {
+  opacity: 1;
+  transform: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .gc-rail a:hover .gc-rail-mark {
+    opacity: 0.8;
+    transform: scaleX(0.8);
+  }
+  .gc-rail a:hover .gc-rail-label {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ============================================================
+   /ai-for-events and its feature on the homepage.
+
+   The film strip is a plain swipe strip first. Where view timelines exist, the
+   screen is wide and motion is welcome, the same markup becomes a pinned
+   stage: the section is tall, the stage sticks, and your scroll moves the
+   track sideways while dusk falls behind it. Transform and opacity only.
+   ============================================================ */
+.ev-film {
+  background: var(--color-midnight);
+}
+.ev-stage {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+.ev-stage::-webkit-scrollbar {
+  display: none;
+}
+.ev-dusk {
+  display: none;
+}
+.ev-title {
+  position: sticky;
+  left: 0;
+  width: 100vw;
+  padding: 4rem max(0.75rem, calc(50vw - 620px)) 0;
+}
+.ev-track {
+  width: max-content;
+  min-width: 100%;
+}
+.ev-frames {
+  display: flex;
+  gap: 1rem;
+  padding: 2rem max(0.75rem, calc(50vw - 620px)) 0;
+}
+.ev-frame {
+  width: min(82vw, 34rem);
+  aspect-ratio: 4 / 3;
+  flex: none;
+  scroll-snap-align: center;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 1024px) and (min-height: 560px) {
+    .ev-film {
+      height: 440vh;
+      background: var(--color-paper);
+      view-timeline: --film block;
+    }
+    .ev-stage {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: clip;
+      scroll-snap-type: none;
+    }
+    .ev-dusk {
+      display: block;
+      position: absolute;
+      inset: 0;
+      background: var(--color-midnight);
+      animation: evDusk linear both;
+      animation-timeline: --film;
+      animation-range: contain 28% contain 72%;
+    }
+    .ev-track {
+      position: relative;
+      display: flex;
+      height: 100%;
+      min-width: 0;
+      align-items: center;
+      padding: 4rem 5vw 0;
+      animation: evWalk linear both;
+      animation-timeline: --film;
+      animation-range: contain 0% contain 100%;
+    }
+    .ev-title {
+      position: static;
+      width: 38vw;
+      margin: 0;
+      padding: 0 4vw 0 0;
+      color: var(--color-midnight);
+    }
+    .ev-frames {
+      align-items: center;
+      gap: 2.5vw;
+      height: 100%;
+      padding: 0;
+    }
+    .ev-frame {
+      width: auto;
+      aspect-ratio: 16 / 9;
+    }
+    .ev-s {
+      height: 36vh;
+    }
+    .ev-m {
+      height: 46vh;
+    }
+    .ev-l {
+      height: 62vh;
+    }
+    .ev-xl {
+      height: 76vh;
+    }
+    .ev-up {
+      align-self: flex-start;
+      margin-top: 6vh;
+    }
+    .ev-down {
+      align-self: flex-end;
+      margin-bottom: 6vh;
+    }
+    /* Pairs overlap sideways: one high, one low, like photos laid on a table. */
+    .ev-up + .ev-down {
+      margin-left: -24vh;
+    }
+
+    /* A poster straightens as it reaches you. */
+    .ev-poster-in {
+      animation: evPosterIn var(--gc-ease-out) both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+    /* Fumba's event page scrolls inside its window while you scroll past it. */
+    .ev-window-pan {
+      animation: evWindowPan linear both;
+      animation-timeline: view();
+      animation-range: cover 30% cover 80%;
+    }
+  }
+}
+@keyframes evDusk {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes evWalk {
+  to {
+    transform: translateX(calc(-100% + 100vw));
+  }
+}
+@keyframes evPosterIn {
+  from {
+    transform: translateY(40px) rotate(-9deg);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes evWindowPan {
+  to {
+    transform: translateY(-36%);
+  }
+}
+
+/* The homepage feature: two posters that fan out as they arrive. */
+.ev-fan-a {
+  transform: translateY(-50%) rotate(-7deg);
+}
+.ev-fan-b {
+  transform: translateY(-46%) rotate(8deg);
+}
+@keyframes evFanA {
+  from {
+    transform: translate(34%, -34%) rotate(0deg);
+  }
+  to {
+    transform: translateY(-50%) rotate(-7deg);
+  }
+}
+@keyframes evFanB {
+  from {
+    transform: translate(-34%, -34%) rotate(0deg);
+  }
+  to {
+    transform: translateY(-46%) rotate(8deg);
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .ev-fan-a {
+      animation: evFanA var(--gc-ease-out) both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 46%;
+    }
+    .ev-fan-b {
+      animation: evFanB var(--gc-ease-out) both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 46%;
+    }
+  }
+}
+
 /* Cursor-reactive warm gold spotlight sheen on desktop fine-pointer bento tiles.
    Vars (--spot-x, --spot-y, --spot-o) are set ONLY on the hovered leaf card.
    Uses a pointer-events:none overlay so child positioning (absolute stickers,

@@ -34,6 +34,7 @@ import {
   type SourceId,
   type HomeStory,
 } from "../lib/home";
+import { EVENTS_PATH, HERO as EVENT_HERO, HOME_EVENT, POSTERS } from "../lib/events";
 
 /**
  * THE LANDING PAGE — "The Command Core".
@@ -128,15 +129,6 @@ function StoryCard({ story }: { story: HomeStory }) {
             <span aria-hidden="true" className="text-gold">&rdquo;</span>
           </blockquote>
         ) : null}
-        {story.stat ? (
-          <p className="mt-6 flex items-baseline gap-4 font-display tracking-[-0.04em]">
-            <span className="text-3xl font-extrabold text-midnight/30 line-through decoration-gold/50 decoration-2">
-              {story.stat.before}
-            </span>
-            <span aria-hidden="true" className="text-2xl text-gold">&rarr;</span>
-            <span className="cc-gold-text text-6xl font-extrabold md:text-7xl">{story.stat.after}</span>
-          </p>
-        ) : null}
         <h3 className={`mt-6 text-2xl md:text-3xl ${dark ? "text-cream" : "text-midnight"}`}>{story.headline}</h3>
         <p className={`mt-3 flex-1 leading-relaxed ${dark ? "text-cream/70" : "text-ink"}`}>{story.body}</p>
         <span
@@ -145,6 +137,64 @@ function StoryCard({ story }: { story: HomeStory }) {
           }`}
         >
           {story.href === "/stories" ? "More client stories" : "Read the story"} <span aria-hidden="true" className="gc-arrow gc-arrow-right">&rarr;</span>
+        </span>
+      </div>
+    </Link>
+  );
+}
+
+/**
+ * Fumba's J. Cole weekend, the way into /ai-for-events. The two posters fan out
+ * as it arrives (`.ev-fan-*` in index.css); with motion off they sit fanned.
+ */
+function EventFeature() {
+  return (
+    <Link
+      to={EVENTS_PATH}
+      id="events"
+      className="cc-card gc-bento-rise group mt-12 grid overflow-hidden rounded-[2rem] bg-midnight text-cream no-underline lg:grid-cols-12"
+    >
+      <div className="relative min-h-[21rem] overflow-hidden lg:order-2 lg:col-span-7 lg:min-h-[34rem]">
+        <img
+          src={EVENT_HERO.photo.src}
+          alt={EVENT_HERO.photo.alt}
+          width={EVENT_HERO.photo.width}
+          height={EVENT_HERO.photo.height}
+          loading="lazy"
+          decoding="async"
+          className="gc-img-zoom absolute inset-0 h-full w-full object-cover"
+        />
+        <span aria-hidden="true" className="absolute inset-0 bg-midnight/30" />
+        <img
+          src={POSTERS.limp.small}
+          alt={POSTERS.limp.alt}
+          width={480}
+          height={600}
+          loading="lazy"
+          decoding="async"
+          className="ev-fan-b absolute left-[47%] top-1/2 w-[38%] max-w-[270px] rounded-2xl shadow-[0_30px_60px_-20px_rgba(0,0,0,0.8)]"
+        />
+        <img
+          src={POSTERS.jcole.small}
+          alt={POSTERS.jcole.alt}
+          width={480}
+          height={640}
+          loading="lazy"
+          decoding="async"
+          className="ev-fan-a absolute left-[14%] top-1/2 w-[40%] max-w-[290px] rounded-2xl shadow-[0_30px_60px_-20px_rgba(0,0,0,0.8)]"
+        />
+      </div>
+      <div className="flex flex-col justify-between p-7 md:p-10 lg:order-1 lg:col-span-5 lg:p-12">
+        <div>
+          <p className="flex items-center justify-between gap-4 font-mono text-[12px] uppercase tracking-[0.16em]">
+            <span className="text-gold">{HOME_EVENT.client}</span>
+            <span className="text-cream/55">{HOME_EVENT.sector}</span>
+          </p>
+          <h3 className="mt-6 text-[length:clamp(2.1rem,4vw,3.5rem)] leading-[1.05] text-cream">{HOME_EVENT.headline}</h3>
+          <p className="mt-5 max-w-[40ch] text-lg leading-relaxed text-cream/75">{HOME_EVENT.body}</p>
+        </div>
+        <span className="mt-9 inline-flex min-h-14 items-center gap-3 self-start rounded-full bg-gold px-8 font-semibold text-midnight">
+          {HOME_EVENT.cta} <span aria-hidden="true" className="gc-arrow gc-arrow-right">&rarr;</span>
         </span>
       </div>
     </Link>
@@ -387,7 +437,8 @@ export default function Home() {
               {STORIES.all} <span aria-hidden="true">&rarr;</span>
             </Link>
           </div>
-          <Reveal className="mt-12 grid gap-4 md:grid-cols-2">
+          <EventFeature />
+          <Reveal className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {STORIES.items.map((story) => (
               <StoryCard key={story.client} story={story} />
             ))}

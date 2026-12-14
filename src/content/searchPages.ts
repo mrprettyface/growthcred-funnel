@@ -542,10 +542,11 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
         "MNE Waste: Sandile built his Operator's Brain in one day at the first Operator Intensive, and is now fully operational.",
         "Demure International (Enigma Essentials): “My Claude has been operating a lot better since the last session.”",
         "The first Operator Intensive sold out all five seats at WeWork Rosebank.",
-      ], itemLinks: [{ index: 1, phrase: "Operator's Brain", href: "/guides/business-brain" }] },
+        "Fumba Productions: we made the AI posters and the website for their J. Cole weekend at FNB Stadium.",
+      ], itemLinks: [{ index: 1, phrase: "Operator's Brain", href: "/guides/business-brain" }, { index: 4, phrase: "J. Cole weekend", href: "/ai-for-events" }] },
       { title: "Why it works across industries", paragraphs: ["Why does generic AI give you generic answers? Because it knows nothing about your business. So every system I build starts by writing down how your business actually runs. Your services. Your clients. Your rules. Your way of working. The AI gets all of that before it does any work.", "That's why the same method works for a company running trucks, drivers and municipal contracts. And for a brand managing orders, inventory and bookings. Your knowledge changes. The method doesn't."] },
     ],
-    related: ["/stories/mne-waste", "/stories/demure-international", "/stories/operators-intensive-wework-rosebank"],
+    related: ["/ai-for-events", "/stories/mne-waste", "/stories/demure-international", "/stories/operators-intensive-wework-rosebank"],
   },
   {
     path: "/stories/mne-waste", kind: "story", published: STORIES_PUBLISHED, updated: SEO_UPDATED,

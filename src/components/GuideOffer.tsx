@@ -44,6 +44,8 @@ const SKIP = [
   "/call", "/checkout", "/upsell", "/downsell", "/build", "/thank-you",
   "/class", "/webinar", "/playbook", "/brain", "/contact", "/toolkit", "/shop", GUIDE_PATH,
   "/terms", "/privacy", "/refunds",
+  /* The photos run edge to edge there, and the card would sit on top of them. */
+  "/ai-for-events",
 ];
 
 function resting(): boolean {

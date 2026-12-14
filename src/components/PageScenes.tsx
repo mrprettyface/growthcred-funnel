@@ -45,6 +45,17 @@ export const PAGE_SCENES: Record<string, ReactElement> = {
     </>
   ),
 
+  /* Event companies: one hand puts the poster up, and the lights come on over it. */
+  "/ai-for-events": (
+    <>
+      <Figure x={42} y={64} arms="M0 10 l-13 12 M0 10 l34 -14" />
+      <rect x="88" y="40" width="46" height="62" rx="4" />
+      <path d="M96 82h30M96 91h18" />
+      <path d="M102 70l9-18 9 18z" fill={GOLD} stroke="none" />
+      <path d="M150 28l14 8-5 9-14-8zM148 46l-8 10M158 50l-2 12" />
+    </>
+  ),
+
   /* Contact — say hello: one message, and the first line is yours. */
   "/contact": (
     <>

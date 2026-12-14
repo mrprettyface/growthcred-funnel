@@ -20,6 +20,7 @@ export const ROUTES: RouteMeta[] = [
   {path:"/workshop",title:"Online AI Workshop for Business Owners | GrowthCred SA",description:"Build practical AI workflows in GrowthCred’s one-day online workshop for South African business owners. R990. Session details confirmed on registration.",index:true,modified:REVIEWED},
   ...SEARCH_PAGES.map(p=>({path:p.path,title:p.title,description:p.description,index:!p.draft&&!p.noindex,modified:p.updated??p.published??REVIEWED,published:(p.kind==="guide"||p.kind==="story")?(p.published??REVIEWED):undefined})),
   {path:"/contact",title:"Contact GrowthCred | AI Training & Automation, Johannesburg",description:"Contact GrowthCred in Johannesburg about online AI workshops, team training requests or business automation. Email and WhatsApp contact options.",index:true,modified:REVIEWED},
+  {path:"/ai-for-events",title:"AI for Event Companies: Posters & Websites | GrowthCred",description:"Fumba Productions hosted a VIP suite for J. Cole at FNB Stadium. GrowthCred made the posters with AI and built the website. See how the weekend turned out.",index:true,published:"2026-12-14",modified:"2026-12-14"},
   {path:FAQ_HUB_PATH,title:"AI Implementation & Private AI FAQ (SA) | GrowthCred",description:"Plain answers to the questions South African business owners ask before buying private AI, automation or corporate AI training.",index:true,published:FAQ_HUB_PUBLISHED,modified:FAQ_HUB_PUBLISHED},
   {path:"/webinar",title:`Free AI Webinar for SA Owners, ${WEBINAR.shortWhen} | GrowthCred`,description:`Free live webinar with JCCI on ${WEBINAR.dayLabel} at ${WEBINAR.timeLabel}: how to set up AI that already knows your business, so it does your repeat work for you.`,index:true,modified:"2026-11-11"},
   {path:"/class",title:"Free Online AI Class | GrowthCred",description:"Register for our next online AI class.",index:false,canonical:"/webinar"},
@@ -88,6 +89,7 @@ export function structuredData(meta:RouteMeta) {
   if(page?.kind==="guide"||page?.kind==="story") graph.push({"@type":"Article",headline:page.heading,description:page.description,...(page.answer?{abstract:page.answer}:{}),mainEntityOfPage:{"@id":`${url}#page`},author:{"@type":"Person","@id":`${SITE}/about#phila`,name:"Phila Ngwenya"},publisher:{"@id":`${SITE}/#organization`},datePublished:page.published??REVIEWED,dateModified:page.updated??page.published??REVIEWED,image:page.images?.[0]?`${SITE}${page.images[0].src}`:`${SITE}/images/search-share.png`});
   if(meta.path===PRIVATE_AI_PATH) graph.push({"@type":"Service",name:"Private AI: the Command Core",serviceType:"Private AI deployment",description:PRIVATE_AI_SERVICE,provider:{"@id":`${SITE}/#organization`},areaServed:{"@type":"Country",name:"South Africa"},url});
   if(meta.path===CORPORATE_PATH) graph.push({"@type":"Service",name:"Corporate AI training",serviceType:"Corporate AI training",description:CORPORATE_SERVICE,provider:{"@id":`${SITE}/#organization`},areaServed:[{"@type":"City","name":"Johannesburg"},{"@type":"Country","name":"South Africa"},{"@type":"Place","name":"Online"}],audience:{"@type":"BusinessAudience",name:"Organisations training their teams"},url});
+  if(meta.path==="/ai-for-events") graph.push({"@type":"Service",name:"AI marketing for event companies",serviceType:"Event graphics, websites and promotional content made with AI",description:meta.description,provider:{"@id":`${SITE}/#organization`},areaServed:{"@type":"Country",name:"South Africa"},audience:{"@type":"BusinessAudience",name:"Event companies"},url});
   const course=courseFor(meta,url);
   if(course) graph.push(course);
   if(page?.kind==="service"||page?.kind==="situation") graph.push({"@type":"Service",name:page.heading,description:page.intro,provider:{"@id":`${SITE}/#organization`},areaServed:{"@type":"Country",name:"South Africa"},url});
@@ -101,7 +103,7 @@ export function structuredData(meta:RouteMeta) {
     const crumbs: {name:string; item:string}[]=[{name:"Home",item:SITE+"/"}];
     if(page?.kind==="guide"||page?.kind==="tool") crumbs.push({name:"Resources",item:`${SITE}/resources`});
     else if(page?.kind==="story") crumbs.push({name:"Stories",item:`${SITE}/stories`});
-    crumbs.push({name:page?.heading??(meta.path===CORPORATE_PATH?"Corporate AI training":meta.path===PRIVATE_AI_PATH?"Private AI":meta.title.replace(/ \| GrowthCred.*$/,"")),item:url});
+    crumbs.push({name:page?.heading??(meta.path===CORPORATE_PATH?"Corporate AI training":meta.path===PRIVATE_AI_PATH?"Private AI":meta.path==="/ai-for-events"?"AI for event companies":meta.title.replace(/ \| GrowthCred.*$/,"")),item:url});
     graph.push({"@type":"BreadcrumbList",itemListElement:crumbs.map((crumb,i)=>({"@type":"ListItem",position:i+1,name:crumb.name,item:crumb.item}))});
   }
   const answer=page?.answer??(meta.path===CORPORATE_PATH?CORPORATE_ANSWER:undefined);

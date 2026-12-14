@@ -284,8 +284,6 @@ export type HomeStory = {
   image?: { src: string; alt: string; width: number; height: number };
   /** The client's own words, verbatim. */
   quote?: string;
-  /** A before/after the client reported. */
-  stat?: { before: string; after: string };
 };
 
 export const STORIES = {
@@ -315,14 +313,6 @@ export const STORIES = {
       headline: "A sharper AI after one session.",
       quote: "My Claude has been operating a lot better since the last session.",
       body: "Macaela Oor runs orders, inventory, client bookings and brand content for Enigma Essentials.",
-    },
-    {
-      href: "/stories",
-      client: "TaiAscend",
-      sector: "Client result",
-      headline: "A three-day document, done in two hours.",
-      stat: { before: "3 days", after: "2 hrs" },
-      body: "A document process that took three days now takes two hours.",
     },
     {
       href: "/stories/operators-intensive-wework-rosebank",

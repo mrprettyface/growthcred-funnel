@@ -43,6 +43,7 @@ const labels: Record<string, string> = {
   "/private-ai": "Private AI, explained",
   "/playbook": "Free AI starter workflows you can use today.",
   "/faq": "Questions business owners ask before buying AI.",
+  "/ai-for-events": "Fumba's J. Cole weekend, promoted with AI.",
 };
 
 /** Sales and index pages in the main menu. Captions restate lines already on the page. */

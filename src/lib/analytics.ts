@@ -21,6 +21,10 @@ type FunnelStep =
   | "shop_product_view"
   /** /faq buyer questions hub. */
   | "faq_view"
+  /** /ai-for-events: the Fumba page, the recap video, the click to Fumba. */
+  | "events_view"
+  | "event_recap_play"
+  | "events_fumba_click"
   | "corporate_roi_used"
   | "corporate_enquiry_submit"
   | "corporate_enquiry_failed"

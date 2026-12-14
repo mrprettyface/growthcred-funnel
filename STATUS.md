@@ -403,6 +403,23 @@
 
 Living handover doc. Read this first if you're picking the project up cold.
 
+## 14 Dec 2026: Fumba events page and the site-wide scroll
+
+- **New page `/ai-for-events`**: what we do for event companies, told through
+  Fumba Productions' J. Cole weekend. Copy and the source of every fact are in
+  `src/lib/events.ts`; layout in `src/pages/Events.tsx`. The recap is Phila's
+  unlisted YouTube video, loaded only after the play button is pressed.
+- **Homepage**: a Fumba feature leads Client stories. It replaced the TaiAscend
+  "3 days / 2 hrs" white card. That result still lives on `/stories`.
+- **Scroll, every page except `/workshop`, `/brain` and the paid funnel**:
+  `src/components/ScrollJourney.tsx` (Lenis on mouse/trackpad only, chapter rail
+  at 1360px and up, page fade) plus the `html[data-journey="1"]` rules in
+  `src/index.css`. Reduced motion switches all of it off. Never mount a second
+  Lenis: `/workshop` has its own.
+- **Not confirmed, so not on the page**: guest numbers, packages sold, any quote
+  from Fumba. Fumba's OK to publish the page and the guests' faces is open.
+- Checks: `GATES-events-scroll.md` (browser modes need `PLAYWRIGHT_CORE`).
+
 ## What this is
 
 A value-ladder funnel for GrowthCred (Phila Ngwenya, Rosebank JHB).

@@ -28,6 +28,8 @@ const Home = lazy(() => import("./pages/Home"));
 const CorporatePage = lazy(() => import("./pages/Corporate"));
 /** The long-form private AI sales page: the Command Core, explained. */
 const PrivateAiPage = lazy(() => import("./pages/PrivateAi"));
+/** What we do for event companies, told through Fumba's J. Cole weekend. */
+const EventsPage = lazy(() => import("./pages/Events"));
 /** Merch storefront: /shop and /shop/:slug. */
 const ShopPage = lazy(() => import("./pages/Shop"));
 const ShopProductPage = lazy(() => import("./pages/ShopProduct"));
@@ -44,6 +46,8 @@ const FaqPage = lazy(() => import("./pages/FaqPage"));
 /** The AI Implementation Guide, and the site-wide card that offers it. */
 const GuidePage = lazy(() => import("./pages/Guide"));
 const GuideOffer = lazy(() => import("./components/GuideOffer").then((m) => ({ default: m.GuideOffer })));
+/** How every page scrolls: the glide, the chapters and the rail. */
+const ScrollJourney = lazy(() => import("./components/ScrollJourney").then((m) => ({ default: m.ScrollJourney })));
 const BrainPage = lazy(() => import("./pages/Brain"));
 
 /**
@@ -77,7 +81,9 @@ const Refunds = lazy(() => import("./pages/legal/Refunds"));
 function ScrollToTop() {
   const { pathname } = useLocation();
   useEffect(() => {
-    window.scrollTo(0, 0);
+    /* "instant", or the site's smooth scrolling would glide you up a page you
+       have never seen. */
+    window.scrollTo({ top: 0, behavior: "instant" });
   }, [pathname]);
   return null;
 }
@@ -285,6 +291,16 @@ export default function App() {
             }
           />
           <Route
+            path="/ai-for-events"
+            element={
+              <Layout bare>
+                <Suspense fallback={<LegalLoading />}>
+                  <EventsPage />
+                </Suspense>
+              </Layout>
+            }
+          />
+          <Route
             path="/shop"
             element={
               <Layout bare>
@@ -354,6 +370,9 @@ export default function App() {
         </Routes></Suspense>
         <Suspense fallback={null}>
           <GuideOffer />
+        </Suspense>
+        <Suspense fallback={null}>
+          <ScrollJourney />
         </Suspense>
       </>
     </OrderContext.Provider>
