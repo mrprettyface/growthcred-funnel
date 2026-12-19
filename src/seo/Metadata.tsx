@@ -10,7 +10,7 @@ export function Metadata() {
   const {pathname}=useLocation();
   useEffect(()=>{
     let live=true;
-    void import("./routes").then(({SITE,routeMeta,structuredData})=>{
+    void import("./routes").then(({SITE,SHARE_IMAGE,routeMeta,structuredData})=>{
     if(!live)return;
     const meta=routeMeta(pathname);
     document.title=meta.title;
@@ -22,8 +22,8 @@ export function Metadata() {
     set('meta[name="description"]','meta',{name:'description',content:meta.description});
     set('meta[name="robots"]','meta',{name:'robots',content:meta.index?'index, follow, max-image-preview:large':'noindex, follow'});
     set('link[rel="canonical"]','link',{rel:'canonical',href:SITE+(meta.canonical??meta.path)});
-    for(const [property,content] of Object.entries({'og:title':meta.title,'og:description':meta.description,'og:url':SITE+(meta.canonical??meta.path),'og:image':`${SITE}/images/search-share.png`,'og:image:alt':'GrowthCred: practical AI for South African business owners','og:site_name':'GrowthCred','og:locale':'en_ZA','og:type':meta.published?'article':'website'})) set(`meta[property="${property}"]`,'meta',{property,content});
-    for(const [name,content] of Object.entries({'twitter:card':'summary_large_image','twitter:title':meta.title,'twitter:description':meta.description,'twitter:image':`${SITE}/images/search-share.png`})) set(`meta[name="${name}"]`,'meta',{name,content});
+    for(const [property,content] of Object.entries({'og:title':meta.title,'og:description':meta.description,'og:url':SITE+(meta.canonical??meta.path),'og:image':SHARE_IMAGE,'og:image:width':'1200','og:image:height':'630','og:image:alt':'GrowthCred: practical AI for South African business owners','og:site_name':'GrowthCred','og:locale':'en_ZA','og:type':meta.published?'article':'website'})) set(`meta[property="${property}"]`,'meta',{property,content});
+    for(const [name,content] of Object.entries({'twitter:card':'summary_large_image','twitter:title':meta.title,'twitter:description':meta.description,'twitter:image':SHARE_IMAGE})) set(`meta[name="${name}"]`,'meta',{name,content});
     for(const property of ['article:published_time','article:modified_time','article:author']){
       const selector=`meta[property="${property}"]`;
       if(!meta.published){document.head.querySelector(selector)?.remove();continue;}

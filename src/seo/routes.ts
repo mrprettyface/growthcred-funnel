@@ -8,6 +8,7 @@ import { JCCI, JCCI_FAQ, WHY_FREE } from "../lib/jcciWebinar";
 import { WORKSHOP_EVENT, seatsLeft } from "../lib/workshopEvent";
 import { WORKSHOP } from "../lib/offers";
 export const SITE = "https://growthcred.co.za";
+export const SHARE_IMAGE = `${SITE}/images/search-share.png?v=2`;
 export type RouteMeta = {path:string; title:string; description:string; index:boolean; canonical?:string; modified?:string; published?:string};
 export const ROUTES: RouteMeta[] = [
   {path:"/",title:"GrowthCred | Private AI Implementation in South Africa",description:"GrowthCred builds private AI and AI automation for South African owners. Own your intelligence on equipment we deploy — no per-seat fees.",index:true,modified:REVIEWED},

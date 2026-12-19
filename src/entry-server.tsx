@@ -2,7 +2,7 @@ import { renderToPipeableStream, renderToString } from "react-dom/server";
 import { StaticRouter } from "react-router-dom";
 import { PassThrough } from "node:stream";
 import App from "./App";
-export { ROUTES, ALIASES, SITE, structuredData, eventNode, eventSession } from "./seo/routes";
+export { ROUTES, ALIASES, SITE, SHARE_IMAGE, structuredData, eventNode, eventSession } from "./seo/routes";
 export { SEARCH_PAGES } from "./content/searchPages";
 export { hasFutureSession, calendarUrl, outlookCalendarUrl, msUntilStart, sessionHasPassed } from "./lib/webinar";
 export { chatTrapCost } from "./lib/jcciWebinar";
