@@ -18,10 +18,13 @@ function validPage(html,route){
  assert.match(html,/<meta name="description" content="[^"]+"/);
  assert.ok(html.includes(`href="https://growthcred.co.za${route.canonical??route.path}"`),route.path+' canonical');
  assert.match(html,/<meta property="og:image" content="https:\/\/growthcred\.co\.za\/images\/search-share\.png\?v=2"\s*\/>/,route.path+' og:image');
+ assert.match(html,/<meta property="og:image:type" content="image\/png"\s*\/>/,route.path+' og:image:type');
  assert.match(html,/<meta property="og:image:width" content="1200"\s*\/>/,route.path+' og:image:width');
  assert.match(html,/<meta property="og:image:height" content="630"\s*\/>/,route.path+' og:image:height');
- assert.match(html,/<meta name="twitter:card" content="summary_large_image"/,route.path+' twitter:card');
+ assert.match(html,/<meta property="og:image:alt" content="[^"]+"\s*\/>/,route.path+' og:image:alt');
+ assert.match(html,/<meta name="twitter:card" content="summary_large_image"\s*\/>/,route.path+' twitter:card');
  assert.match(html,/<meta name="twitter:image" content="https:\/\/growthcred\.co\.za\/images\/search-share\.png\?v=2"\s*\/>/,route.path+' twitter:image');
+ assert.match(html,/<meta name="twitter:image:alt" content="[^"]+"\s*\/>/,route.path+' twitter:image:alt');
  const json=html.match(/<script id="site-schema" type="application\/ld\+json">([\s\S]*?)<\/script>/);assert.ok(json,route.path+' schema');
  const schema=JSON.parse(json[1]);assert.equal(schema['@context'],'https://schema.org');assert.ok(schema['@graph'].length>=4);
  /* No invented proof in markup. AggregateRating and Review are banned outright:

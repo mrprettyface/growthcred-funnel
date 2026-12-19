@@ -1,6 +1,6 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
-import { ROUTES, ALIASES, SITE, SHARE_IMAGE, structuredData, render } from '../dist-ssr/entry-server.js';
+import { ROUTES, ALIASES, SITE, SHARE_IMAGE, SHARE_IMAGE_ALT, structuredData, render } from '../dist-ssr/entry-server.js';
 const template=await readFile('dist/index.html','utf8');
 const escape=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const interactive=new Set(['/checkout','/upsell','/downsell','/build','/thank-you','/brain']);
@@ -23,12 +23,14 @@ async function writePage(meta){
     <meta property="og:site_name" content="GrowthCred" />
     <meta property="og:locale" content="en_ZA" />
     <meta property="og:image" content="${SHARE_IMAGE}" />
+    <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="GrowthCred: practical AI for South African business owners" />
+    <meta property="og:image:alt" content="${escape(SHARE_IMAGE_ALT)}" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${escape(meta.title)}" />
     <meta name="twitter:description" content="${escape(meta.description)}" />
     <meta name="twitter:image" content="${SHARE_IMAGE}" />
+    <meta name="twitter:image:alt" content="${escape(SHARE_IMAGE_ALT)}" />
     ${article}
     <script id="site-schema" type="application/ld+json">${JSON.stringify(structuredData(meta)).replaceAll('<','\\u003c')}</script>`;
   const html=template.replace(/<title>[\s\S]*?<\/title>/,'').replace(/<meta name="description"[^>]*>/,'').replace('</head>',tags+'\n  </head>').replace('<div id="root"></div>',`<div id="root"${prerendered?` data-prerendered="${escape(meta.path)}"`:''}>${content}</div>`);

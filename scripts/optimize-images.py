@@ -16,4 +16,5 @@ for name in ['the-drain','the-outcome','phila-event','phila-team','phila-karen',
         versions.append({'src':f'/images/{out.name}','width':target.width,'height':target.height,'bytes':out.stat().st_size})
     manifest[name]=versions
 (root/'src/content/imageManifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
+# Note: public/images/search-share.png is a curated 1200x630 asset; do not overwrite here.
 print('Responsive images generated.')
