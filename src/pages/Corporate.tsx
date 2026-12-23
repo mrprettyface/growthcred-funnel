@@ -428,10 +428,22 @@ export default function Corporate() {
               {STAKEHOLDERS.dataLink.label} <span aria-hidden="true">&rarr;</span>
             </Link>
             <Link
+              to="/tools/popia-ai-policy-template"
+              className="inline-flex min-h-11 items-center gap-2 font-semibold text-midnight no-underline hover:text-gold"
+            >
+              Free POPIA staff AI policy template <span aria-hidden="true">&rarr;</span>
+            </Link>
+            <Link
               to="/guides/what-to-expect-corporate-ai-training-south-africa"
               className="inline-flex min-h-11 items-center gap-2 font-semibold text-midnight no-underline hover:text-gold"
             >
               What to expect from the training <span aria-hidden="true">&rarr;</span>
+            </Link>
+            <Link
+              to="/ai-consulting-south-africa"
+              className="inline-flex min-h-11 items-center gap-2 font-semibold text-midnight no-underline hover:text-gold"
+            >
+              Need custom systems built too? See AI consulting <span aria-hidden="true">&rarr;</span>
             </Link>
             <Link
               to="/ai-training-for-bargaining-councils-statutory-bodies"

@@ -43,11 +43,9 @@ export const HERO = {
   headlineLead: "For South African owners who are still the person",
   headlineMark: "every quote, hire and question",
   headlineTail: "runs through.",
-  /** The quieter second way in, beside the Apply button. */
-  secondary: { label: "Read client stories", to: "/stories" },
   sub: "You built this business by wearing every hat. Now you want to lead it. We build your own private AI on your documents and your rules, on equipment we set up for you. Your team gets your answers without waiting for you. Your data stays in the building.",
-  cta: "Apply to Work With Us",
-  scarcity: "Engagements are limited. Not every application is accepted.",
+  cta: "Book a Scoping Call",
+  scarcity: "Same-day reply from Rosebank. Engagements are limited.",
 } as const;
 
 /* The proof strip is the client logos: src/components/ClientLogos.tsx,
@@ -261,8 +259,8 @@ export const GUARANTEE = {
 
 export const CLOSE = {
   heading: "Next week, it lands on you again.",
-  sub: "Start with one team. Measure the return. Then decide. Apply and we'll tell you if it's a fit. If it isn't yet, we'll tell you that too.",
-  cta: "Apply",
+  sub: "Start with one team. Measure the return. Then decide. Book a scoping call and we'll tell you straight if it's a fit.",
+  cta: "Book a Scoping Call",
 };
 
 export const SITUATIONS = {
@@ -337,6 +335,11 @@ export const WAYS = {
   heading: "Not ready for an engagement? Start smaller.",
   sub: "Every route below uses the same method, at a smaller scale.",
   items: [
+    {
+      href: "/ai-consulting-south-africa",
+      title: "AI consulting for owners",
+      line: "We audit where your week goes, build your own private AI around it, and train your team.",
+    },
     {
       href: "/corporate-ai-training",
       title: "Corporate AI training",
@@ -428,7 +431,7 @@ export const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "Is GrowthCred legit? Where can I read reviews?",
-    a: "Read our client stories. They use the words clients actually said. Then apply, and judge us on the first call.",
+    a: "We are GrowthCred (Pty) Ltd in Rosebank, Johannesburg, not Growth Credit Ltd, and we do not lend money. Read our client stories in our clients' own words. Then book a scoping call and judge us on the first conversation.",
   },
   {
     q: "Should I buy another AI or marketing tool first?",

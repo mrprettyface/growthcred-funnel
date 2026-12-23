@@ -524,7 +524,7 @@ export default function Home() {
                       featured ? "border-cream/15 text-gold" : "border-midnight/10 text-midnight hover:text-gold"
                     }`}
                   >
-                    Apply <span aria-hidden="true">&rarr;</span>
+                    Book a scoping call <span aria-hidden="true">&rarr;</span>
                     <span className="sr-only"> for Command Core {stage.name}</span>
                   </Link>
                 </article>
@@ -613,7 +613,7 @@ export default function Home() {
                   to={way.href}
                   className={tileClass(
                     gold ? "gold" : "nightSoft",
-                    `cc-card group flex flex-col no-underline md:p-7 ${i < 2 ? "lg:col-span-3" : "lg:col-span-2"} ${
+                    `cc-card group flex flex-col no-underline md:p-7 lg:col-span-2 ${
                       gold ? "" : "hover:border-gold/50"
                     }`,
                   )}
@@ -642,6 +642,12 @@ export default function Home() {
               <h2 className="mt-5 text-[length:clamp(2.25rem,5vw,3.75rem)]">{GUIDES.heading}</h2>
             </div>
             <div className="flex flex-wrap items-center gap-4">
+              <Link
+                to="/tools/admin-time-calculator"
+                className="gc-press rounded-full border border-midnight/15 bg-white px-4 py-2 text-sm font-semibold text-midnight no-underline transition-colors hover:border-gold hover:text-gold"
+              >
+                Free Admin Cost Calculator
+              </Link>
               <Link
                 to="/tools/quotation-template-south-africa"
                 className="gc-press rounded-full border border-midnight/15 bg-white px-4 py-2 text-sm font-semibold text-midnight no-underline transition-colors hover:border-gold hover:text-gold"

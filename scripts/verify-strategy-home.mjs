@@ -19,7 +19,7 @@ assert.match(home, /Let us help you own your intelligence/, "homepage dropped th
 
 // The one ask is the strategy call.
 assert.match(home, /href="\/call"/, "homepage has no link to the strategy call");
-assert.match(home, /Apply to Work With Us/, "homepage has no 'Apply to Work With Us' CTA");
+assert.match(home, /Book a Scoping Call/, "homepage has no 'Book a Scoping Call' CTA");
 
 // It no longer sells the R990 workshop from the front door.
 assert.doesNotMatch(home, /R990/, "homepage still prices the workshop that moved to /workshop");

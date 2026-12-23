@@ -409,6 +409,11 @@ export function SearchPage({ page }: { page: Page }) {
                   <PopiaPolicyBuilder />
                 </div>
               )}
+              {page.path === "/tools/admin-time-calculator" && (
+                <div className="mb-10">
+                  <CostCalculator linkQuotes />
+                </div>
+              )}
               {page.sections.map((section, i) => (
                 <section
                   id={`section-${i + 1}`}
@@ -488,12 +493,6 @@ export function SearchPage({ page }: { page: Page }) {
                   {page.guide?.after === i && <GuideCallout line={page.guide.line} />}
                 </section>
               ))}
-
-              {page.path === "/tools/admin-time-calculator" && (
-                <div className="my-8">
-                  <CostCalculator linkQuotes />
-                </div>
-              )}
 
               {page.close && (
                 <section

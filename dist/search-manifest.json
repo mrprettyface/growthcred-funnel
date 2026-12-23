@@ -3,9 +3,9 @@
     {
       "path": "/",
       "title": "GrowthCred | Private AI Implementation in South Africa",
-      "description": "GrowthCred builds private AI and AI automation for South African owners. Own your intelligence on equipment we deploy — no per-seat fees.",
+      "description": "GrowthCred builds private AI, automation and team training for South African owners. Own your intelligence with no per-seat fees. Book a scoping call.",
       "index": true,
-      "modified": "2026-09-20",
+      "modified": "2026-12-23",
       "file": "index.html",
       "prerendered": true
     },
@@ -21,11 +21,11 @@
     },
     {
       "path": "/corporate-ai-training",
-      "title": "Corporate AI Training in South Africa | GrowthCred",
-      "description": "Live AI training for South African teams. Onsite in Johannesburg or online. We time your reports, then measure. Quoted per person. Not a video course.",
+      "title": "Corporate AI Training for Teams in South Africa | GrowthCred",
+      "description": "Hands-on corporate AI training for South African teams in Johannesburg or online. Staff practise on real reports and SOPs, not videos. Priced per employee.",
       "index": true,
       "published": "2026-09-25",
-      "modified": "2026-11-17",
+      "modified": "2026-12-23",
       "file": "corporate-ai-training.html",
       "prerendered": true
     },
@@ -98,19 +98,19 @@
     },
     {
       "path": "/ai-training-south-africa",
-      "title": "AI Training for Business Owners in South Africa | GrowthCred",
-      "description": "Hands-on AI training for South African business owners. One-day online workshop, R990. You practise on your own work. Team training is quoted separately.",
+      "title": "AI Training for Business in South Africa | GrowthCred",
+      "description": "Practical AI training for business in South Africa. Owners build real workflows in one online day (R990), or book live corporate team training with us.",
       "index": true,
-      "modified": "2026-11-17",
+      "modified": "2026-12-23",
       "file": "ai-training-south-africa.html",
       "prerendered": true
     },
     {
       "path": "/ai-automation-south-africa",
-      "title": "AI Automation Services in South Africa | GrowthCred SA",
-      "description": "Discuss practical AI automation for your South African business. Scope proposals, follow-ups and recurring admin with GrowthCred in Johannesburg.",
+      "title": "AI Automation Agency in South Africa | GrowthCred",
+      "description": "Done-for-you AI automation for South African owner-led businesses. We automate quotes, proposals, follow-ups, and repeat admin from Rosebank, Johannesburg.",
       "index": true,
-      "modified": "2026-09-20",
+      "modified": "2026-12-23",
       "file": "ai-automation-south-africa.html",
       "prerendered": true
     },
@@ -119,7 +119,7 @@
       "title": "AI Consulting in South Africa | GrowthCred",
       "description": "AI consulting for South African owner-led firms. We find where your week goes, build your own private AI around it, and train your team. Rosebank, Joburg.",
       "index": true,
-      "modified": "2026-11-17",
+      "modified": "2026-12-23",
       "file": "ai-consulting-south-africa.html",
       "prerendered": true
     },
@@ -182,10 +182,10 @@
     },
     {
       "path": "/guides/ai-training-cost-south-africa",
-      "title": "AI Training Cost in South Africa: From R990 | GrowthCred",
-      "description": "No single AI training price in South Africa. Compare the workshop, VAT and tools. Team training is quoted per person. Not a recorded video.",
+      "title": "AI Training Cost in South Africa: R990 vs Team | GrowthCred",
+      "description": "What does AI training cost in South Africa? Compare a one-day owner workshop, per-person corporate team training, recorded video courses, tools, and VAT.",
       "index": true,
-      "modified": "2026-11-17",
+      "modified": "2026-12-23",
       "published": "2026-09-20",
       "file": "guides/ai-training-cost-south-africa.html",
       "prerendered": true
@@ -516,19 +516,19 @@
     },
     {
       "path": "/data-and-security",
-      "title": "Data Protection and Security at GrowthCred | POPIA",
-      "description": "How GrowthCred handles your information: POPIA, encryption, write-only website forms, cross-border transfers, and human review in every AI system we build.",
+      "title": "POPIA & AI Data Security in South Africa | GrowthCred",
+      "description": "How we keep South African client data safe in AI workflows: private AI inside your firm, POPIA section 21 and 72 checks, encryption, and human sign-off.",
       "index": true,
-      "modified": "2026-09-24",
+      "modified": "2026-12-23",
       "file": "data-and-security.html",
       "prerendered": true
     },
     {
       "path": "/tools/admin-time-calculator",
-      "title": "Admin Time Cost Calculator for Business | GrowthCred",
-      "description": "Estimate the annual time value of repetitive business admin. Explore hours and hourly value with transparent assumptions, not guaranteed AI savings.",
+      "title": "Free Admin Time & Cost Calculator (ZAR) | GrowthCred",
+      "description": "Calculate what repetitive admin costs your business in rands per year. Move the hours and hourly rate sliders to see your annual admin cost. Free, no signup.",
       "index": true,
-      "modified": "2026-09-20",
+      "modified": "2026-12-23",
       "file": "tools/admin-time-calculator.html",
       "prerendered": true
     },

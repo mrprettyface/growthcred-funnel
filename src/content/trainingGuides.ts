@@ -126,7 +126,7 @@ export const TRAINING_PAGES: SearchPage[] = [
       ask: "Want your team to practise on real documents in Johannesburg or online? Ask for a quote.",
       cta: { to: "/call", label: "Ask for a quote" },
     },
-    related: ["/corporate-ai-training", "/guides/ai-training-cost-south-africa", "/workshop", "/guides/popia-safe-ai-policy-staff-training-checklist", "/data-and-security", "/contact"],
+    related: ["/corporate-ai-training", "/guides/ai-training-cost-south-africa", "/ai-training-south-africa", "/workshop", "/guides/popia-safe-ai-policy-staff-training-checklist", "/data-and-security", "/contact"],
   },
   {
     path: "/guides/popia-safe-ai-policy-staff-training-checklist",
@@ -365,7 +365,7 @@ export const TRAINING_PAGES: SearchPage[] = [
       ask: "Want the team practising together in one live session? Ask for a quote.",
       cta: { to: "/call", label: "Ask for a quote" },
     },
-    related: ["/corporate-ai-training", "/guides/ai-training-cost-south-africa", "/workshop", "/guides/ai-training-vs-automation", "/contact"],
+    related: ["/corporate-ai-training", "/guides/ai-training-cost-south-africa", "/ai-training-south-africa", "/workshop", "/guides/ai-training-vs-automation", "/contact"],
   },
   {
     path: "/ai-training-for-bargaining-councils-statutory-bodies",

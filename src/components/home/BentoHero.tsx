@@ -1,5 +1,4 @@
 import type { CSSProperties } from "react";
-import { Link } from "react-router-dom";
 import { ClientLogos } from "../ClientLogos";
 import { PillLink } from "../ui";
 import { ON_GOLD_BUTTON, StickerFrame } from "../bento";
@@ -73,21 +72,15 @@ export function BentoHero() {
               {HERO.headlineTail}
             </h1>
             <p className="mt-7 max-w-[48ch] text-base leading-relaxed text-midnight/80 md:text-lg">{HERO.sub}</p>
-            <div className="mt-9 flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-8">
+            <div className="mt-9">
               <PillLink
                 to={APPLY_HREF}
                 className={`w-full sm:w-auto ${ON_GOLD_BUTTON}`}
               >
                 {HERO.cta}
               </PillLink>
-              <Link
-                to={HERO.secondary.to}
-                className="inline-flex min-h-11 items-center gap-2 self-start border-b-2 border-midnight font-semibold text-midnight no-underline hover:border-white sm:self-auto"
-              >
-                {HERO.secondary.label} <span aria-hidden="true">&rarr;</span>
-              </Link>
             </div>
-            <p className="mt-6 font-mono text-[12px] uppercase tracking-[0.16em] text-midnight/65">{HERO.scarcity}</p>
+            <p className="mt-5 font-mono text-[12px] uppercase tracking-[0.16em] text-midnight/70">{HERO.scarcity}</p>
 
             {/* Fillets: round the photo's two outer corners at the ring (desktop only). */}
             <span aria-hidden="true" className="absolute top-0 hidden lg:block" style={filletStyle({ left: `calc(100% + ${GAP})` })} />

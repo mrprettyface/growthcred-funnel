@@ -54,8 +54,8 @@ export const FAQ: { q: string; a: string }[] = [
     a: "We quote per employee after a baseline. There is no published per-head price. The R990 workshop is a separate one-day session for owners. It is not the team price.",
   },
   {
-    q: "Do you sell a recorded corporate training video?",
-    a: "No. This is live training, in the room in Johannesburg or online. Your people follow along on their own documents. A generic video is the thing this replaces.",
+    q: "Do you sell corporate training videos or turn SOPs into videos?",
+    a: "No. We do not sell recorded training videos or quote to turn SOPs into videos. Videos go stale when your process changes. We run live workshops in Johannesburg or online. Your people turn real reports and SOPs into written playbooks they keep at their desks.",
   },
   {
     q: "Can you train senior staff to produce accurate reports?",
