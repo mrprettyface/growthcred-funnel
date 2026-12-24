@@ -19,7 +19,7 @@ import type Lenis from "lenis";
  * filling something in.
  */
 
-const PLAIN = ["/workshop", "/checkout", "/upsell", "/downsell", "/build", "/thank-you", "/brain"];
+const PLAIN = ["/workshop", "/checkout", "/upsell", "/downsell", "/build", "/thank-you"];
 const isPlain = (path: string) => PLAIN.includes(path.replace(/\/+$/, "") || "/");
 
 /** The sticky header, plus a little air. */

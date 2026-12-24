@@ -68,7 +68,7 @@ const workshop=await read('dist/workshop.html');
 assert.match(workshop,/One day · Online|One-day online/);assert.match(workshop,/R990/);assert.match(workshop,/Confirmed on registration/);
 assert.doesNotMatch(workshop,/<iframe/,'Workshop player must be click-to-load');
 assert.equal((sitemap.match(/<loc>/g)||[]).length,publicRoutes.length);
-for(const privatePath of ['/checkout','/upsell','/downsell','/build','/thank-you','/brain','/call'])assert.equal(manifest.routes.find(r=>r.path===privatePath)?.index,false);
+for(const privatePath of ['/checkout','/upsell','/downsell','/build','/thank-you','/call'])assert.equal(manifest.routes.find(r=>r.path===privatePath)?.index,false);
 const rules=await read('dist/.htaccess');assert.match(rules,/ErrorDocument 404 \/404\.html/);assert.match(rules,/RewriteCond %\{DOCUMENT_ROOT\}\/\$1\.html -f/);assert.doesNotMatch(rules,/RewriteRule \. \/index\.html/);
 assert.match(rules,/\.well-known/);await access('dist/.well-known/apple-developer-merchantid-domain-association');
 const imageManifest=JSON.parse(await read('src/content/imageManifest.json'));

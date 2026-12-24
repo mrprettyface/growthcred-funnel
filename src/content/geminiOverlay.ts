@@ -835,9 +835,14 @@ export const GEMINI_OVERLAY: Record<string, GeminiOverlay> = {
       "minutes": 4,
       "mentions": [
         {
-          "text": "If you want a workshop to practise one task or a scope check for a connected workflow. GrowthCred keeps your two offers separate. Confirms availability, scope, and every cost upfront. You can decide without pressure.",
-          "phrase": "workshop",
-          "href": "/workshop"
+          "text": "Want to learn the method and practise one bounded task yourself? Explore our hands-on AI workshops for business owners, or walk through the seven-step AI Implementation Guide first.",
+          "phrase": "hands-on AI workshops for business owners",
+          "href": "/ai-training-south-africa"
+        },
+        {
+          "text": "Need multi-step workflows mapped, tested, and handed over across your systems? See how we build done-for-you business automation, or read our seven-step implementation guide before booking.",
+          "phrase": "done-for-you business automation",
+          "href": "/ai-automation-south-africa"
         }
       ],
       "hero": {
@@ -960,7 +965,14 @@ export const GEMINI_OVERLAY: Record<string, GeminiOverlay> = {
       "minutes": 4,
       "mentions": [
         {
-          "text": "If you want a head start drafting your document without guessing structure. You can use the free Business Brain builder. You check every line yourself before putting real workflows on it."
+          "text": "Want a fast start drafting your context document? Use our free Business Brain builder right in your browser, then check every fact before putting real work on it.",
+          "phrase": "free Business Brain builder",
+          "href": "/brain"
+        },
+        {
+          "text": "When your whole staff needs answers from approved SOPs and price lists without waiting on you, ask about our private Company Brain.",
+          "phrase": "private Company Brain",
+          "href": "/company-brain"
         }
       ],
       "hero": {
@@ -1071,7 +1083,7 @@ export const GEMINI_OVERLAY: Record<string, GeminiOverlay> = {
     "dropFaq": false
   },
   "/guides/can-staff-paste-client-files-into-chatgpt": {
-    "heading": "Can staff paste client files into ChatGPT under POPIA?",
+    "heading": "Can your staff paste client files into ChatGPT?",
     "article": {
       "pain": "POPIA does not ban every AI use.",
       "wayOut": "But pasting identifiable client files into an unapproved tool creates real risk. You map what data moves, who handles it,. Where it goes before staff use it.",
@@ -1192,7 +1204,6 @@ export const GEMINI_OVERLAY: Record<string, GeminiOverlay> = {
         "label": "Ask for a quote"
       }
     },
-    "faq": [],
     "dropFaq": false
   },
   "/guides/choose-ai-tools-small-business": {
@@ -1840,9 +1851,9 @@ export const GEMINI_OVERLAY: Record<string, GeminiOverlay> = {
     "dropFaq": true
   },
   "/guides/private-ai-popia": {
-    "heading": "Private AI and POPIA in South Africa: the facts.",
+    "heading": "How can private AI help with POPIA?",
     "article": {
-      "pain": "Private AI or a paid ChatGPT plan does not make you POPIA-compliant on its own.",
+      "pain": "Private AI or a paid ChatGPT plan does not make your business POPIA-compliant by itself.",
       "wayOut": "Keeping processing on local equipment can reduce some exposure. But you still need lawful purpose, data limits, and human checks.",
       "learnItems": [
         "You learn how to map information, purpose, access, and retention before choosing a private AI setup",
@@ -1961,7 +1972,7 @@ export const GEMINI_OVERLAY: Record<string, GeminiOverlay> = {
         "label": "Ask for a quote"
       }
     },
-    "dropFaq": true
+    "dropFaq": false
   },
   "/guides/staff-chatgpt-client-files-popia": {
     "heading": "Stop staff pasting client files into public ChatGPT.",
@@ -2273,6 +2284,7 @@ export function applyGeminiOverlay(pages: SearchPage[]): SearchPage[] {
       introLink: page.introLink,
       guide: page.guide,
       ctas: page.ctas,
+      heroPhoto: page.heroPhoto,
     };
     if (dropFaq) delete next.faq;
     return next;

@@ -364,8 +364,8 @@ export const PRICING = {
   tiers: [
     {
       name: "Pilot team",
-      scope: "One department, one document type",
-      line: "Prove the number on one of your teams before you commit to a rollout.",
+      scope: "One department or a 15 to 40 person body, one document type",
+      line: "Prove the number on one team or council before you commit to a wider rollout.",
     },
     {
       name: "Department rollout",

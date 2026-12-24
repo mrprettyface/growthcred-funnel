@@ -3,9 +3,9 @@
     {
       "path": "/",
       "title": "GrowthCred | Private AI Implementation in South Africa",
-      "description": "GrowthCred builds private AI and AI automation for South African owners. Own your intelligence on equipment we deploy — no per-seat fees.",
+      "description": "GrowthCred builds private AI, automation and team training for South African owners. Own your intelligence with no per-seat fees. Book a scoping call.",
       "index": true,
-      "modified": "2026-09-20",
+      "modified": "2026-12-23",
       "file": "index.html",
       "prerendered": true
     },
@@ -21,11 +21,11 @@
     },
     {
       "path": "/corporate-ai-training",
-      "title": "Corporate AI Training in South Africa | GrowthCred",
-      "description": "Live AI training for South African teams. Onsite in Johannesburg or online. We time your reports, then measure. Quoted per person. Not a video course.",
+      "title": "Corporate AI Training for Teams in South Africa | GrowthCred",
+      "description": "Hands-on corporate AI training for South African teams in Johannesburg or online. Staff practise on real reports and SOPs, not videos. Priced per employee.",
       "index": true,
       "published": "2026-09-25",
-      "modified": "2026-11-17",
+      "modified": "2026-12-23",
       "file": "corporate-ai-training.html",
       "prerendered": true
     },
@@ -98,19 +98,19 @@
     },
     {
       "path": "/ai-training-south-africa",
-      "title": "AI Training for Business Owners in South Africa | GrowthCred",
-      "description": "Hands-on AI training for South African business owners. One-day online workshop, R990. You practise on your own work. Team training is quoted separately.",
+      "title": "AI Training for Business in South Africa | GrowthCred",
+      "description": "Practical AI training for business in South Africa. Owners build real workflows in one online day (R990), or book live corporate team training with us.",
       "index": true,
-      "modified": "2026-11-17",
+      "modified": "2026-12-24",
       "file": "ai-training-south-africa.html",
       "prerendered": true
     },
     {
       "path": "/ai-automation-south-africa",
-      "title": "AI Automation Services in South Africa | GrowthCred SA",
-      "description": "Discuss practical AI automation for your South African business. Scope proposals, follow-ups and recurring admin with GrowthCred in Johannesburg.",
+      "title": "AI Automation Agency in South Africa | GrowthCred",
+      "description": "Done-for-you AI automation for South African owner-led businesses. We automate quotes, proposals, follow-ups, and repeat admin from Rosebank, Johannesburg.",
       "index": true,
-      "modified": "2026-09-20",
+      "modified": "2026-12-24",
       "file": "ai-automation-south-africa.html",
       "prerendered": true
     },
@@ -119,7 +119,7 @@
       "title": "AI Consulting in South Africa | GrowthCred",
       "description": "AI consulting for South African owner-led firms. We find where your week goes, build your own private AI around it, and train your team. Rosebank, Joburg.",
       "index": true,
-      "modified": "2026-11-17",
+      "modified": "2026-12-24",
       "file": "ai-consulting-south-africa.html",
       "prerendered": true
     },
@@ -137,7 +137,7 @@
       "title": "Practical AI Guides for Business Owners | GrowthCred",
       "description": "Practical guides to AI training costs, business context, proposals, follow-ups and automation decisions for South African business owners.",
       "index": true,
-      "modified": "2026-09-20",
+      "modified": "2026-12-24",
       "file": "resources.html",
       "prerendered": true
     },
@@ -146,7 +146,7 @@
       "title": "What to Expect From Corporate AI Training | GrowthCred",
       "description": "Live corporate AI training for a South African team. In Johannesburg or online. You practise on real documents. A person checks the draft. Quoted per person.",
       "index": true,
-      "modified": "2026-11-21",
+      "modified": "2026-12-24",
       "published": "2026-11-21",
       "file": "guides/what-to-expect-corporate-ai-training-south-africa.html",
       "prerendered": true
@@ -166,7 +166,7 @@
       "title": "Live vs Recorded AI Training for Your Team | GrowthCred",
       "description": "A recorded course leaves each person alone. Live training runs in Johannesburg or online. The owner day is separate. Team training is quoted per person.",
       "index": true,
-      "modified": "2026-11-21",
+      "modified": "2026-12-24",
       "published": "2026-11-21",
       "file": "guides/live-vs-recorded-ai-training-for-teams.html",
       "prerendered": true
@@ -182,10 +182,10 @@
     },
     {
       "path": "/guides/ai-training-cost-south-africa",
-      "title": "AI Training Cost in South Africa: From R990 | GrowthCred",
-      "description": "No single AI training price in South Africa. Compare the workshop, VAT and tools. Team training is quoted per person. Not a recorded video.",
+      "title": "AI Training Cost in South Africa: R990 vs Team | GrowthCred",
+      "description": "What does AI training cost in South Africa? Compare a one-day owner workshop, per-person corporate team training, recorded video courses, tools, and VAT.",
       "index": true,
-      "modified": "2026-11-17",
+      "modified": "2026-12-24",
       "published": "2026-09-20",
       "file": "guides/ai-training-cost-south-africa.html",
       "prerendered": true
@@ -195,7 +195,7 @@
       "title": "Give AI Your Business Context: A Practical Brain Guide",
       "description": "Build a clear business context document for AI: services, customers, voice, approved facts and review rules. Includes a practical starting template.",
       "index": true,
-      "modified": "2026-09-20",
+      "modified": "2026-12-24",
       "published": "2026-09-20",
       "file": "guides/business-brain.html",
       "prerendered": true
@@ -212,10 +212,10 @@
     },
     {
       "path": "/guides/ai-training-vs-automation",
-      "title": "AI Workshop or Done-for-You Automation? | GrowthCred",
-      "description": "Compare learning to build AI workflows with hiring implementation support. Understand effort, scope, ownership and ongoing maintenance.",
+      "title": "AI Training vs Automation in South Africa | GrowthCred",
+      "description": "Should your South African business book AI training or hire done-for-you automation? Compare scope, team effort, ownership, and ongoing upkeep.",
       "index": true,
-      "modified": "2026-09-20",
+      "modified": "2026-12-24",
       "published": "2026-09-20",
       "file": "guides/ai-training-vs-automation.html",
       "prerendered": true
@@ -225,7 +225,7 @@
       "title": "AI Automation Costs South Africa: Scope Your Project",
       "description": "Understand AI automation setup costs, subscriptions, testing and maintenance. Use a scoping checklist before requesting a South African business quote.",
       "index": true,
-      "modified": "2026-09-20",
+      "modified": "2026-12-24",
       "published": "2026-09-20",
       "file": "guides/ai-automation-cost-south-africa.html",
       "prerendered": true
@@ -304,7 +304,7 @@
       "title": "AI Proposal Automation for Business | GrowthCred SA",
       "description": "Cut proposal turnaround with AI drafted from your own scope, pricing and voice, with every figure checked by a person. Founder-led from Johannesburg.",
       "index": true,
-      "modified": "2026-09-24",
+      "modified": "2026-12-24",
       "file": "ai-proposal-automation.html",
       "prerendered": true
     },
@@ -313,7 +313,7 @@
       "title": "AI Lead Follow-Up Automation for SMEs | GrowthCred SA",
       "description": "Stop losing deals to slow replies. We build AI follow-up drafting from your own knowledge, with a person approving what goes out. Founder-led in Johannesburg.",
       "index": true,
-      "modified": "2026-09-24",
+      "modified": "2026-12-24",
       "file": "ai-follow-up-automation.html",
       "prerendered": true
     },
@@ -322,7 +322,7 @@
       "title": "Hire Someone to Automate Admin with AI | GrowthCred",
       "description": "Hire GrowthCred to automate repetitive admin in South Africa. Built from your knowledge. A person still reviews. First result within 14 days.",
       "index": true,
-      "modified": "2026-11-17",
+      "modified": "2026-12-24",
       "file": "ai-admin-automation.html",
       "prerendered": true
     },
@@ -349,16 +349,16 @@
       "title": "Finance Automation in South Africa | GrowthCred",
       "description": "AI workflows for South African finance teams and FSPs. Draft packs and updates from approved figures. A professional still signs off. Not financial advice.",
       "index": true,
-      "modified": "2026-11-17",
+      "modified": "2026-12-24",
       "file": "ai-for-financial-services.html",
       "prerendered": true
     },
     {
       "path": "/ai-for-law-firms",
-      "title": "AI for Law Firms in South Africa | GrowthCred",
+      "title": "AI Automation for Law Firms in South Africa | GrowthCred",
       "description": "Practical AI workflows for South African law firms: controlled intake, matter summaries, chronologies and client updates with practitioner verification.",
       "index": true,
-      "modified": "2026-09-25",
+      "modified": "2026-12-24",
       "file": "ai-for-law-firms.html",
       "prerendered": true
     },
@@ -367,7 +367,7 @@
       "title": "AI Automation in Johannesburg, Rosebank | GrowthCred",
       "description": "AI automation from Rosebank, Johannesburg. In-person sessions or online across Gauteng. Proposals, admin and corporate team training for owner-led firms.",
       "index": true,
-      "modified": "2026-11-17",
+      "modified": "2026-12-24",
       "file": "ai-automation-johannesburg.html",
       "prerendered": true
     },
@@ -412,7 +412,7 @@
       "title": "Working With GrowthCred: Your First 30 Days Explained",
       "description": "What happens after you apply: the call, the audit, the first result in 14 days and monthly tracking. How a GrowthCred AI engagement runs from day one.",
       "index": true,
-      "modified": "2026-09-24",
+      "modified": "2026-12-24",
       "published": "2026-09-24",
       "file": "guides/how-we-work-first-30-days.html",
       "prerendered": true
@@ -422,7 +422,7 @@
       "title": "Hire an Admin Assistant or Automate Admin with AI?",
       "description": "Hire a person for judgement and relationships. Automate admin that repeats. Or hire GrowthCred to build that automation. We quote after we see the work.",
       "index": true,
-      "modified": "2026-11-17",
+      "modified": "2026-12-24",
       "published": "2026-09-24",
       "file": "guides/admin-assistant-vs-ai-automation.html",
       "prerendered": true
@@ -440,9 +440,9 @@
     {
       "path": "/guides/can-staff-paste-client-files-into-chatgpt",
       "title": "POPIA & ChatGPT: Can Staff Paste Client Files? | GrowthCred",
-      "description": "POPIA does not give a blanket yes or no. Check purpose, authority, safeguards, operators, cross-border transfers and your client duties first.",
+      "description": "ChatGPT and POPIA compliance for South African firms: why paid plans are not a blanket yes, what to check under sections 19 to 72, and safer options.",
       "index": true,
-      "modified": "2026-10-13",
+      "modified": "2026-12-24",
       "published": "2026-10-13",
       "file": "guides/can-staff-paste-client-files-into-chatgpt.html",
       "prerendered": true
@@ -452,7 +452,7 @@
       "title": "POPIA AI Compliance & Private AI (SA) | GrowthCred",
       "description": "A paid ChatGPT plan does not make a workflow POPIA-compliant. Private AI can change where work runs. You still need a lawful workflow. Not legal advice.",
       "index": true,
-      "modified": "2026-11-17",
+      "modified": "2026-12-24",
       "published": "2026-10-13",
       "file": "guides/private-ai-popia.html",
       "prerendered": true
@@ -516,19 +516,19 @@
     },
     {
       "path": "/data-and-security",
-      "title": "Data Protection and Security at GrowthCred | POPIA",
-      "description": "How GrowthCred handles your information: POPIA, encryption, write-only website forms, cross-border transfers, and human review in every AI system we build.",
+      "title": "POPIA & AI Data Security in South Africa | GrowthCred",
+      "description": "How we keep South African client data safe in AI workflows: private AI inside your firm, POPIA section 21 and 72 checks, encryption, and human sign-off.",
       "index": true,
-      "modified": "2026-09-24",
+      "modified": "2026-12-24",
       "file": "data-and-security.html",
       "prerendered": true
     },
     {
       "path": "/tools/admin-time-calculator",
-      "title": "Admin Time Cost Calculator for Business | GrowthCred",
-      "description": "Estimate the annual time value of repetitive business admin. Explore hours and hourly value with transparent assumptions, not guaranteed AI savings.",
+      "title": "Free Admin Time & Cost Calculator (ZAR) | GrowthCred",
+      "description": "Calculate what repetitive admin costs your business in rands per year. Move the hours and hourly rate sliders to see your annual admin cost. Free, no signup.",
       "index": true,
-      "modified": "2026-09-20",
+      "modified": "2026-12-24",
       "file": "tools/admin-time-calculator.html",
       "prerendered": true
     },
@@ -547,7 +547,7 @@
       "title": "Cheaper AI Without Sending Client Files Away | GrowthCred",
       "description": "Stop paying per-seat AI fees that rise with every hire. Run private AI on your own equipment so client files stay in your building.",
       "index": true,
-      "modified": "2026-12-03",
+      "modified": "2026-12-24",
       "published": "2026-12-03",
       "file": "guides/cheaper-ai-without-sending-client-files.html",
       "prerendered": true
@@ -557,7 +557,7 @@
       "title": "AI Seat Cost: ChatGPT, Claude & Copilot | GrowthCred",
       "description": "Compare official ChatGPT, Claude, and Microsoft Copilot prices in rands for 5, 20, and 50 seats. Edit USD/ZAR and VAT assumptions. Updated Dec 2026.",
       "index": true,
-      "modified": "2026-12-04",
+      "modified": "2026-12-24",
       "file": "tools/ai-seat-cost-calculator.html",
       "prerendered": true
     },
@@ -566,7 +566,7 @@
       "title": "Free POPIA Staff AI Policy Template (SA) | GrowthCred",
       "description": "Build and print a one-page POPIA staff AI policy with five everyday staff scenarios and a formal reviewer sign-off block. Free browser tool. Not legal advice.",
       "index": true,
-      "modified": "2026-12-04",
+      "modified": "2026-12-24",
       "file": "tools/popia-ai-policy-template.html",
       "prerendered": true
     },
@@ -575,7 +575,7 @@
       "title": "Free Quotation Template SA (Excel & PDF) | GrowthCred",
       "description": "Free South African quotation template for Excel (.xlsx) and PDF. Includes a worked PPE quote, 15% VAT, and WhatsApp follow-up copy. No signup.",
       "index": true,
-      "modified": "2026-12-04",
+      "modified": "2026-12-24",
       "file": "tools/quotation-template-south-africa.html",
       "prerendered": true
     },
@@ -584,7 +584,7 @@
       "title": "AI for Small Business in South Africa | GrowthCred",
       "description": "How South African small business owners use practical AI for quotes, admin, follow-ups, and onboarding without leaking client files under POPIA.",
       "index": true,
-      "modified": "2026-12-04",
+      "modified": "2026-12-24",
       "published": "2026-12-04",
       "file": "guides/ai-for-small-business-south-africa.html",
       "prerendered": true
@@ -647,10 +647,10 @@
     },
     {
       "path": "/playbook",
-      "title": "Free AI Business Resources and Guides | GrowthCred SA",
-      "description": "Read GrowthCred’s free practical AI guides for business owners and use the Business Brain builder. Downloadable packs are being prepared.",
+      "title": "Free AI Starter Workflows & Tools (SA) | GrowthCred",
+      "description": "Open GrowthCred's free AI starter workflows, 12-file toolkit, Business Brain builder, and South African calculators right in your browser.",
       "index": true,
-      "modified": "2026-09-20",
+      "modified": "2026-12-24",
       "file": "playbook.html",
       "prerendered": true
     },
@@ -664,19 +664,22 @@
     },
     {
       "path": "/ai-implementation-guide",
-      "title": "The AI Implementation Guide | GrowthCred",
-      "description": "Seven steps to put AI to work in your business without changing the way you work or the platforms you work in.",
-      "index": false,
+      "title": "The AI Implementation Guide for SA Firms | GrowthCred",
+      "description": "Seven practical steps for South African business owners to put AI to work inside the tools they already use, with POPIA checks and human review.",
+      "index": true,
+      "published": "2026-09-26",
+      "modified": "2026-12-24",
       "file": "ai-implementation-guide.html",
       "prerendered": true
     },
     {
       "path": "/brain",
-      "title": "Free AI Business Brain Builder | GrowthCred",
-      "description": "Build a reusable business context document for AI. Answer practical questions, then copy or download your document.",
-      "index": false,
+      "title": "Free AI Business Brain Builder for Owners | GrowthCred",
+      "description": "Build a free AI Business Brain for your South African business in five minutes. Answer 15 short questions, then copy or download your context file.",
+      "index": true,
+      "modified": "2026-12-24",
       "file": "brain.html",
-      "prerendered": false
+      "prerendered": true
     },
     {
       "path": "/call",

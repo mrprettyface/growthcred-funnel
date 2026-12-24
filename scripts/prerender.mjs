@@ -3,11 +3,11 @@ import path from 'node:path';
 import { ROUTES, ALIASES, SITE, SHARE_IMAGE, SHARE_IMAGE_ALT, structuredData, render } from '../dist-ssr/entry-server.js';
 const template=await readFile('dist/index.html','utf8');
 const escape=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
-const interactive=new Set(['/checkout','/upsell','/downsell','/build','/thank-you','/brain']);
+const interactive=new Set(['/checkout','/upsell','/downsell','/build','/thank-you']);
 const records=[];
 async function writePage(meta){
   const prerendered=!interactive.has(meta.path);
-  const content=prerendered?await render(meta.path):'<noscript><p>JavaScript is needed for this interactive page. <a href="/contact">Contact GrowthCred</a> for help registering.</p></noscript>';
+  const content=prerendered?await render(meta.path):'<noscript><p>JavaScript is needed for this step. Email <a href="mailto:info@growthcred.co.za">info@growthcred.co.za</a> or visit our <a href="/contact">contact page</a> if you need help.</p></noscript>';
   const canonical=SITE+(meta.canonical??meta.path);
   const article=meta.published?`<meta property="article:published_time" content="${escape(meta.published)}" />
     <meta property="article:modified_time" content="${escape(meta.modified??meta.published)}" />

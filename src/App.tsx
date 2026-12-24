@@ -171,7 +171,7 @@ export default function App() {
           <Route
             path="/playbook"
             element={
-              <Layout tone="light">
+              <Layout tone="light" cta={{ to: "/call", label: "Book a Scoping Call" }}>
                 <Suspense fallback={<WebinarLoading />}>
                   <PlaybookPage />
                 </Suspense>
@@ -232,7 +232,14 @@ export default function App() {
           />
           <Route path="/jcci" element={<Navigate to="/toolkit" replace />} />
           <Route path="/intensive" element={<Navigate to="/call" replace />} />
-          <Route path="/ai-implementation-guide" element={<Layout tone="light"><GuidePage /></Layout>} />
+          <Route
+            path="/ai-implementation-guide"
+            element={
+              <Layout tone="light" cta={{ to: "/call", label: "Book a Scoping Call" }}>
+                <GuidePage />
+              </Layout>
+            }
+          />
           <Route path="/webinar-plain" element={<Navigate to="/webinar" replace />} />
           {/* THE LANDING PAGE — repositioned.
               / now sells the high-ticket strategy call (src/pages/Home.tsx).
@@ -348,9 +355,15 @@ export default function App() {
           <Route path="/contact" element={<Layout tone="light"><ContactPage /></Layout>} />
           <Route path="/faq" element={<Layout tone="light"><Suspense fallback={<LegalLoading />}><FaqPage /></Suspense></Layout>} />
 
-          {/* The Business Brain builder. Full-screen on purpose — it runs
-              live, in the room, on phones, so nothing else competes. */}
-          <Route path="/brain" element={<BrainPage />} />
+          {/* The Business Brain builder, integrated into the main site bento layout. */}
+          <Route
+            path="/brain"
+            element={
+              <Layout tone="light" cta={{ to: "/call", label: "Book a Scoping Call" }}>
+                <BrainPage />
+              </Layout>
+            }
+          />
 
           {/* Legal */}
           <Route

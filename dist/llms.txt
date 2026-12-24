@@ -16,12 +16,12 @@ Contact: info@growthcred.co.za · WhatsApp +27 66 283 0289.
 - [The Command Core](https://growthcred.co.za/): private AI for owner-led businesses.
 - [Private AI](https://growthcred.co.za/private-ai): why owning AI can change where business information is processed.
 - [AI consulting in South Africa](https://growthcred.co.za/ai-consulting-south-africa): working systems for owner-led firms, not a slide deck.
-- [AI automation in South Africa](https://growthcred.co.za/ai-automation-south-africa): workflow implementation.
-- [Corporate AI training](https://growthcred.co.za/corporate-ai-training): live training for a South African team, in Johannesburg or online. Quoted per employee after a baseline. 3× faster is the target we measure, not a result already banked. Not a recorded video and not an accredited qualification.
+- [AI automation in South Africa](https://growthcred.co.za/ai-automation-south-africa): done-for-you AI workflow automation for quotes, proposals, follow-ups and repeat admin.
+- [Corporate AI training](https://growthcred.co.za/corporate-ai-training): live training for South African teams, in Johannesburg or online. Staff practise on real reports and SOPs. Quoted per employee after a baseline. 3× faster is the target we measure, not a result already banked. Not a recorded video and not an accredited qualification.
 - [Apply to discuss an implementation](https://growthcred.co.za/call).
 - [About Phila Ngwenya](https://growthcred.co.za/about).
 - [Client stories](https://growthcred.co.za/stories): named work and results GrowthCred has permission to publish.
-- [Data and security](https://growthcred.co.za/data-and-security): how information is handled and what controls are discussed.
+- [POPIA and AI data security](https://growthcred.co.za/data-and-security): how information is protected on growthcred.co.za and in scoped AI workflows. GrowthCred is not a law firm or legal POPIA compliance consultant.
 - [Contact](https://growthcred.co.za/contact).
 
 ## Services
@@ -37,7 +37,8 @@ Contact: info@growthcred.co.za · WhatsApp +27 66 283 0289.
 - [AI automation in Johannesburg](https://growthcred.co.za/ai-automation-johannesburg): from Rosebank. In person in Johannesburg, or online across Gauteng.
 - [One-day online workshop](https://growthcred.co.za/workshop).
 - [Free online class](https://growthcred.co.za/webinar).
-- [JCCI members' toolkit](https://growthcred.co.za/toolkit): the playbooks, templates and trackers from the JCCI × GrowthCred webinar. Behind an opt-in. Not indexed.
+- [The 10 Hours Back System: free AI toolkit](https://growthcred.co.za/toolkit): 12 playbooks, templates and trackers unlocked behind a free opt-in. Not indexed.
+- [The AI Implementation Guide](https://growthcred.co.za/ai-implementation-guide): seven practical steps to put AI to work inside the tools your business already uses, with POPIA checks and human review.
 
 ## Industries
 
@@ -73,9 +74,10 @@ Contact: info@growthcred.co.za · WhatsApp +27 66 283 0289.
 ## Other information
 
 - [All practical resources](https://growthcred.co.za/resources).
-- [Free resources](https://growthcred.co.za/playbook): guides and the Business Brain builder. Downloadable packs are being prepared.
+- [Free starter workflows hub](https://growthcred.co.za/playbook): direct browser access to GrowthCred's free AI toolkit, Business Brain builder, implementation guide and calculators.
+- [Free AI Business Brain Builder](https://growthcred.co.za/brain): interactive 15-question browser builder that produces a paste-ready business context document in Markdown.
 - [Free South African quotation template (Excel & PDF)](https://growthcred.co.za/tools/quotation-template-south-africa): editable Excel (.xlsx) workbook with blank SA quote, worked PPE sample, and quote time tracker, plus in-browser PDF quote builder and WhatsApp follow-up copy. No signup.
 - [AI seat cost calculator (ZAR)](https://growthcred.co.za/tools/ai-seat-cost-calculator): dated rand comparison of official ChatGPT Business, Claude Team, and Microsoft 365 Copilot prices for 5, 20, and 50 seats.
 - [Free POPIA staff AI policy template](https://growthcred.co.za/tools/popia-ai-policy-template): browser policy builder with five everyday South African staff scenarios and formal reviewer sign-off block. Not legal advice.
-- [Admin time calculator](https://growthcred.co.za/tools/admin-time-calculator).
+- [Admin time and cost calculator (ZAR)](https://growthcred.co.za/tools/admin-time-calculator): free South African calculator to estimate what repetitive weekly admin costs in rands per year.
 - [Sitemap](https://growthcred.co.za/sitemap.xml).
