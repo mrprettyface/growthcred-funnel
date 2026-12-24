@@ -11,7 +11,7 @@
  * includes, because that changes by licence and by month.
  */
 
-export const GUIDE_PATH = "/ai-implementation-guide";
+export { GUIDE_ANSWER, GUIDE_FAQ, GUIDE_MODIFIED, GUIDE_PATH, GUIDE_PUBLISHED } from "./guideSeo";
 export const GUIDE_SLUG = "ai-implementation-guide";
 
 /** Fired by an in-article "get the guide" button; GuideOffer opens its card. */
@@ -132,12 +132,32 @@ export const GUIDE = {
     ],
   },
   next: {
-    heading: "Want it done with you?",
-    body: "GrowthCred puts this method to work inside owner-led businesses and corporate teams, on your own documents, in the tools you already use.",
+    heading: "Want us to build this with your team?",
+    body: [
+      "I have taught this seven-step method across seven AI talks at WeWork Johannesburg and at our sold-out Operator Intensive at WeWork Rosebank.",
+      "Want us to map your bottlenecks, deploy private AI on your documents, or train your staff? Pick your next step below.",
+    ],
     links: [
-      { to: "/call", label: "Speak to a specialist" },
-      { to: "/corporate-ai-training", label: "Training for your team" },
-      { to: "/workshop", label: "Learn it in a one-day workshop" },
+      { to: "/call", label: "Book a Scoping Call" },
+      { to: "/toolkit", label: "Open the free AI toolkit" },
+      { to: "/corporate-ai-training", label: "Corporate AI training" },
+      { to: "/workshop", label: "See the R990 owner workshop" },
     ],
   },
+  heroPhoto: {
+    src: "/images/private-ai/team-laptop.jpg",
+    webp: "/images/private-ai/team-laptop.webp",
+    alt: "Two colleagues reviewing a workflow together on a laptop in a bright office",
+    width: 1200,
+    height: 800,
+    stickers: ["Seven steps", "Your own tools"] as [string, string],
+  },
+  related: [
+    "/toolkit",
+    "/brain",
+    "/ai-consulting-south-africa",
+    "/ai-automation-south-africa",
+    "/corporate-ai-training",
+    "/workshop",
+  ],
 };

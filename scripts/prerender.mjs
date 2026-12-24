@@ -3,7 +3,7 @@ import path from 'node:path';
 import { ROUTES, ALIASES, SITE, SHARE_IMAGE, SHARE_IMAGE_ALT, structuredData, render } from '../dist-ssr/entry-server.js';
 const template=await readFile('dist/index.html','utf8');
 const escape=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
-const interactive=new Set(['/checkout','/upsell','/downsell','/build','/thank-you','/brain']);
+const interactive=new Set(['/checkout','/upsell','/downsell','/build','/thank-you']);
 const records=[];
 async function writePage(meta){
   const prerendered=!interactive.has(meta.path);

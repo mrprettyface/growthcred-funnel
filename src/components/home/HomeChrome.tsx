@@ -27,7 +27,7 @@ export function ApplyButton({
 }
 
 export function HomeHeader() {
-  return <Header cta={{ to: APPLY_HREF, label: "Book a Scoping Call" }} tone="light" />;
+  return <Header cta={{ to: APPLY_HREF, label: "Book a Call" }} tone="light" />;
 }
 
 export function HomeFooter() {

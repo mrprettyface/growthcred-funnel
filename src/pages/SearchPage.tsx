@@ -2,7 +2,7 @@ import { useEffect, useState, type CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import { SEARCH_PAGES, REVIEWED, type SearchPage as Page } from "../content/searchPages";
 import { Button, ButtonLink, Eyebrow, Faq, PillLink } from "../components/ui";
-import { Bento, Num, ON_GOLD_BUTTON, Tile, tileClass } from "../components/bento";
+import { Bento, HeroPhotoTile, Num, ON_GOLD_BUTTON, Tile, tileClass } from "../components/bento";
 import { AuthorBox, Byline } from "../components/AuthorBox";
 import { CostCalculator } from "../components/CostCalculator";
 import { AiSeatCalculator } from "../components/AiSeatCalculator";
@@ -37,7 +37,9 @@ const labels: Record<string, string> = {
   "/workshop": "Online AI workshop",
   "/": "The Command Core",
   "/call": "Discuss an implementation project",
-  "/brain": "Build your Business Brain",
+  "/brain": "Free AI Business Brain builder",
+  "/toolkit": "The 10 Hours Back System: free AI toolkit",
+  "/ai-implementation-guide": "The AI Implementation Guide: seven practical steps",
   "/contact": "Contact GrowthCred",
   "/corporate-ai-training": "Corporate AI training for teams",
   "/private-ai": "Private AI, explained",
@@ -116,9 +118,13 @@ export function SearchPage({ page }: { page: Page }) {
         ? "Client story"
         : page.path === "/stories"
           ? "Client stories"
-          : page.kind === "tool"
-            ? "Work out the time"
-            : "GrowthCred · South Africa";
+          : page.path.includes("quotation")
+            ? "Free quotation toolkit"
+            : page.path.includes("policy")
+              ? "Free POPIA policy builder"
+              : page.kind === "tool"
+                ? "Work out the cost"
+                : "GrowthCred · South Africa";
 
   const drawings = MENU_DRAWINGS[page.path];
   const drawingNames = drawings ? scenesForCaptions(drawings) : [];
@@ -127,12 +133,14 @@ export function SearchPage({ page }: { page: Page }) {
     <div className="bg-paper">
       <div aria-hidden="true" className="gc-scroll-progress" />
 
-      {/* ---------- Bento Hero: homepage gold tile + midnight scene tile ---------- */}
+      {/* ---------- Bento Hero: homepage gold tile + side photo or midnight scene tile ---------- */}
       <section className={`${BWRAP} pb-6 pt-5 md:pb-8 md:pt-8`}>
         <Bento>
           <Tile
             tone="gold"
-            className="gc-hero-settle flex flex-col justify-between lg:col-span-8 lg:px-12 lg:py-12"
+            className={`gc-hero-settle flex flex-col justify-between lg:px-12 lg:py-12 ${
+              page.heroPhoto ? "lg:col-span-7" : "lg:col-span-8"
+            }`}
           >
             <div>
               <nav
@@ -211,14 +219,18 @@ export function SearchPage({ page }: { page: Page }) {
             )}
           </Tile>
 
-          <Tile
-            tone="night"
-            className="gc-hero-frame flex flex-col items-center justify-center lg:col-span-4"
-          >
-            <div aria-hidden="true" className="gc-scroll-float w-full max-w-[300px]">
-              <PageScene path={page.path} className="h-44 w-full text-cream/85 md:h-52" />
-            </div>
-          </Tile>
+          {page.heroPhoto ? (
+            <HeroPhotoTile photo={page.heroPhoto} />
+          ) : (
+            <Tile
+              tone="night"
+              className="gc-hero-frame flex flex-col items-center justify-center lg:col-span-4"
+            >
+              <div aria-hidden="true" className="gc-scroll-float w-full max-w-[300px]">
+                <PageScene path={page.path} className="h-44 w-full text-cream/85 md:h-52" />
+              </div>
+            </Tile>
+          )}
         </Bento>
       </section>
 

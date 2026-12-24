@@ -649,6 +649,40 @@ export const PAGE_SCENES: Record<string, ReactElement> = {
       <circle cx="140" cy="92" r="6" fill={GOLD} stroke="none" />
     </>
   ),
+
+  /* Free AI toolkit: open toolbox with three ready templates rising out. */
+  "/toolkit": (
+    <>
+      <Figure x={38} y={62} arms="M0 10 l-12 12 M0 10 l20 -6" />
+      <rect x="94" y="68" width="74" height="44" rx="6" />
+      <path d="M116 68v-10h30v10M94 84h74" />
+      <rect x="104" y="42" width="22" height="26" rx="3" fill={GOLD} stroke="none" />
+      <rect x="132" y="46" width="24" height="22" rx="3" />
+    </>
+  ),
+
+  /* AI Implementation Guide: seven-step route compass from step one to tick. */
+  "/ai-implementation-guide": (
+    <>
+      <Figure x={38} y={62} arms="M0 10 l-12 12 M0 10 l20 -8" />
+      <rect x="94" y="34" width="70" height="82" rx="6" />
+      <circle cx="110" cy="54" r="5" fill={GOLD} stroke="none" />
+      <path d="M122 54h30M110 59v16" />
+      <circle cx="110" cy="80" r="5" />
+      <path d="M122 80h26M110 85v14" />
+      <path d="M106 102l5 5 10-10" stroke={GOLD} strokeWidth={2.5} />
+    </>
+  ),
+
+  /* Business Brain builder: structured context card feeding a central spark. */
+  "/brain": (
+    <>
+      <Figure x={38} y={62} arms="M0 10 l-12 12 M0 10 l18 -8" />
+      <circle cx="132" cy="68" r="28" />
+      <circle cx="132" cy="68" r="9" fill={GOLD} stroke="none" />
+      <path d="M132 40v12M132 84v12M104 68h12M148 68h12" />
+    </>
+  ),
 };
 
 const DEFAULT_SCENE: ReactElement = (

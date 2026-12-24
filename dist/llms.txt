@@ -37,7 +37,8 @@ Contact: info@growthcred.co.za · WhatsApp +27 66 283 0289.
 - [AI automation in Johannesburg](https://growthcred.co.za/ai-automation-johannesburg): from Rosebank. In person in Johannesburg, or online across Gauteng.
 - [One-day online workshop](https://growthcred.co.za/workshop).
 - [Free online class](https://growthcred.co.za/webinar).
-- [JCCI members' toolkit](https://growthcred.co.za/toolkit): the playbooks, templates and trackers from the JCCI × GrowthCred webinar. Behind an opt-in. Not indexed.
+- [The 10 Hours Back System: free AI toolkit](https://growthcred.co.za/toolkit): 12 playbooks, templates and trackers unlocked behind a free opt-in. Not indexed.
+- [The AI Implementation Guide](https://growthcred.co.za/ai-implementation-guide): seven practical steps to put AI to work inside the tools your business already uses, with POPIA checks and human review.
 
 ## Industries
 
@@ -73,7 +74,8 @@ Contact: info@growthcred.co.za · WhatsApp +27 66 283 0289.
 ## Other information
 
 - [All practical resources](https://growthcred.co.za/resources).
-- [Free resources](https://growthcred.co.za/playbook): guides and the Business Brain builder. Downloadable packs are being prepared.
+- [Free starter workflows hub](https://growthcred.co.za/playbook): direct browser access to GrowthCred's free AI toolkit, Business Brain builder, implementation guide and calculators.
+- [Free AI Business Brain Builder](https://growthcred.co.za/brain): interactive 15-question browser builder that produces a paste-ready business context document in Markdown.
 - [Free South African quotation template (Excel & PDF)](https://growthcred.co.za/tools/quotation-template-south-africa): editable Excel (.xlsx) workbook with blank SA quote, worked PPE sample, and quote time tracker, plus in-browser PDF quote builder and WhatsApp follow-up copy. No signup.
 - [AI seat cost calculator (ZAR)](https://growthcred.co.za/tools/ai-seat-cost-calculator): dated rand comparison of official ChatGPT Business, Claude Team, and Microsoft 365 Copilot prices for 5, 20, and 50 seats.
 - [Free POPIA staff AI policy template](https://growthcred.co.za/tools/popia-ai-policy-template): browser policy builder with five everyday South African staff scenarios and formal reviewer sign-off block. Not legal advice.

@@ -146,6 +146,9 @@ const NAV = [
       {
         links: [
           { to: "/resources", label: "Guides", blurb: "Articles for owners who want AI to do real work." },
+          { to: "/ai-implementation-guide", label: "AI implementation guide", blurb: "Seven steps to put AI into the tools you already use." },
+          { to: "/toolkit", label: "Free AI toolkit", blurb: "12 playbooks, templates and trackers to open first." },
+          { to: "/brain", label: "Business Brain builder", blurb: "15 short questions to write your business context." },
           { to: "/workshop", label: "The one-day workshop", blurb: "Build your first systems yourself, in one day." },
           { to: "/webinar", label: "Free online class", blurb: "A first hour on giving AI your business context." },
         ],
@@ -185,7 +188,7 @@ export function Header({
   const headerRef = useRef<HTMLElement>(null);
   const { pathname } = useLocation();
   const light = tone === "light";
-  const resolvedCta = cta ?? (light ? { to: "/call", label: "Apply" } : { to: "/checkout", label: "Register" });
+  const resolvedCta = cta ?? (light ? { to: "/call", label: "Book a Call" } : { to: "/checkout", label: "Register" });
   // /call is already the form: an action button there only pulls people away from it.
   const showCta = pathname !== "/call";
 
@@ -450,6 +453,8 @@ const FOOTER: { title: string; links: [string, string][] }[] = [
       ["/quoting-uniforms-for-a-security-company", "Security uniform quotes"],
       ["/senior-dispatcher-on-leave", "Senior person on leave"],
       ["/playbook", "Free resources"],
+      ["/toolkit", "Free AI toolkit"],
+      ["/ai-implementation-guide", "AI implementation guide"],
       ["/guides/free-marketing-tools-before-you-buy", "Free marketing tools"],
       ["/tools/admin-time-calculator", "Admin time calculator"],
       ["/tools/quotation-template-south-africa", "Quotation template (SA)"],

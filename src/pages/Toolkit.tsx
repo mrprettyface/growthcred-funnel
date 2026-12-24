@@ -2,7 +2,7 @@ import { useEffect, useId, useMemo, useState, type FormEvent, type ReactNode } f
 import { Link } from "react-router-dom";
 import { cn, DarkBackdrop, PillLink } from "../components/ui";
 import { Footer, Header, WhatsAppFloat } from "../components/Layout";
-import { Bento, ON_GOLD_BUTTON, Tile } from "../components/bento";
+import { Bento, HeroPhotoTile, ON_GOLD_BUTTON, Tile } from "../components/bento";
 import { PrivateAiScene } from "../components/PrivateAiScenes";
 import { Reveal } from "../components/Reveal";
 import { BrandIcon } from "../components/BrandIcons";
@@ -228,7 +228,7 @@ function Gate({ onUnlock }: { onUnlock: (a: ToolkitAccess) => void }) {
 
   return (
     <>
-      <Header cta={{ to: "/call", label: "Apply" }} tone="light" />
+      <Header cta={{ to: "/call", label: "Book a Call" }} tone="light" />
       <div aria-hidden="true" className="gc-scroll-progress" />
 
       {/* ---------- Hero: the offer and the form ---------- */}
@@ -246,8 +246,27 @@ function Gate({ onUnlock }: { onUnlock: (a: ToolkitAccess) => void }) {
                   </span>
                 </h1>
                 <p className="mt-6 max-w-[52ch] text-lg leading-relaxed text-midnight/85 md:text-xl">{TOOLKIT.sub}</p>
+                <figure className="mt-7 overflow-hidden rounded-[1.5rem] border border-midnight/15 bg-midnight">
+                  <picture>
+                    <source
+                      type="image/webp"
+                      srcSet="/images/the-outcome-640.webp 640w, /images/the-outcome-1200.webp 1200w"
+                      sizes="(min-width: 1024px) 52vw, 94vw"
+                    />
+                    <img
+                      src="/images/the-outcome.jpg"
+                      alt="A business owner working at a clear desk with a laptop and notebook"
+                      width={1200}
+                      height={896}
+                      loading="eager"
+                      fetchPriority="high"
+                      decoding="async"
+                      className="aspect-[16/8] w-full object-cover"
+                    />
+                  </picture>
+                </figure>
               </div>
-              <dl data-hm="gate-stats" className="mt-10 grid grid-cols-3 gap-px overflow-hidden rounded-2xl border border-midnight/15 bg-midnight/15">
+              <dl data-hm="gate-stats" className="mt-7 grid grid-cols-3 gap-px overflow-hidden rounded-2xl border border-midnight/15 bg-midnight/15">
                 {[
                   [String(counts.total), "playbooks & tools"],
                   [String(counts.files), "PDF, Word & Excel"],
@@ -327,6 +346,13 @@ function Gate({ onUnlock }: { onUnlock: (a: ToolkitAccess) => void }) {
                 </button>
                 <p className="mt-4 text-center text-[13px] text-muted">
                   We keep your details private. See our <Link to="/privacy" className="text-midnight underline">privacy policy</Link>.
+                </p>
+                <p className="mt-3 border-t border-midnight/10 pt-3 text-center text-sm text-ink">
+                  Want us to build your systems instead?{" "}
+                  <Link to="/call" className="font-semibold text-midnight underline decoration-gold underline-offset-4 hover:text-gold">
+                    Book a Scoping Call
+                  </Link>
+                  .
                 </p>
               </form>
             </Tile>
@@ -651,7 +677,7 @@ function Vault({ access, onLeave }: { access: ToolkitAccess; onLeave: () => void
 
   return (
     <>
-      <Header cta={{ to: "/call", label: "Apply" }} tone="light" />
+      <Header cta={{ to: "/call", label: "Book a Call" }} tone="light" />
       <div aria-hidden="true" className="gc-scroll-progress" />
       <SectionNav />
 
@@ -696,11 +722,16 @@ function Vault({ access, onLeave }: { access: ToolkitAccess; onLeave: () => void
               </p>
             </Tile>
 
-            <Tile tone="white" className="gc-hero-frame flex items-center justify-center lg:col-span-5">
-              <div className="w-full max-w-[440px]">
-                <PrivateAiScene name="key" size="hero" className="w-full" />
-              </div>
-            </Tile>
+            <HeroPhotoTile
+              photo={{
+                src: "/images/stories/operators-intensive-session.jpg",
+                webp: "/images/stories/operators-intensive-session.webp",
+                alt: "Phila Ngwenya facilitating a GrowthCred working session at WeWork Rosebank",
+                width: 1200,
+                height: 900,
+                stickers: ["12 playbooks", "Your kit"],
+              }}
+            />
           </Bento>
         </div>
       </section>

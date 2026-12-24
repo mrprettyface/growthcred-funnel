@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { SEARCH_PAGES, REVIEWED, type SearchPage as Page } from "../../content/searchPages";
 import { AuthorBox, Byline } from "../AuthorBox";
-import { Bento, Num, ON_GOLD_BUTTON, Tile, tileClass } from "../bento";
+import { Bento, HeroPhotoTile, Num, ON_GOLD_BUTTON, Tile, tileClass } from "../bento";
 import { BrandIcon } from "../BrandIcons";
 import { FaqMark } from "../FaqMarks";
 import { PageScene } from "../PageScenes";
@@ -27,7 +27,9 @@ const labels: Record<string, string> = {
   "/workshop": "Online AI workshop",
   "/": "The Command Core",
   "/call": "Discuss an implementation project",
-  "/brain": "Build your Business Brain",
+  "/brain": "Free AI Business Brain builder",
+  "/toolkit": "The 10 Hours Back System: free AI toolkit",
+  "/ai-implementation-guide": "The AI Implementation Guide: seven practical steps",
   "/contact": "Contact GrowthCred",
   "/corporate-ai-training": "Corporate AI training for teams",
   "/private-ai": "Private AI, explained",
@@ -220,8 +222,8 @@ export function ArticleLayout({ page }: { page: Page }) {
     : art.hero;
 
   /* Each section's drawing, chosen once, so no scene repeats the one above it
-     (the hero counts as the first). */
-  let prevScene: ArtName | undefined = hero.name;
+     (the hero counts as the first unless a side photograph replaces it). */
+  let prevScene: ArtName | undefined = page.heroPhoto ? undefined : hero.name;
   const drawings = page.sections.map((section, i) => {
     const fromCopy = section.figure;
     const drawing = fromCopy
@@ -275,12 +277,14 @@ export function ArticleLayout({ page }: { page: Page }) {
     <div className="bg-paper">
       <div aria-hidden="true" className="gc-scroll-progress" />
 
-      {/* ---------- Bento Hero: homepage gold tile + crisp hero figure tile ---------- */}
+      {/* ---------- Bento Hero: homepage gold tile + side photo or crisp hero figure tile ---------- */}
       <section className={`${BWRAP} pb-6 pt-5 md:pb-8 md:pt-8`}>
         <Bento>
           <Tile
             tone="gold"
-            className="gc-hero-settle flex flex-col justify-between lg:col-span-8 lg:px-12 lg:py-12"
+            className={`gc-hero-settle flex flex-col justify-between lg:px-12 lg:py-12 ${
+              page.heroPhoto ? "lg:col-span-7" : "lg:col-span-8"
+            }`}
           >
             <div>
               <div className="flex flex-wrap items-center justify-between gap-3">
@@ -338,16 +342,20 @@ export function ArticleLayout({ page }: { page: Page }) {
             </div>
           </Tile>
 
-          <div className="gc-hero-frame flex flex-col justify-between overflow-hidden rounded-[2rem] border border-midnight/10 bg-white lg:col-span-4">
-            <ArticleFigure
-              name={hero.name}
-              alt={hero.alt}
-              caption={hero.caption}
-              idSuffix="hero"
-              slot="hero-figure"
-              className="flex h-full flex-col justify-between bg-white"
-            />
-          </div>
+          {page.heroPhoto ? (
+            <HeroPhotoTile photo={page.heroPhoto} />
+          ) : (
+            <div className="gc-hero-frame flex flex-col justify-between overflow-hidden rounded-[2rem] border border-midnight/10 bg-white lg:col-span-4">
+              <ArticleFigure
+                name={hero.name}
+                alt={hero.alt}
+                caption={hero.caption}
+                idSuffix="hero"
+                slot="hero-figure"
+                className="flex h-full flex-col justify-between bg-white"
+              />
+            </div>
+          )}
 
           {/* ---------- Compact 3-tile overview row (replaces tall pre-article wall) ---------- */}
           <Tile tone="white" rise={0} className="lg:col-span-4 md:p-7">

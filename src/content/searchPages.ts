@@ -1,3 +1,4 @@
+import type { HeroPhotoSpec } from "../components/bento";
 import { SITUATION_PAGES } from "./situationPages";
 import { TRAINING_PAGES } from "./trainingGuides";
 import { applyGeminiOverlay } from "./geminiOverlay";
@@ -90,6 +91,8 @@ export type SearchPage = {
   guide?: { after: number; line: string };
   /** The last word (VOICE.md, steps 7–8): one line that makes them act, then the ask. */
   close?: { line: string; ask: string; cta: { to: string; label: string } };
+  /** Homepage-style photograph displayed on the right side of the hero bento. */
+  heroPhoto?: HeroPhotoSpec;
   /** Becker first-screen slots. Leave unset until the rewritten copy arrives. */
   article?: ArticleSlots;
 };
@@ -103,10 +106,18 @@ export const SEO_UPDATED = "2026-11-17";
 const SEARCH_PAGE_SOURCE: SearchPage[] = [
   ...SITUATION_PAGES,
   {
-    path: "/ai-training-south-africa", kind: "service", published: SEO_PUBLISHED, updated: "2026-12-23",
+    path: "/ai-training-south-africa", kind: "service", published: SEO_PUBLISHED, updated: "2026-12-24",
     title: "AI Training for Business in South Africa | GrowthCred",
     description: "Practical AI training for business in South Africa. Owners build real workflows in one online day (R990), or book live corporate team training with us.",
     heading: "Practical AI training for business owners and teams in South Africa.",
+    heroPhoto: {
+      src: "/images/stories/operators-intensive-session.jpg",
+      webp: "/images/stories/operators-intensive-session.webp",
+      alt: "Phila Ngwenya facilitating a live GrowthCred working session with business owners at WeWork Rosebank",
+      width: 1200,
+      height: 900,
+      stickers: ["One-day workshop", "Real work"],
+    },
     answer: "Practical AI training at GrowthCred runs two ways in South Africa. Business owners join our live one-day online workshop at the R990 founding rate to build real workflows. Organisations book corporate AI training in Johannesburg or online, priced per employee. Neither is an accredited course.",
     intro: "You don't need another generic AI course. You need your week back from proposals, quotes, follow-ups, and repeat admin. I train South African business owners and teams to put AI onto the work they already do, from Rosebank, Johannesburg.",
     heroCtas: true,
@@ -150,9 +161,10 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
       ] },
       { title: "Online owner days, Johannesburg rooms, and POPIA safety", paragraphs: [
         "The owner workshop runs live online over one full day. You receive the session details and joining link when you register. Corporate team sessions run in the room in Johannesburg or online across South Africa.",
-        "Bring a laptop and a redacted or made-up work example. Read how we handle POPIA and data security before sharing anything sensitive. Ask us for the tool list before buying any subscription.",
+        "Bring a laptop and a redacted or made-up work example. Read how we handle POPIA and data security before sharing anything sensitive, or open our free AI toolkit if you want the templates first.",
       ], links: [
         { index: 1, phrase: "POPIA and data security", href: "/data-and-security" },
+        { index: 1, phrase: "free AI toolkit", href: "/toolkit" },
       ] },
       { title: "What AI training costs in South Africa", mark: "price", paragraphs: [
         "The one-day online owner workshop is R990 at the founding rate. Confirm the next date, booking terms, VAT, and any software costs with us before you pay.",
@@ -177,10 +189,18 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
     related: ["/workshop", "/corporate-ai-training", "/guides/ai-training-cost-south-africa", "/ai-consulting-south-africa", "/ai-automation-south-africa", "/tools/admin-time-calculator", "/data-and-security", "/guides/ai-training-vs-automation"],
   },
   {
-    path: "/ai-automation-south-africa", kind: "service", published: SEO_PUBLISHED, updated: "2026-12-23",
+    path: "/ai-automation-south-africa", kind: "service", published: SEO_PUBLISHED, updated: "2026-12-24",
     title: "AI Automation Agency in South Africa | GrowthCred",
     description: "Done-for-you AI automation for South African owner-led businesses. We automate quotes, proposals, follow-ups, and repeat admin from Rosebank, Johannesburg.",
     heading: "Done-for-you AI automation for South African businesses.",
+    heroPhoto: {
+      src: "/images/the-outcome.jpg",
+      webp: "/images/the-outcome-640.webp 640w, /images/the-outcome-1200.webp 1200w",
+      alt: "A business owner working at a clear desk with a laptop and notebook in a bright office",
+      width: 1200,
+      height: 896,
+      stickers: ["Done for you", "Rosebank, Johannesburg"],
+    },
     answer: "We build custom AI workflow automation for owner-led South African businesses from Rosebank, Johannesburg. You hand over one repeat bottleneck first: quotes, proposals, follow-ups, or internal admin. We scope it on your real files, test it with your team, and keep a person approving client work.",
     intro: "Every week the same work lands back on your desk. Bulk quotes. Proposals. Lead follow-ups. Staff questions only you know how to answer. We map that work and build AI workflows around your rules so your business stops queueing at your door.",
     heroCtas: true,
@@ -222,11 +242,12 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
       ], links: [
         { index: 1, phrase: "South African AI automation cost guide", href: "/guides/ai-automation-cost-south-africa" },
       ] },
-      { title: "POPIA, data security, and private AI options", paragraphs: [
-        "Tell us which software you run today. Whether two systems connect depends on their APIs, your permissions, and the workflow. We verify compatibility before we scope.",
-        "Keep confidential client files out of your first enquiry. During scoping we agree data access, retention, and human sign-off under POPIA. Read our POPIA and AI data security page, or explore private AI if client files must stay inside your building.",
+      { title: "Built for South African POPIA and operating realities", paragraphs: [
+        "Tell us which software and customer channels you use today, including WhatsApp and email. Whether two platforms connect depends on their APIs, your account permissions, and the workflow. We verify compatibility before we scope, and design fallback queues so patchy signal or provider downtime never sends duplicate messages.",
+        "Keep confidential client files out of your first enquiry. During scoping we agree data access, operator terms, section 72 cross-border rules, and human sign-off under POPIA. Read our POPIA and AI data security page, follow our seven-step AI Implementation Guide, or explore private AI when client files must stay inside your building.",
       ], links: [
         { index: 1, phrase: "POPIA and AI data security", href: "/data-and-security" },
+        { index: 1, phrase: "AI Implementation Guide", href: "/ai-implementation-guide" },
         { index: 1, phrase: "private AI", href: "/private-ai" },
       ] },
       { title: "Choose between staff training and done-for-you implementation", mark: "diy", paragraphs: [
@@ -255,10 +276,18 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
     related: ["/ai-consulting-south-africa", "/corporate-ai-training", "/private-ai", "/ai-proposal-automation", "/ai-follow-up-automation", "/ai-admin-automation", "/tools/admin-time-calculator", "/data-and-security", "/guides/ai-automation-cost-south-africa"],
   },
   {
-    path: "/ai-consulting-south-africa", kind: "service", published: "2026-10-26", updated: "2026-12-23",
+    path: "/ai-consulting-south-africa", kind: "service", published: "2026-10-26", updated: "2026-12-24",
     title: "AI Consulting in South Africa | GrowthCred",
     description: "AI consulting for South African owner-led firms. We find where your week goes, build your own private AI around it, and train your team. Rosebank, Joburg.",
     heading: "AI consulting that ends in working systems, not a slide deck.",
+    heroPhoto: {
+      src: "/images/private-ai/joburg-skyline.jpg",
+      webp: "/images/private-ai/joburg-skyline.webp",
+      alt: "Johannesburg city skyline at golden hour",
+      width: 1200,
+      height: 727,
+      stickers: ["Working systems", "Rosebank, Johannesburg"],
+    },
     answer: "AI consulting here is not a slide deck. I find where your week goes. We build your own private AI around that work. Then we train your team to run it. I work from Rosebank, Johannesburg. This is for an owner-led South African firm. You leave with a system your people use.",
     intro: "You didn't hire an AI consultant in South Africa for a slide deck. You want the work off your desk. I audit where your week goes, deploy your own private AI around your rules, and train your team to run it from Rosebank, Johannesburg.",
     heroCtas: true,
@@ -315,10 +344,11 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
         "On the call we check fit, scope, governance rules, and cost. Engagements are limited, and if a smaller step makes more sense first, we tell you straight.",
         "When we move ahead, the audit comes first and deploy follows. Your first working result is due within 14 days.",
         "Velocity takes one day. Integration runs 90 days. You pick the stage that matches your headcount and complexity.",
-        "Prefer to test the method yourself before hiring a consultant? Start with the one-day workshop, or check what AI training costs in South Africa.",
+        "Prefer to test the method yourself before hiring a consultant? Start with the one-day workshop, read our AI Implementation Guide, or check what AI training costs in South Africa.",
         "Want the week-by-week timeline? Read how the first 30 days run.",
       ], links: [
         { index: 4, phrase: "one-day workshop", href: "/workshop" },
+        { index: 4, phrase: "AI Implementation Guide", href: "/ai-implementation-guide" },
         { index: 4, phrase: "what AI training costs in South Africa", href: "/guides/ai-training-cost-south-africa" },
         { index: 5, phrase: "first 30 days", href: "/guides/how-we-work-first-30-days" },
       ]},
@@ -363,22 +393,41 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
     related: ["/stories", "/stories/mne-waste", "/ai-automation-johannesburg", "/corporate-ai-training", "/contact"],
   },
   {
-    path: "/resources", kind: "hub",
+    path: "/resources", kind: "hub", updated: "2026-12-24",
     title: "Practical AI Guides for Business Owners | GrowthCred",
     description: "Practical guides to AI training costs, business context, proposals, follow-ups and automation decisions for South African business owners.",
     heading: "Practical AI guides for South African business owners.",
-    intro: "Start with one question. One real task. And a way to check the result. These guides help you decide what to learn, what to build and where you still need a person checking the work.",
-    sections: [{title:"Choose your next step", paragraphs:["Not sure whether to learn it or buy it? Compare training and implementation first. Then write down your business context with the business brain guide. Then try one proposal or follow-up with information you're allowed to share.", "The calculator helps you put a value on your time. It won't promise you a saving. Only measuring does that.", "Before you pay for another tool, check the free ones you already have. Our free tools guide lists the ones we open first."]}],
-    related: ["/tools/quotation-template-south-africa", "/tools/ai-seat-cost-calculator", "/tools/popia-ai-policy-template", "/guides/ai-for-small-business-south-africa", "/guides/cheaper-ai-without-sending-client-files", "/quoting-uniforms-for-a-security-company", "/senior-dispatcher-on-leave", "/guides/what-to-expect-corporate-ai-training-south-africa", "/guides/popia-safe-ai-policy-staff-training-checklist", "/guides/live-vs-recorded-ai-training-for-teams", "/guides/ppe-quotes-without-the-owner", "/guides/staff-chatgpt-client-files-popia", "/guides/stop-training-every-new-hire", "/guides/can-staff-paste-client-files-into-chatgpt", "/guides/private-ai-popia", "/guides/law-firm-billing-leakage", "/guides/ai-business-proposals-faster", "/guides/choose-ai-tools-small-business", "/guides/ai-challenges-south-africa", "/guides/ai-training-cost-south-africa", "/guides/business-brain", "/guides/ai-proposals-and-follow-ups", "/guides/ai-training-vs-automation", "/guides/ai-automation-cost-south-africa", "/guides/how-we-work-first-30-days", "/guides/admin-assistant-vs-ai-automation", "/tools/admin-time-calculator", "/guides/free-marketing-tools-before-you-buy", "/stories", "/playbook"],
+    heroPhoto: {
+      src: "/images/phila-team.jpg",
+      webp: "/images/phila-team-640.webp 640w, /images/phila-team-900.webp 900w",
+      alt: "Phila Ngwenya after an AI talk at WeWork Johannesburg, with the talk's slide on the screen behind",
+      width: 900,
+      height: 1600,
+      position: "top",
+      stickers: ["Field guides", "Free tools"],
+    },
+    intro: "Start with one question. One real task. And a way to check the result. These guides and free browser tools help you decide what to learn, what to build, and where you still need a person checking the work.",
+    sections: [{title:"Choose your next step", paragraphs:["Not sure whether you should learn AI yourself or hire us to build it? Compare AI training and implementation first, or read our seven-step AI Implementation Guide. Then write down your business context in the free Business Brain builder, or unlock your 12-file free AI toolkit.", "Use the admin time calculator to see what your weekly hours cost you in rands. Before you pay for another subscription, check our free marketing tools guide so you keep your budget on what pays back."], links: [{ index: 0, phrase: "AI training and implementation", href: "/guides/ai-training-vs-automation" }, { index: 0, phrase: "AI Implementation Guide", href: "/ai-implementation-guide" }, { index: 0, phrase: "free Business Brain builder", href: "/brain" }, { index: 0, phrase: "free AI toolkit", href: "/toolkit" }, { index: 1, phrase: "admin time calculator", href: "/tools/admin-time-calculator" }, { index: 1, phrase: "free marketing tools guide", href: "/guides/free-marketing-tools-before-you-buy" }]}],
+    related: ["/ai-implementation-guide", "/toolkit", "/brain", "/tools/quotation-template-south-africa", "/tools/ai-seat-cost-calculator", "/tools/popia-ai-policy-template", "/tools/admin-time-calculator", "/guides/ai-for-small-business-south-africa", "/guides/cheaper-ai-without-sending-client-files", "/quoting-uniforms-for-a-security-company", "/senior-dispatcher-on-leave", "/guides/what-to-expect-corporate-ai-training-south-africa", "/guides/popia-safe-ai-policy-staff-training-checklist", "/guides/live-vs-recorded-ai-training-for-teams", "/guides/ppe-quotes-without-the-owner", "/guides/staff-chatgpt-client-files-popia", "/guides/stop-training-every-new-hire", "/guides/can-staff-paste-client-files-into-chatgpt", "/guides/private-ai-popia", "/guides/law-firm-billing-leakage", "/guides/ai-business-proposals-faster", "/guides/choose-ai-tools-small-business", "/guides/ai-challenges-south-africa", "/guides/ai-training-cost-south-africa", "/guides/business-brain", "/guides/ai-proposals-and-follow-ups", "/guides/ai-training-vs-automation", "/guides/ai-automation-cost-south-africa", "/guides/how-we-work-first-30-days", "/guides/admin-assistant-vs-ai-automation", "/guides/free-marketing-tools-before-you-buy", "/stories", "/playbook"],
   },
   ...TRAINING_PAGES,
   {
-    path: "/guides/ai-training-cost-south-africa", kind: "guide", updated: "2026-12-23",
+    path: "/guides/ai-training-cost-south-africa", kind: "guide", updated: "2026-12-24",
     title: "AI Training Cost in South Africa: R990 vs Team | GrowthCred",
     description: "What does AI training cost in South Africa? Compare a one-day owner workshop, per-person corporate team training, recorded video courses, tools, and VAT.",
     heading: "What does AI training cost in South Africa?",
+    heroPhoto: {
+      src: "/images/phila-team.jpg",
+      webp: "/images/phila-team-640.webp 640w, /images/phila-team-900.webp 900w",
+      alt: "Phila Ngwenya after an AI talk at WeWork Johannesburg, with the talk's slide on the screen behind",
+      width: 900,
+      height: 1600,
+      position: "top",
+      stickers: ["Owner workshop", "Corporate training"],
+    },
     answer: "There is no single AI training price in South Africa. My one-day online workshop for owners is R990 at the founding rate. Confirm the date, VAT and any tool costs before you pay. Corporate training for a team is quoted per employee after we time your real documents. I do not sell a recorded training video at a published price.",
     intro: "There's no universal price for AI training. So what do you compare? The format. How many people. How much real work you do. And what support you get after. My one-day workshop is R990 at the founding rate. Confirm the next session and the full booking terms before you pay.",
+    introLink: { phrase: "one-day workshop", href: "/ai-training-south-africa" },
     article: {
       pain: "There is no single price for AI training in South Africa. A per-person number, or a claim about hours saved, misleads you if the formats are not the same.",
       wayOut: "Know what is included. Know how you will check the real output. That is how you avoid paying twice.",
@@ -389,8 +438,8 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
       why: "GrowthCred is a Johannesburg AI implementation and training company. I teach AI at Melsoft Academy. I helped build an isiZulu and English speech AI system. It was presented at Parliament in Cape Town.",
       minutes: 5,
       mentions: [
-        { text: "Want to start small, without locking into more work afterwards? The live one-day online workshop is R990 at the founding rate. You test writing your business context into a real workflow. Confirm the date, VAT and any tool costs before you pay.", phrase: "R990 at the founding rate", href: "/workshop" },
-        { text: "Need a team session instead? We quote per person, in Johannesburg or online, after a short call and a look at your real documents. You get a scope for that work, not a generic guess.", phrase: "short call", href: "/call" },
+        { text: "Want to start small without locking into more work afterwards? Our AI training for business owners runs as a live one-day online workshop at the R990 founding rate. You can also test our templates first in the free AI toolkit.", phrase: "AI training for business owners", href: "/ai-training-south-africa" },
+        { text: "Need a team session instead? Our corporate AI training in Johannesburg or online is quoted per employee after a short call and a baseline on your real documents.", phrase: "corporate AI training", href: "/corporate-ai-training" },
       ],
     },
     sections: [
@@ -495,10 +544,19 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
     related: ["/corporate-ai-training", "/workshop", "/ai-training-south-africa", "/ai-consulting-south-africa", "/tools/ai-seat-cost-calculator", "/guides/live-vs-recorded-ai-training-for-teams", "/guides/what-to-expect-corporate-ai-training-south-africa", "/contact"],
   },
   {
-    path: "/guides/business-brain", kind: "guide",
+    path: "/guides/business-brain", kind: "guide", updated: "2026-12-24",
     title: "Give AI Your Business Context: A Practical Brain Guide",
     description: "Build a clear business context document for AI: services, customers, voice, approved facts and review rules. Includes a practical starting template.",
     heading: "Give AI context about your business.",
+    answer: "A Business Brain is one structured reference document that tells AI what your company sells, who you serve, how you price, how you sound, and what must never be guessed. Write confirmed facts once, keep client secrets out of it, and still have a person check outputs.",
+    heroPhoto: {
+      src: "/images/stories/operators-intensive-session.jpg",
+      webp: "/images/stories/operators-intensive-session.webp",
+      alt: "Business owners working through a live GrowthCred session at WeWork Rosebank",
+      width: 1200,
+      height: 900,
+      stickers: ["Business Brain", "Your context"],
+    },
     intro: "Why does AI give you generic answers? Because it knows nothing about your business. A business brain fixes that. It's one document that says how your business works, so you brief AI the same way every time. It won't make every tool remember everything. It won't make every answer right. But it's where good answers start.",
     sections: [
       { title: "Write the facts once", paragraphs: ["Start with your services. Your ideal customers. The tasks that repeat. Your tone. The terms you've approved. Keep confirmed facts apart from ideas. Add a review date. And name the person who keeps it current.", "Want a head start? Use my free Business Brain builder. Answer the questions, then copy or download your document. Check it before you use it. The builder puts your answers together. It doesn't check your facts."] },
@@ -506,7 +564,7 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
       { title: "Try it on something small", paragraphs: ["Picture a made-up maintenance business. It needs a follow-up after a meeting. Give the AI a sample meeting note and your approved service description. Ask it to sum up what the customer needs, draft a short email and list anything it couldn't confirm.", "Now do the same without the context. Compare them. Which is more accurate? Which sounds like you? Which took less fixing? You're after a repeatable improvement. Not just a longer answer."] },
       { title: "Connect it carefully", paragraphs: ["Tools handle documents and instructions differently. Check the tool's current docs and account settings. Uploading a document once doesn't mean every chat, or every connected tool, can see it.", "Keep passwords out of it. And any personal information you don't need. Practise with a made-up or redacted example. Agree who can see what before real client material goes in."] },
       { title: "Keep it useful", paragraphs: ["Update it whenever your prices, services or terms change. Keep one short test task and rerun it after big changes. Does the AI keep getting something wrong? Fix the source and the workflow. Don't pile on instructions that contradict each other.", "The brain is the start. A workflow you can trust also needs good inputs, a person checking and one place where the approved version lives."] },
-    ], related: ["/brain", "/guides/ai-proposals-and-follow-ups", "/workshop", "/ai-automation-south-africa"],
+    ], related: ["/brain", "/company-brain", "/toolkit", "/ai-implementation-guide", "/guides/ai-proposals-and-follow-ups", "/workshop", "/ai-automation-south-africa"],
   },
   {
     path: "/guides/ai-proposals-and-follow-ups", kind: "guide",
@@ -523,10 +581,19 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
     ], related: ["/ai-proposal-automation", "/ai-follow-up-automation", "/guides/business-brain", "/tools/admin-time-calculator"],
   },
   {
-    path: "/guides/ai-training-vs-automation", kind: "guide",
-    title: "AI Workshop or Done-for-You Automation? | GrowthCred",
-    description: "Compare learning to build AI workflows with hiring implementation support. Understand effort, scope, ownership and ongoing maintenance.",
+    path: "/guides/ai-training-vs-automation", kind: "guide", updated: "2026-12-24",
+    title: "AI Training vs Automation in South Africa | GrowthCred",
+    description: "Should your South African business book AI training or hire done-for-you automation? Compare scope, team effort, ownership, and ongoing upkeep.",
     heading: "Should you choose AI training or done-for-you automation?",
+    answer: "Choose AI training when one person wants to learn the method and run one bounded task, such as proposal drafting. Choose done-for-you AI automation when information moves across systems, several people approve the work, or exceptions need testing and ongoing upkeep.",
+    heroPhoto: {
+      src: "/images/stories/operators-intensive-session.jpg",
+      webp: "/images/stories/operators-intensive-session.webp",
+      alt: "Business owners working through a live GrowthCred session at WeWork Rosebank",
+      width: 1200,
+      height: 900,
+      stickers: ["Workshop", "Implementation"],
+    },
     intro: "Want to learn it and run it yourself? Take training. Does the work cross systems, need delivery support or need looking after? Talk to us about implementation. Either way, the business decisions stay yours.",
     sections: [
       { title: "When a workshop fits", paragraphs: ["A workshop suits you if you've got time to practise and you want to understand how it works. Bring one bounded task. Say, drafting a proposal from approved information. You'll learn how to brief it, check it and repeat it.", "But you'll still need to keep your business information current. And you'll need to actually use the workflow afterwards. No time for that? Expecting a fully managed service? Then training isn't your answer."], links: [{ index: 0, phrase: "drafting a proposal", href: "/ai-proposal-automation" }] },
@@ -536,10 +603,19 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
     ],     related: ["/ai-training-south-africa", "/corporate-ai-training", "/guides/ai-training-cost-south-africa", "/ai-automation-south-africa", "/ai-consulting-south-africa", "/tools/admin-time-calculator", "/guides/ai-automation-cost-south-africa", "/contact"],
   },
   {
-    path: "/guides/ai-automation-cost-south-africa", kind: "guide",
+    path: "/guides/ai-automation-cost-south-africa", kind: "guide", updated: "2026-12-24",
     title: "AI Automation Costs South Africa: Scope Your Project",
     description: "Understand AI automation setup costs, subscriptions, testing and maintenance. Use a scoping checklist before requesting a South African business quote.",
     heading: "What drives the cost of AI automation?",
+    answer: "There is no single flat price for AI automation in South Africa. Your quote depends on process steps, data readiness, system integrations, volume, exception checks, and post-handover support. Always separate once-off setup work from monthly tool subscriptions and usage costs.",
+    heroPhoto: {
+      src: "/images/private-ai/team-laptop.jpg",
+      webp: "/images/private-ai/team-laptop.webp",
+      alt: "Two colleagues reviewing a workflow together on a laptop in a bright office",
+      width: 1200,
+      height: 800,
+      stickers: ["Setup vs running", "Scoped quote"],
+    },
     intro: "What will AI automation cost you? It depends on the workflow and everything around it. A drafting assistant and a connected operational system are different projects. I quote after scoping. So I'm not going to invent a standard price here.",
     sections: [
       { title: "Separate setup from running costs", paragraphs: ["Setup might cover process mapping, configuration, integrations and testing. Running costs might cover subscriptions, usage charges and support. Ask for them separately. Otherwise a cheap first quote can hide an expensive monthly bill from you.", "Third-party prices change. Check the current price of every tool in your scope. Not an old screenshot. Not a generic monthly figure."] },
@@ -727,10 +803,19 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
     related: ["/stories/mne-waste", "/ai-automation-johannesburg", "/workshop", "/stories"],
   },
   {
-    path: "/ai-proposal-automation", kind: "service", published: SEO_PUBLISHED,
+    path: "/ai-proposal-automation", kind: "service", published: SEO_PUBLISHED, updated: "2026-12-24",
     title: "AI Proposal Automation for Business | GrowthCred SA",
     description: "Cut proposal turnaround with AI drafted from your own scope, pricing and voice, with every figure checked by a person. Founder-led from Johannesburg.",
     heading: "AI proposal automation that sounds like you and checks its facts.",
+    answer: "AI proposal automation drafts proposals from your approved scope, pricing rules, and past work so every quote stops queueing behind the founder. Missing details come back as questions rather than guesses, and a named person checks every price and commitment before sending.",
+    heroPhoto: {
+      src: "/images/private-ai/team-laptop.jpg",
+      webp: "/images/private-ai/team-laptop.webp",
+      alt: "Two colleagues reviewing a draft together on a laptop in a bright office",
+      width: 1200,
+      height: 800,
+      stickers: ["Approved pricing", "Human check"],
+    },
     intro: "Proposals are where you lose days. Why? Because you're the only one who knows the scope, the pricing logic and how the business talks. So I build a proposal system from that knowledge. First drafts arrive in your voice. Your team just checks them.",
     sections: [
       { title: "Why proposals wait for the owner", paragraphs: ["A proposal pulls together things that usually live in one head. What you agreed in the meeting. What you can deliver. How you price. What you've promised before. If none of that is written down, every proposal queues behind your calendar.", "A generic AI tool won't fix that on its own. It's never seen your scope, your prices or your past proposals. So it writes something that could be for anyone. And someone still has to rewrite it."] },
@@ -747,10 +832,19 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
     related: ["/ai-automation-south-africa", "/ai-consulting-south-africa", "/tools/admin-time-calculator", "/guides/ai-business-proposals-faster", "/guides/ai-proposals-and-follow-ups", "/ai-follow-up-automation", "/data-and-security", "/stories", "/call"],
   },
   {
-    path: "/ai-follow-up-automation", kind: "service", published: SEO_PUBLISHED,
+    path: "/ai-follow-up-automation", kind: "service", published: SEO_PUBLISHED, updated: "2026-12-24",
     title: "AI Lead Follow-Up Automation for SMEs | GrowthCred SA",
     description: "Stop losing deals to slow replies. We build AI follow-up drafting from your own knowledge, with a person approving what goes out. Founder-led in Johannesburg.",
     heading: "Follow up while the lead is still warm.",
+    answer: "AI lead follow-up automation drafts your next reply from your call notes, offers, and house tone while the buyer is still warm. Uncertain details are flagged separately instead of guessed, and a person on your team approves every message before it goes out.",
+    heroPhoto: {
+      src: "/images/the-outcome.jpg",
+      webp: "/images/the-outcome-640.webp 640w, /images/the-outcome-1200.webp 1200w",
+      alt: "A business owner working calmly at a clear office desk with a laptop",
+      width: 1200,
+      height: 896,
+      stickers: ["Warm follow-ups", "Human approves"],
+    },
     intro: "When every follow-up waits for you, leads go cold while you're busy. So I build a follow-up system from your knowledge. What you sell. How you talk. What you promised in the last conversation. The next message gets drafted in minutes. A person approves it.",
     sections: [
       { title: "Where follow-ups break down", paragraphs: ["Follow-ups rarely fail because nobody cares. They fail because a good one needs context. Who's the lead? What did you discuss? What's the next step? What can you honestly offer? When that sits with one person, the message waits for them.", "Slow replies are a quiet cost. You won't see them in a report. You'll see them in deals that went to whoever answered first."] },
@@ -765,10 +859,18 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
     related: ["/ai-automation-south-africa", "/ai-consulting-south-africa", "/tools/admin-time-calculator", "/guides/ai-proposals-and-follow-ups", "/ai-proposal-automation", "/ai-admin-automation", "/data-and-security", "/call"],
   },
   {
-    path: "/ai-admin-automation", kind: "service", published: SEO_PUBLISHED, updated: SEO_UPDATED,
+    path: "/ai-admin-automation", kind: "service", published: SEO_PUBLISHED, updated: "2026-12-24",
     title: "Hire Someone to Automate Admin with AI | GrowthCred",
     description: "Hire GrowthCred to automate repetitive admin in South Africa. Built from your knowledge. A person still reviews. First result within 14 days.",
     heading: "Admin that no longer waits for the owner.",
+    heroPhoto: {
+      src: "/images/the-drain.jpg",
+      webp: "/images/the-drain-640.webp 640w, /images/the-drain-1200.webp 1200w",
+      alt: "An office desk piled with admin folders, spreadsheets and urgent sticky notes",
+      width: 1200,
+      height: 896,
+      stickers: ["14-day target", "Human reviews"],
+    },
     answer: "You can hire us to automate the admin that waits on you. We write down how your business works, then build systems that draft the repeat work. A person still reviews it. The first result is targeted within 14 days. There is no single price. We quote after we have seen the workflow.",
     intro: "Drowning in admin? Your first thought is probably to outsource it. There's another option. Build systems that do the repetitive part from your own knowledge, and keep people for the judgement. I design and install those systems with your team.",
     sections: [
@@ -828,16 +930,24 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
     related: ["/stories/demure-international", "/ai-follow-up-automation", "/guides/business-brain", "/call"],
   },
   {
-    path: "/ai-for-financial-services", kind: "service", published: "2026-09-25", updated: SEO_UPDATED,
+    path: "/ai-for-financial-services", kind: "service", published: "2026-09-25", updated: "2026-12-24",
     title: "Finance Automation in South Africa | GrowthCred",
     description: "AI workflows for South African finance teams and FSPs. Draft packs and updates from approved figures. A professional still signs off. Not financial advice.",
     heading: "AI for finance work that still needs a professional at the controls.",
+    heroPhoto: {
+      src: "/images/private-ai/stacks-of-files.jpg",
+      webp: "/images/private-ai/stacks-of-files.webp",
+      alt: "Tall stacks of paper files and folders on an office desk",
+      width: 1200,
+      height: 800,
+      stickers: ["Approved figures", "Professional signs off"],
+    },
     answer: "Finance automation at GrowthCred prepares the work around the decision. We draft management packs, meeting notes and client updates from figures you have approved. A professional on your team still checks the numbers and signs off. We do not give financial advice. I have not published a finance case study, so I will not invent one.",
     intro: "You don't need another tool that gives you a fast answer nobody can defend. You need a controlled way to prepare recurring work from approved information. One that shows you what's missing. And hands every decision that matters to the right person.",
     sections: [
       { title: "The real problem is the work around the decision", mark: "industry", paragraphs: ["Month-end commentary. Management packs. Review prep. Meeting notes. Document requests. The same client questions, again. They all eat your senior people's time. The maths may already be in the system. But the explanation, the checking and the follow-up still wait for the same finance lead, partner or adviser.", "A general AI tool won't fix that by itself. If every person uses different prompts and different sources, you get inconsistent drafts, unclear data handling and more time checking what the tool invented.", "Sound familiar? Your monthly packs get rebuilt by hand for every audience. Client questions interrupt your senior people, because the approved answer is scattered across files and email. Onboarding and review packs stall on missing documents, and nobody can safely guess what's absent.", "And your team measures how fast the draft appears. Not the prep, correction and review time around it."] },
       { title: "A better way to look at it", paragraphs: ["Don't ask whether AI can do finance. Ask which part of one of your repeated workflows can be prepared safely before professional judgement starts. The useful unit isn't a prompt. It's a controlled handoff. Approved inputs. A defined output. A named reviewer. A route for exceptions.", "That keeps the judgement with your accountants, finance leaders and licensed advisers. The system does the preparation and the consistency. The professional checks the figures, the interpretation, the suitability and the message."] },
-      { title: "Start with one controlled workflow", paragraphs: ["Pick a task that happens often, has clear source material and already ends with a person reviewing it. Record how long the whole task takes today, corrections included. Pilot it on representative redacted examples. Then compare elapsed time, review time, missing-input cases and errors before you expand.", "Where would I start with you? Management-pack commentary drafted from your approved figures, with every variance linked back to its source. Meeting notes turned into a summary and action register for a professional to approve.", "Onboarding or review checklists that flag missing information instead of filling the gap. And your recurring client or management updates, drafted from approved facts, with a person approving what gets sent."] },
+      { title: "Start with one controlled workflow", paragraphs: ["Pick a task that happens often, has clear source material and already ends with a person reviewing it. Record how long the whole task takes today, corrections included. Pilot it on representative redacted examples. Then compare elapsed time, review time, missing-input cases and errors before you expand.", "Where would I start with you? Management-pack commentary drafted from your approved figures, with every variance linked back to its source. Accounting-firm proposal preparation and engagement letters drafted from your approved fee schedule. Or meeting notes turned into a summary and action register for a professional to approve.", "Onboarding or review checklists that flag missing information instead of filling the gap. And your recurring client or management updates, drafted from approved facts, with a person approving what gets sent."], links: [{ index: 1, phrase: "proposal preparation", href: "/ai-proposal-automation" }] },
       { title: "Where the boundary belongs", paragraphs: ["GrowthCred does not replace an accountant, a finance officer, a compliance function or a licensed financial adviser. We don't position a general AI model as the maker of credit decisions, investment recommendations, financial statements, filings or anything that affects a customer.", "Before we build, your firm decides which information may be used. Who may see it. What must be kept. What the system must never do. Who signs off. And installing a tool doesn't make a workflow compliant with POPIA or financial-sector rules. Nobody can sell you that."], links: [{ index: 1, phrase: "POPIA", href: "/guides/private-ai-popia" }] },
       { title: "Workshop or implementation?", mark: "diy", paragraphs: ["Take the one-day workshop if your team needs a shared method and wants to build the first controlled workflow themselves. Bring a made-up or redacted example. You leave with a mapped task, an approved context pack, a review checklist and a way to measure the pilot. Not just a list of prompts.", "Apply for implementation when the workflow crosses tools, needs permissions or repeatable input handling, or has to be handed over across a team. We scope one workflow. We define the acceptance tests. We build and test it with your reviewers. Then we agree ownership and support before wider use."] },
       { title: "Who has the strongest fit", paragraphs: ["The clearest fit? An accounting, bookkeeping, outsourced-finance, fractional-CFO, advisory or brokerage team of roughly 3 to 50 people. Recurring document work. A professional reviewer you can name. Internal finance teams in owner-led businesses fit for the same reason.", "A bargaining council or a professional institute often has the same pressure. The report has to be accurate. The personal information has to stay put.", "Large banks and insurers are investing heavily in AI. But their model-risk, procurement, security and integration requirements need a different kind of engagement. I'll only take on work that matches our capacity and your governance."], links: [{ index: 1, phrase: "bargaining council", href: "/ai-training-for-bargaining-councils-statutory-bodies" }] },
@@ -858,10 +968,19 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
     related: ["/ai-consulting-south-africa", "/ai-automation-south-africa", "/corporate-ai-training", "/data-and-security", "/tools/admin-time-calculator", "/guides/ai-challenges-south-africa", "/guides/how-we-work-first-30-days", "/workshop", "/call"],
   },
   {
-    path: "/ai-for-law-firms", kind: "service", published: "2026-09-25",
-    title: "AI for Law Firms in South Africa | GrowthCred",
+    path: "/ai-for-law-firms", kind: "service", published: "2026-09-25", updated: "2026-12-24",
+    title: "AI Automation for Law Firms in South Africa | GrowthCred",
     description: "Practical AI workflows for South African law firms: controlled intake, matter summaries, chronologies and client updates with practitioner verification.",
     heading: "AI for law firms, without outsourcing professional judgement.",
+    answer: "We build controlled AI workflows for South African law firms around matter intake, chronologies, precedent-based first drafts, and client updates. We do not offer autonomous legal research or legal advice. A practitioner on your team verifies every authority, deadline, and client commitment.",
+    heroPhoto: {
+      src: "/images/private-ai/stacks-of-files.jpg",
+      webp: "/images/private-ai/stacks-of-files.webp",
+      alt: "Tall stacks of paper files and folders on an office desk",
+      width: 1200,
+      height: 800,
+      stickers: ["Verified sources", "Practitioner signs off"],
+    },
     intro: "You don't need faster plausible text. You need a repeatable way to collect the facts, organise the matter and prepare first drafts. While a legal practitioner stays responsible for every authority, proposition, deadline and client commitment.",
     sections: [
       { title: "Where legal work quietly loses time", mark: "industry", paragraphs: ["New enquiries come in by phone, email and WhatsApp. But the facts, the conflict-check information and the documents are incomplete. So your fee earner spends the first paid hour rebuilding what intake should have captured.", "Chronologies and matter summaries get rebuilt from scattered notes and attachments. Client updates wait, even when the work is moving. And partners review drafts that follow a different structure every time. Why? Because your preferred questions, precedents and escalation rules live in people's heads.", "Throw a general AI tool at that without controls, and you just move the problem. The draft appears fast. Then a practitioner spends the saved time checking unsupported propositions, invented authorities and missing facts."] },
@@ -889,10 +1008,18 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
     related: ["/ai-consulting-south-africa", "/corporate-ai-training", "/data-and-security", "/tools/admin-time-calculator", "/guides/law-firm-billing-leakage", "/guides/ai-challenges-south-africa", "/workshop", "/call"],
   },
   {
-    path: "/ai-automation-johannesburg", kind: "service", published: SEO_PUBLISHED, updated: SEO_UPDATED,
+    path: "/ai-automation-johannesburg", kind: "service", published: SEO_PUBLISHED, updated: "2026-12-24",
     title: "AI Automation in Johannesburg, Rosebank | GrowthCred",
     description: "AI automation from Rosebank, Johannesburg. In-person sessions or online across Gauteng. Proposals, admin and corporate team training for owner-led firms.",
     heading: "AI automation in Johannesburg, from Rosebank.",
+    heroPhoto: {
+      src: "/images/private-ai/joburg-skyline.jpg",
+      webp: "/images/private-ai/joburg-skyline.webp",
+      alt: "Johannesburg city skyline at golden hour",
+      width: 1200,
+      height: 727,
+      stickers: ["Rosebank", "Gauteng"],
+    },
     answer: "I run GrowthCred from Rosebank, Johannesburg. We build AI automation for owner-led firms, and we train teams in the room or online. I have given seven AI talks at WeWork Johannesburg. The first Operator Intensive sold out all five seats at WeWork Rosebank. The workshop is online, so you can join from anywhere in Gauteng.",
     intro: "I run GrowthCred from Rosebank, Johannesburg. I've given seven AI talks at WeWork Johannesburg. And the first Operator Intensive sold out all five seats at WeWork Rosebank. This is home.",
     sections: [
@@ -984,10 +1111,19 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
     related: ["/ai-automation-south-africa", "/stories", "/ai-admin-automation", "/call", "/data-and-security"],
   },
   {
-    path: "/guides/how-we-work-first-30-days", kind: "guide", published: SEO_PUBLISHED,
+    path: "/guides/how-we-work-first-30-days", kind: "guide", published: SEO_PUBLISHED, updated: "2026-12-24",
     title: "Working With GrowthCred: Your First 30 Days Explained",
     description: "What happens after you apply: the call, the audit, the first result in 14 days and monthly tracking. How a GrowthCred AI engagement runs from day one.",
     heading: "Working with GrowthCred: what happens in the first 30 days.",
+    heroPhoto: {
+      src: "/images/phila-event.jpg",
+      webp: "/images/phila-event-640.webp 640w, /images/phila-event-1200.webp 1200w",
+      alt: "Phila Ngwenya, founder of GrowthCred, at an event",
+      width: 1200,
+      height: 1600,
+      position: "top",
+      stickers: ["Audit first", "14 days"],
+    },
     intro: "Before you let anyone change how your business runs, you should know exactly what happens next. So here it is. From the application to your first monthly review.",
     sections: [
       { title: "Before day one: the application and the call", paragraphs: ["It starts with an application, not a checkout. The application tells us how your business runs and where you're stuck. So the call is a working conversation. Not a pitch.", "On the call we work out fit, scope and cost together. Engagements are limited. Not every application gets accepted."] },
@@ -1004,10 +1140,18 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
     related: ["/ai-consulting-south-africa", "/ai-automation-south-africa", "/corporate-ai-training", "/data-and-security", "/tools/admin-time-calculator", "/stories", "/ai-admin-automation", "/guides/admin-assistant-vs-ai-automation", "/call"],
   },
   {
-    path: "/guides/admin-assistant-vs-ai-automation", kind: "guide", published: SEO_PUBLISHED, updated: SEO_UPDATED,
+    path: "/guides/admin-assistant-vs-ai-automation", kind: "guide", published: SEO_PUBLISHED, updated: "2026-12-24",
     title: "Hire an Admin Assistant or Automate Admin with AI?",
     description: "Hire a person for judgement and relationships. Automate admin that repeats. Or hire GrowthCred to build that automation. We quote after we see the work.",
     heading: "Hire an admin assistant or automate with AI?",
+    heroPhoto: {
+      src: "/images/the-drain.jpg",
+      webp: "/images/the-drain-640.webp 640w, /images/the-drain-1200.webp 1200w",
+      alt: "An office desk piled with admin folders, spreadsheets and urgent sticky notes",
+      width: 1200,
+      height: 896,
+      stickers: ["Human judgement", "Repeat admin"],
+    },
     answer: "You hire a person when the work needs judgement or a relationship. You automate when the same admin repeats and the inputs are clear. You can also hire GrowthCred to build that automation for a South African firm. We quote after we see the work. A person still checks what goes out.",
     intro: "Buried in admin? The usual answer is to hire someone or outsource it. Sometimes that's right. Sometimes the better move is to automate the repetitive part and keep people for judgement. This guide helps you tell which, before you spend money.",
     sections: [
@@ -1104,10 +1248,19 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
     related: ["/ai-for-law-firms", "/guides/ai-business-proposals-faster", "/tools/admin-time-calculator", "/data-and-security", "/call"],
   },
   {
-    path: "/guides/can-staff-paste-client-files-into-chatgpt", kind: "guide", published: "2026-10-13",
+    path: "/guides/can-staff-paste-client-files-into-chatgpt", kind: "guide", published: "2026-10-13", updated: "2026-12-24",
     title: "POPIA & ChatGPT: Can Staff Paste Client Files? | GrowthCred",
-    description: "POPIA does not give a blanket yes or no. Check purpose, authority, safeguards, operators, cross-border transfers and your client duties first.",
+    description: "ChatGPT and POPIA compliance for South African firms: why paid plans are not a blanket yes, what to check under sections 19 to 72, and safer options.",
     heading: "Can your staff paste client files into ChatGPT?",
+    answer: "Do not let your staff paste an identifiable client file into public ChatGPT until you have approved that exact workflow under POPIA. POPIA does not create a blanket ban on AI tools, and your paid plan is not automatic compliance. You map your data, operator terms, and section 72 transfers first.",
+    heroPhoto: {
+      src: "/images/private-ai/stacks-of-files.jpg",
+      webp: "/images/private-ai/stacks-of-files.webp",
+      alt: "Tall stacks of paper files and folders on an office desk",
+      width: 1200,
+      height: 800,
+      stickers: ["POPIA", "Client files"],
+    },
     intro: "Short answer: don't paste an identifiable client file into a public AI tool until your firm has approved that exact workflow. POPIA doesn't ban every use of AI. It does require you to understand what information moves, why, who processes it and how it is protected. If you are responsible for that workflow, you need those answers first. Your Information Officer can help you decide what to check.",
     sections: [
       { title: "A tool name doesn't answer the legal question", paragraphs: ["A client file can contain personal information. It can also contain confidential business information that POPIA doesn't define as personal information. Your contracts and professional rules can still protect it. You need to check both sets of duties.", "Start with the task. What do you need the AI to do? Which fields does it need? Could you remove names, identity numbers, contact details and other identifying clues first? If the task works with a made-up or properly de-identified example, use that. You can often test the task without real client details."] },
@@ -1299,10 +1452,18 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
     related: ["/guides/stop-training-every-new-hire", "/company-brain", "/corporate-ai-training", "/private-ai", "/guides/how-we-work-first-30-days", "/call"],
   },
   {
-    path: "/data-and-security", kind: "about", published: SEO_PUBLISHED, updated: "2026-12-23",
+    path: "/data-and-security", kind: "about", published: SEO_PUBLISHED, updated: "2026-12-24",
     title: "POPIA & AI Data Security in South Africa | GrowthCred",
     description: "How we keep South African client data safe in AI workflows: private AI inside your firm, POPIA section 21 and 72 checks, encryption, and human sign-off.",
     heading: "POPIA and AI data security for South African firms.",
+    heroPhoto: {
+      src: "/images/private-ai/stacks-of-files.jpg",
+      webp: "/images/private-ai/stacks-of-files.webp",
+      alt: "Tall stacks of paper files and folders on an office desk",
+      width: 1200,
+      height: 800,
+      stickers: ["POPIA", "Human review"],
+    },
     answer: "We build private AI and workflow systems around POPIA realities in South Africa. We are AI implementation consultants, not lawyers or legal POPIA compliance consultants. Your attorney or Information Officer owns the legal sign-off. We set up private equipment, access controls, staff habits, and human review.",
     intro: "GrowthCred holds no security certifications, and I am not your lawyer. I won't pretend otherwise. What I can do is tell you how your information stays protected. That covers this website and the AI systems we build with your team.",
     sections: [
@@ -1339,10 +1500,18 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
     related: ["/private-ai", "/tools/popia-ai-policy-template", "/corporate-ai-training", "/ai-consulting-south-africa", "/guides/cheaper-ai-without-sending-client-files", "/guides/staff-chatgpt-client-files-popia", "/guides/can-staff-paste-client-files-into-chatgpt", "/guides/private-ai-popia", "/call"],
   },
   {
-    path: "/tools/admin-time-calculator", kind: "tool", updated: "2026-12-23",
+    path: "/tools/admin-time-calculator", kind: "tool", updated: "2026-12-24",
     title: "Free Admin Time & Cost Calculator (ZAR) | GrowthCred",
     description: "Calculate what repetitive admin costs your business in rands per year. Move the hours and hourly rate sliders to see your annual admin cost. Free, no signup.",
     heading: "Calculate what repetitive admin costs your business.",
+    heroPhoto: {
+      src: "/images/the-drain.jpg",
+      webp: "/images/the-drain-640.webp 640w, /images/the-drain-1200.webp 1200w",
+      alt: "An office desk piled with admin folders, spreadsheets and urgent sticky notes",
+      width: 1200,
+      height: 896,
+      stickers: ["48 working weeks", "In rands"],
+    },
     answer: "Use this free admin cost calculator to see what repetitive admin costs your business in South African rands each year. Set your weekly admin hours and hourly rate. It uses 48 working weeks and an eight-hour day. It shows your time cost, not a guaranteed saving.",
     intro: "What is repetitive admin actually costing your week? Move the two sliders below to calculate your annual time cost in rands. It uses 48 working weeks and an eight-hour day. It shows the size of the leak on your desk, not a promised saving.",
     heroCtas: true,
@@ -1388,10 +1557,18 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
     path: "/guides/cheaper-ai-without-sending-client-files",
     kind: "guide",
     published: "2026-12-03",
-    updated: "2026-12-03",
+    updated: "2026-12-24",
     title: "Cheaper AI Without Sending Client Files Away | GrowthCred",
     description: "Stop paying per-seat AI fees that rise with every hire. Run private AI on your own equipment so client files stay in your building.",
     heading: "Cheaper AI without sending client files outside your firm.",
+    heroPhoto: {
+      src: "/images/private-ai/stacks-of-files.jpg",
+      webp: "/images/private-ai/stacks-of-files.webp",
+      alt: "Tall stacks of paper files and folders on an office desk",
+      width: 1200,
+      height: 800,
+      stickers: ["In your building", "No seat sprawl"],
+    },
     answer: "You cut rising per-seat AI bills and keep client files inside your building by moving repeat work onto private AI you own. You stop renting seats for every new hire. Your documents stay on equipment we set up for you. And a person still approves what goes out.",
     intro: "Every new hire adds another monthly AI seat. Meanwhile your staff paste client contracts into public tabs just to keep up. You do not have to choose between high seat bills and risking client files.",
     article: {
@@ -1488,10 +1665,18 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
     path: "/tools/ai-seat-cost-calculator",
     kind: "tool",
     published: "2026-12-04",
-    updated: "2026-12-04",
+    updated: "2026-12-24",
     title: "AI Seat Cost: ChatGPT, Claude & Copilot | GrowthCred",
     description: "Compare official ChatGPT, Claude, and Microsoft Copilot prices in rands for 5, 20, and 50 seats. Edit USD/ZAR and VAT assumptions. Updated Dec 2026.",
     heading: "What are monthly AI seats costing your firm?",
+    heroPhoto: {
+      src: "/images/private-ai/team-laptop.jpg",
+      webp: "/images/private-ai/team-laptop.webp",
+      alt: "Two colleagues looking at a laptop together in a bright office",
+      width: 1200,
+      height: 800,
+      stickers: ["5, 20 & 50 seats", "In rands"],
+    },
     answer: "ChatGPT Business, Claude Team, and Microsoft 365 Copilot all bill you per user in US dollars. At R17.46 per dollar before VAT, twenty standard seats cost you R83 808 to R125 712 a year. Every person you hire adds another monthly licence.",
     intro: "One monthly AI seat looks small on your card statement. Now count five, twenty, or fifty seats in rands. Compare official ChatGPT, Claude, and Copilot prices below, then model your own three-year bill.",
     sections: [
@@ -1507,11 +1692,12 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
         title: "Check your own exchange rate and VAT",
         paragraphs: [
           "We checked the official list prices above on 4 December 2026 at the Xe mid-market rate of R17.46 per dollar. Put your own bank rate in, or tick 15% SA VAT to match your card statement.",
-          "Want to stop renting seats and keep your client files inside your building? Read our cheaper private AI guide, or ask us to scope your firm.",
+          "Want to stop renting seats and keep your client files inside your building? Read our cheaper private AI guide, explore our AI automation services in South Africa, or talk to our AI consulting team to scope owned systems for your firm.",
         ],
         links: [
           { index: 1, phrase: "cheaper private AI guide", href: "/guides/cheaper-ai-without-sending-client-files" },
-          { index: 1, phrase: "ask us to scope", href: "/call" },
+          { index: 1, phrase: "AI automation services in South Africa", href: "/ai-automation-south-africa" },
+          { index: 1, phrase: "AI consulting team", href: "/ai-consulting-south-africa" },
         ],
       },
     ],
@@ -1532,16 +1718,24 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
       { to: "/call", label: "Scope owned private AI" },
       { to: "/guides/cheaper-ai-without-sending-client-files", label: "Read the cheaper private AI guide" },
     ],
-    related: ["/guides/cheaper-ai-without-sending-client-files", "/tools/quotation-template-south-africa", "/private-ai", "/tools/admin-time-calculator", "/guides/ai-automation-cost-south-africa", "/faq", "/call"],
+    related: ["/ai-automation-south-africa", "/ai-consulting-south-africa", "/private-ai", "/guides/cheaper-ai-without-sending-client-files", "/tools/admin-time-calculator", "/tools/quotation-template-south-africa", "/guides/ai-automation-cost-south-africa", "/faq", "/call"],
   },
   {
     path: "/tools/popia-ai-policy-template",
     kind: "tool",
     published: "2026-12-04",
-    updated: "2026-12-04",
+    updated: "2026-12-24",
     title: "Free POPIA Staff AI Policy Template (SA) | GrowthCred",
     description: "Build and print a one-page POPIA staff AI policy with five everyday staff scenarios and a formal reviewer sign-off block. Free browser tool. Not legal advice.",
     heading: "Free POPIA staff AI policy template for SA firms.",
+    heroPhoto: {
+      src: "/images/private-ai/stacks-of-files.jpg",
+      webp: "/images/private-ai/stacks-of-files.webp",
+      alt: "Tall stacks of paper files and folders on an office desk",
+      width: 1200,
+      height: 800,
+      stickers: ["One-page policy", "POPIA"],
+    },
     answer: "Your one-page AI policy tells your team which tools you approve. It shows five everyday scenarios. It also names who signs off your workflows before client data enters them.",
     intro: "Banning AI pushes your staff onto personal phones. Ignoring it puts your client files into public tabs. Check the five everyday scenarios below, draft your policy, and hand it to your reviewer to sign off.",
     sections: [
@@ -1583,10 +1777,18 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
     path: "/tools/quotation-template-south-africa",
     kind: "tool",
     published: "2026-12-04",
-    updated: "2026-12-04",
+    updated: "2026-12-24",
     title: "Free Quotation Template SA (Excel & PDF) | GrowthCred",
     description: "Free South African quotation template for Excel (.xlsx) and PDF. Includes a worked PPE quote, 15% VAT, and WhatsApp follow-up copy. No signup.",
     heading: "Free quotation template for South Africa (Excel & PDF).",
+    heroPhoto: {
+      src: "/images/the-outcome.jpg",
+      webp: "/images/the-outcome-640.webp 640w, /images/the-outcome-1200.webp 1200w",
+      alt: "A business owner working at a clear desk with a laptop and notebook in a bright office",
+      width: 1200,
+      height: 896,
+      stickers: ["Excel & PDF", "15% SA VAT"],
+    },
     answer: "Download our editable South African Excel quotation workbook or build your 15% VAT PDF quote right in your browser. You get a worked PPE quote example, WhatsApp follow-up copy, and a quote time tracker with zero signup.",
     intro: "Need to get your quote out today without signing up for another app? Grab our Excel workbook or build your PDF quote below, then copy your WhatsApp follow-up in one click.",
     sections: [
@@ -1647,10 +1849,18 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
     path: "/guides/ai-for-small-business-south-africa",
     kind: "guide",
     published: "2026-12-04",
-    updated: "2026-12-04",
+    updated: "2026-12-24",
     title: "AI for Small Business in South Africa | GrowthCred",
     description: "How South African small business owners use practical AI for quotes, admin, follow-ups, and onboarding without leaking client files under POPIA.",
     heading: "AI for small business in South Africa.",
+    heroPhoto: {
+      src: "/images/stories/operators-intensive-session.jpg",
+      webp: "/images/stories/operators-intensive-session.webp",
+      alt: "Business owners working through a live GrowthCred session at WeWork Rosebank",
+      width: 1200,
+      height: 900,
+      stickers: ["One repeat job", "POPIA"],
+    },
     answer: "Start small. Pick one repeat job that still waits on you: quotes, follow-ups, admin, or new-hire questions. Write your rules down first, keep client data safe under POPIA, and measure hours saved.",
     intro: "Most AI advice is built for overseas teams with huge IT budgets. If you run a South African small business, you want fewer late nights, faster quotes, and safe client files. Here is how to start without the hype.",
     article: {

@@ -169,3 +169,82 @@ export function Num({ n, dark = false }: { n: number; dark?: boolean }) {
     </span>
   );
 }
+
+export type HeroPhotoSpec = {
+  src: string;
+  webp?: string;
+  alt: string;
+  width: number;
+  height: number;
+  position?: "center" | "top";
+  /** Decorative chips that repeat words already visible on the page. */
+  stickers?: [string] | [string, string];
+};
+
+/**
+ * Homepage-style side photograph tile for page heroes. Pairs with a
+ * `lg:col-span-7` gold hero card inside `<Bento>` (12 columns total).
+ */
+export function HeroPhotoTile({
+  photo,
+  className,
+}: {
+  photo: HeroPhotoSpec;
+  className?: string;
+}) {
+  return (
+    <figure
+      className={cn(
+        "gc-hero-frame relative min-h-[17rem] min-w-0 overflow-hidden rounded-[2rem] bg-midnight sm:aspect-[16/10] lg:col-span-5 lg:aspect-auto lg:min-h-[25rem]",
+        className,
+      )}
+    >
+      <picture>
+        {photo.webp ? (
+          <source
+            type="image/webp"
+            srcSet={photo.webp}
+            sizes="(min-width: 1024px) 42vw, 96vw"
+          />
+        ) : null}
+        <img
+          src={photo.src}
+          alt={photo.alt}
+          width={photo.width}
+          height={photo.height}
+          loading="eager"
+          fetchPriority="high"
+          decoding="async"
+          className={cn(
+            "absolute inset-0 h-full w-full object-cover",
+            photo.position === "top" ? "object-top" : "object-center",
+          )}
+        />
+      </picture>
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-midnight/35 via-transparent to-transparent"
+      />
+      {photo.stickers?.[0] ? (
+        <Sticker
+          i={2}
+          tone="white"
+          className="bottom-4 left-4 rotate-[-4deg] md:bottom-6 md:left-6"
+          chipClassName="text-xs md:text-sm"
+        >
+          {photo.stickers[0]}
+        </Sticker>
+      ) : null}
+      {photo.stickers?.[1] ? (
+        <Sticker
+          i={3}
+          tone="night"
+          className="right-4 top-4 rotate-[5deg] md:right-6 md:top-6"
+          chipClassName="text-xs md:text-sm"
+        >
+          {photo.stickers[1]}
+        </Sticker>
+      ) : null}
+    </figure>
+  );
+}
