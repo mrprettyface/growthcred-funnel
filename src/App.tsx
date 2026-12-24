@@ -171,7 +171,7 @@ export default function App() {
           <Route
             path="/playbook"
             element={
-              <Layout tone="light" cta={{ to: "/call", label: "Book a Call" }}>
+              <Layout tone="light" cta={{ to: "/call", label: "Book a Scoping Call" }}>
                 <Suspense fallback={<WebinarLoading />}>
                   <PlaybookPage />
                 </Suspense>
@@ -235,7 +235,7 @@ export default function App() {
           <Route
             path="/ai-implementation-guide"
             element={
-              <Layout tone="light" cta={{ to: "/call", label: "Book a Call" }}>
+              <Layout tone="light" cta={{ to: "/call", label: "Book a Scoping Call" }}>
                 <GuidePage />
               </Layout>
             }
@@ -359,7 +359,7 @@ export default function App() {
           <Route
             path="/brain"
             element={
-              <Layout tone="light" cta={{ to: "/call", label: "Book a Call" }}>
+              <Layout tone="light" cta={{ to: "/call", label: "Book a Scoping Call" }}>
                 <BrainPage />
               </Layout>
             }

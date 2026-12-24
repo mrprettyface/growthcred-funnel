@@ -244,10 +244,10 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
       ] },
       { title: "Built for South African POPIA and operating realities", paragraphs: [
         "Tell us which software and customer channels you use today, including WhatsApp and email. Whether two platforms connect depends on their APIs, your account permissions, and the workflow. We verify compatibility before we scope, and design fallback queues so patchy signal or provider downtime never sends duplicate messages.",
-        "Keep confidential client files out of your first enquiry. During scoping we agree data access, operator terms, section 72 cross-border rules, and human sign-off under POPIA. Read our POPIA and AI data security page, follow our seven-step AI Implementation Guide, or explore private AI when client files must stay inside your building.",
+        "Keep confidential client files out of your first enquiry. During scoping we agree data access, operator terms, section 72 cross-border rules, and human sign-off under POPIA. Read our POPIA and AI data security page, see how we put AI into the tools you already use, or explore private AI when client files must stay inside your building.",
       ], links: [
         { index: 1, phrase: "POPIA and AI data security", href: "/data-and-security" },
-        { index: 1, phrase: "AI Implementation Guide", href: "/ai-implementation-guide" },
+        { index: 1, phrase: "how we put AI into the tools you already use", href: "/ai-implementation-guide" },
         { index: 1, phrase: "private AI", href: "/private-ai" },
       ] },
       { title: "Choose between staff training and done-for-you implementation", mark: "diy", paragraphs: [
@@ -344,12 +344,12 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
         "On the call we check fit, scope, governance rules, and cost. Engagements are limited, and if a smaller step makes more sense first, we tell you straight.",
         "When we move ahead, the audit comes first and deploy follows. Your first working result is due within 14 days.",
         "Velocity takes one day. Integration runs 90 days. You pick the stage that matches your headcount and complexity.",
-        "Prefer to test the method yourself before hiring a consultant? Start with the one-day workshop, read our AI Implementation Guide, or check what AI training costs in South Africa.",
+        "Prefer to test the method yourself before hiring a consultant? Start with the one-day workshop, walk through our seven-step implementation guide, or compare options in our training cost breakdown.",
         "Want the week-by-week timeline? Read how the first 30 days run.",
       ], links: [
         { index: 4, phrase: "one-day workshop", href: "/workshop" },
-        { index: 4, phrase: "AI Implementation Guide", href: "/ai-implementation-guide" },
-        { index: 4, phrase: "what AI training costs in South Africa", href: "/guides/ai-training-cost-south-africa" },
+        { index: 4, phrase: "seven-step implementation guide", href: "/ai-implementation-guide" },
+        { index: 4, phrase: "training cost breakdown", href: "/guides/ai-training-cost-south-africa" },
         { index: 5, phrase: "first 30 days", href: "/guides/how-we-work-first-30-days" },
       ]},
     ],
@@ -600,7 +600,7 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
       { title: "When implementation fits", paragraphs: ["Implementation fits when information moves between tools, several people approve the work or exceptions need testing. Ask whoever you hire to show it working on your examples. Not just a polished demo.", "And agree what happens after handover. Tools change. Permissions change. Messy input breaks things. A delivered project and a managed service are different jobs. Know which one you're buying."] },
       { title: "Compare the responsibilities", paragraphs: ["With training, you invest time learning and practising. With implementation, you invest time briefing, checking and signing off. Either way, someone in your business has to own it. Ask these five questions of either option."], items: ["Time: who learns, supplies inputs and approves output?", "Scope: one task, a connected process or ongoing operation?", "Cost: training fee or project quote, plus tools and support?", "Ownership: who controls accounts, documents and workflow configuration?", "Support: what is included, for how long, and how are changes quoted?"] },
       { title: "Use one task to decide", paragraphs: ["Write down one task you do every week. Its inputs. What a good output looks like. How long it takes now. Can you practise it safely in a browser? Then the workshop might be your first step. Does it need several integrations and operational checks? Ask us for a scope assessment.", "The workshop and done-for-you work are separate offers. You can talk to us about fit without signing up for anything later. Ask us to confirm availability, scope and every cost before you choose."] },
-    ],     related: ["/ai-training-south-africa", "/corporate-ai-training", "/guides/ai-training-cost-south-africa", "/ai-automation-south-africa", "/ai-consulting-south-africa", "/tools/admin-time-calculator", "/guides/ai-automation-cost-south-africa", "/contact"],
+    ],     related: ["/ai-training-south-africa", "/corporate-ai-training", "/ai-implementation-guide", "/guides/ai-training-cost-south-africa", "/ai-automation-south-africa", "/ai-consulting-south-africa", "/tools/admin-time-calculator", "/guides/ai-automation-cost-south-africa", "/contact"],
   },
   {
     path: "/guides/ai-automation-cost-south-africa", kind: "guide", updated: "2026-12-24",
@@ -1137,7 +1137,7 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
       { q: "What if it doesn't work?", a: "If the Command Core doesn't give you back at least 20% of your week, the engagement is on us." },
       { q: "How do I start?", a: "Apply. The application tells us how your business runs. The call decides fit, scope and cost." },
     ],
-    related: ["/ai-consulting-south-africa", "/ai-automation-south-africa", "/corporate-ai-training", "/data-and-security", "/tools/admin-time-calculator", "/stories", "/ai-admin-automation", "/guides/admin-assistant-vs-ai-automation", "/call"],
+    related: ["/ai-consulting-south-africa", "/ai-automation-south-africa", "/ai-implementation-guide", "/corporate-ai-training", "/data-and-security", "/tools/admin-time-calculator", "/stories", "/ai-admin-automation", "/guides/admin-assistant-vs-ai-automation", "/call"],
   },
   {
     path: "/guides/admin-assistant-vs-ai-automation", kind: "guide", published: SEO_PUBLISHED, updated: "2026-12-24",
@@ -1283,10 +1283,18 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
     related: ["/guides/staff-chatgpt-client-files-popia", "/guides/private-ai-popia", "/data-and-security", "/guides/ai-challenges-south-africa", "/guides/business-brain", "/call"],
   },
   {
-    path: "/guides/private-ai-popia", kind: "guide", published: "2026-10-13", updated: SEO_UPDATED,
+    path: "/guides/private-ai-popia", kind: "guide", published: "2026-10-13", updated: "2026-12-24",
     title: "POPIA AI Compliance & Private AI (SA) | GrowthCred",
     description: "A paid ChatGPT plan does not make a workflow POPIA-compliant. Private AI can change where work runs. You still need a lawful workflow. Not legal advice.",
     heading: "How can private AI help with POPIA?",
+    heroPhoto: {
+      src: "/images/private-ai/stacks-of-files.jpg",
+      webp: "/images/private-ai/stacks-of-files.webp",
+      alt: "Tall stacks of paper files and folders on an office desk",
+      width: 1200,
+      height: 800,
+      stickers: ["Private AI", "POPIA"],
+    },
     answer: "Private AI does not make you POPIA-compliant. A paid ChatGPT plan does not either. Private AI can keep processing on equipment inside your business. That can reduce some exposure. You still need a lawful purpose, a limit on the data, and a person who checks the output. I am not your lawyer. Have one review your own workflow.",
     intro: "Private AI can help you control where business information is processed and who can reach it. That can reduce some data exposure. It does not make your business POPIA-compliant by itself. You still need a lawful, secure and well-governed workflow. Your setup must fit the information you use and the job you need done. You should assess the workflow before choosing the setup.",
     sections: [
@@ -1522,7 +1530,7 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
     sections: [
       { title: "How to calculate admin cost in rands", paragraphs: ["Say you spend 12 hours a week on repeat admin, and an hour of your time is worth R450. Across 48 working weeks, that is 576 hours a year, or R259,200 in owner time. That equals 72 eight-hour working days.", "The calculator also shows what ten hours back each week would be worth at your rate. At R450 an hour over 48 weeks, that is R216,000 in time value. Those defaults are illustrative. Put your own numbers into the sliders above."] },
       { title: "Turn your admin estimate into a real baseline", paragraphs: ["Do not stop at a rough slider number. Pick one task that repeats every week and time five real examples from start to finish. Count the prep, the drafting, the fixing, and the final check.", "A saved hour only turns into money if it cuts a real cost or frees you for paid work. Compare hiring an admin person against AI automation before you spend a rand."], links: [{ index: 1, phrase: "hiring an admin person against AI automation", href: "/guides/admin-assistant-vs-ai-automation" }] },
-      { title: "Which repetitive admin tasks to fix first", paragraphs: ["Start with the jobs that stall revenue when you are busy. Bulk quotes, client proposals, warm lead follow-ups, and repeat staff questions usually pay back fastest.", "Want us to take that admin off your plate? Read how our AI automation engagements work in South Africa, or see our AI consulting page if you want your whole operation audited first."], links: [{ index: 0, phrase: "client proposals", href: "/ai-proposal-automation" }, { index: 0, phrase: "warm lead follow-ups", href: "/ai-follow-up-automation" }, { index: 1, phrase: "AI automation", href: "/ai-automation-south-africa" }, { index: 1, phrase: "AI consulting", href: "/ai-consulting-south-africa" }] },
+      { title: "Which repetitive admin tasks to fix first", paragraphs: ["Start with the jobs that stall revenue when you are busy. Bulk quotes, client proposals, warm lead follow-ups, and repeat staff questions usually pay back fastest.", "Want us to take that admin off your plate? See how we build custom workflow automation for South African firms, or talk to us about an operational audit if you want your whole week mapped first."], links: [{ index: 0, phrase: "client proposals", href: "/ai-proposal-automation" }, { index: 0, phrase: "warm lead follow-ups", href: "/ai-follow-up-automation" }, { index: 1, phrase: "custom workflow automation for South African firms", href: "/ai-automation-south-africa" }, { index: 1, phrase: "operational audit", href: "/ai-consulting-south-africa" }] },
     ],
     faq: [
       { q: "How do you calculate annual business admin cost?", a: "Multiply the hours you spend on repetitive admin each week by 48 working weeks, then multiply by what one hour of your time is worth in rands. Divide total annual hours by eight to see how many full working days go to admin." },
@@ -1692,12 +1700,12 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
         title: "Check your own exchange rate and VAT",
         paragraphs: [
           "We checked the official list prices above on 4 December 2026 at the Xe mid-market rate of R17.46 per dollar. Put your own bank rate in, or tick 15% SA VAT to match your card statement.",
-          "Want to stop renting seats and keep your client files inside your building? Read our cheaper private AI guide, explore our AI automation services in South Africa, or talk to our AI consulting team to scope owned systems for your firm.",
+          "Want to stop renting seats and keep your client files inside your building? Read our cheaper private AI guide, hand your repeat workflows to our South African automation team, or book an AI consulting audit to scope owned systems for your firm.",
         ],
         links: [
           { index: 1, phrase: "cheaper private AI guide", href: "/guides/cheaper-ai-without-sending-client-files" },
-          { index: 1, phrase: "AI automation services in South Africa", href: "/ai-automation-south-africa" },
-          { index: 1, phrase: "AI consulting team", href: "/ai-consulting-south-africa" },
+          { index: 1, phrase: "hand your repeat workflows to our South African automation team", href: "/ai-automation-south-africa" },
+          { index: 1, phrase: "AI consulting audit", href: "/ai-consulting-south-africa" },
         ],
       },
     ],

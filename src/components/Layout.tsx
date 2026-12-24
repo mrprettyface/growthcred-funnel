@@ -188,7 +188,7 @@ export function Header({
   const headerRef = useRef<HTMLElement>(null);
   const { pathname } = useLocation();
   const light = tone === "light";
-  const resolvedCta = cta ?? (light ? { to: "/call", label: "Book a Call" } : { to: "/checkout", label: "Register" });
+  const resolvedCta = cta ?? (light ? { to: "/call", label: "Book a Scoping Call" } : { to: "/checkout", label: "Register" });
   // /call is already the form: an action button there only pulls people away from it.
   const showCta = pathname !== "/call";
 
@@ -233,7 +233,7 @@ export function Header({
         light ? "border-midnight/10 bg-paper/95 text-midnight" : "border-cream/10 bg-midnight/95 text-cream",
       )}
     >
-      <div className="mx-auto flex h-16 w-[min(1120px,calc(100%-2.5rem))] items-center justify-between gap-5">
+      <div className="mx-auto flex h-16 w-[min(1120px,calc(100%-1.5rem))] items-center justify-between gap-2 sm:w-[min(1120px,calc(100%-2.5rem))] sm:gap-5">
         <Brand dark={!light} />
         <nav className="hidden h-16 lg:block" aria-label="Main">
           <ul className="flex h-16 items-center gap-7">
@@ -332,7 +332,11 @@ export function Header({
             Menu
           </button>
           {showCta && (
-            <PillLink to={resolvedCta.to} size="sm" className="whitespace-nowrap">
+            <PillLink
+              to={resolvedCta.to}
+              size="sm"
+              className="whitespace-nowrap px-3.5 text-[13px] sm:px-5 sm:text-sm"
+            >
               {resolvedCta.label}
             </PillLink>
           )}
@@ -570,8 +574,8 @@ export function Layout({
 }) {
   return (
     <>
-      {!bare && <Header tone={tone} cta={cta} />}
       <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-white focus:p-4">Skip to content</a>
+      {!bare && <Header tone={tone} cta={cta} />}
       <main id="main-content">{children}</main>
       {!bare && <Footer />}
     </>

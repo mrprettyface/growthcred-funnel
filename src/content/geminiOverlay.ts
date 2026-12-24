@@ -835,13 +835,13 @@ export const GEMINI_OVERLAY: Record<string, GeminiOverlay> = {
       "minutes": 4,
       "mentions": [
         {
-          "text": "Want to learn the method and practise one bounded task yourself? See our AI training for business owners in South Africa, or open the free AI toolkit first.",
-          "phrase": "AI training for business owners in South Africa",
+          "text": "Want to learn the method and practise one bounded task yourself? Explore our hands-on AI workshops for business owners, or walk through the seven-step AI Implementation Guide first.",
+          "phrase": "hands-on AI workshops for business owners",
           "href": "/ai-training-south-africa"
         },
         {
-          "text": "Need multi-step workflows mapped, tested, and handed over across your systems? Explore our done-for-you AI automation in South Africa, or book corporate AI training for your whole staff.",
-          "phrase": "done-for-you AI automation in South Africa",
+          "text": "Need multi-step workflows mapped, tested, and handed over across your systems? See how we build done-for-you business automation, or read our seven-step implementation guide before booking.",
+          "phrase": "done-for-you business automation",
           "href": "/ai-automation-south-africa"
         }
       ],

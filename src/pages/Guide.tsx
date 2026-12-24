@@ -5,7 +5,7 @@ import { Bento, HeroPhotoTile, Num, ON_GOLD_BUTTON, Tile, tileClass } from "../c
 import { PageScene } from "../components/PageScenes";
 import { ButtonLink, Eyebrow, Faq, PillLink } from "../components/ui";
 import { SEARCH_PAGES } from "../content/searchPages";
-import { GUIDE, GUIDE_ANSWER, GUIDE_FAQ, GUIDE_PUBLISHED } from "../lib/guide";
+import { GUIDE, GUIDE_ANSWER, GUIDE_FAQ, GUIDE_MODIFIED, GUIDE_PUBLISHED } from "../lib/guide";
 
 const BWRAP = "mx-auto w-[min(1240px,calc(100%-1.5rem))]";
 
@@ -84,8 +84,11 @@ export default function GuidePage() {
               </div>
             </div>
 
-            <div className="mt-7 border-t border-midnight/15 pt-5">
+            <div className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-midnight/15 pt-5">
               <Byline onGold date={GUIDE_PUBLISHED} label="Published" />
+              <span className="text-sm text-midnight/75">
+                &middot; Updated <time dateTime={GUIDE_MODIFIED}>24 December 2026</time>
+              </span>
             </div>
           </Tile>
 
@@ -135,15 +138,41 @@ export default function GuidePage() {
                           </p>
                         )}
                         {step.n === "06" && (
-                          <p className="mt-4 text-sm font-semibold text-midnight">
+                          <p className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-midnight">
                             <Link to="/data-and-security" className="underline decoration-gold underline-offset-4 hover:text-gold">
                               Read how we handle POPIA and AI data security &rarr;
+                            </Link>
+                            <Link to="/guides/can-staff-paste-client-files-into-chatgpt" className="underline decoration-gold underline-offset-4 hover:text-gold">
+                              Can staff paste client files into ChatGPT? &rarr;
                             </Link>
                           </p>
                         )}
                       </div>
                     </div>
                   </Tile>
+                  {step.n === "03" && (
+                    <aside
+                      aria-label="Mid-guide next step"
+                      className="gc-bento-rise mt-5 rounded-[2rem] bg-gold-soft p-7 text-midnight md:p-9"
+                    >
+                      <p className="font-mono text-[12px] uppercase tracking-[0.18em] text-midnight/70">Want help picking that first task?</p>
+                      <p className="mt-3 max-w-[58ch] text-lg font-medium leading-relaxed text-midnight">
+                        Book a scoping call if you want us to map your week and build the workflow for you, or open the free 12-file toolkit to run it yourself.
+                      </p>
+                      <div className="mt-6 flex flex-wrap items-center gap-4">
+                        <PillLink to="/call" className={ON_GOLD_BUTTON}>
+                          Book a Scoping Call
+                        </PillLink>
+                        <ButtonLink
+                          to="/toolkit"
+                          variant="outline"
+                          className="border-midnight/35 text-midnight hover:border-midnight hover:bg-white/50"
+                        >
+                          Open the free AI toolkit
+                        </ButtonLink>
+                      </div>
+                    </aside>
+                  )}
                 </li>
               ))}
             </ol>

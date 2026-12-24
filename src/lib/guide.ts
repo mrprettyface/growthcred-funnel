@@ -58,7 +58,7 @@ export const GUIDE = {
   steps: [
     {
       n: "01",
-      t: "Find the AI you already have",
+      t: "Which AI tools do you already pay for?",
       body: [
         "Before you buy anything, look at what's already on your screen. Microsoft 365 and Google Workspace now build AI assistants into many plans. And your team probably already uses a chat assistant like ChatGPT or Claude somewhere. Officially or not.",
         "Write down which of these you already pay for. And which your people already use. That list is your platform. Your job is to use it properly. Not to add to it.",
@@ -66,7 +66,7 @@ export const GUIDE = {
     },
     {
       n: "02",
-      t: "Map one normal week",
+      t: "Where do your hours go in one normal week?",
       body: [
         "For one week, list every document and message that leaves your business more than once. Proposals. Quotes. Client updates. Reports. Minutes. Follow-ups. Job descriptions. Standard replies.",
         "Next to each one, note roughly how long it takes and who does it. You're not redesigning anything. You're finding out where your hours already go. That number becomes the baseline you measure against later.",
@@ -74,7 +74,7 @@ export const GUIDE = {
     },
     {
       n: "03",
-      t: "Pick one task, not ten",
+      t: "How do you pick the first task to automate?",
       body: ["Choose the first task using four tests. The best first task passes all four."],
       list: [
         "It happens every week, so the time saved repeats.",
@@ -85,7 +85,7 @@ export const GUIDE = {
     },
     {
       n: "04",
-      t: "Write your context once",
+      t: "How do you write your business context once?",
       body: [
         "AI writes generic work when it knows nothing about you. So fix that once. Write one page. Who you are. Who you serve. What you sell. How you write. The rules you never break. Paste it in at the start of a conversation. Or save it as a project or custom instruction in the tool you already use.",
         "Most people skip this step. It's the one that makes the output sound like your business instead of the internet.",
@@ -93,7 +93,7 @@ export const GUIDE = {
     },
     {
       n: "05",
-      t: "Turn the task into a brief",
+      t: "How do you turn one task into a reusable brief?",
       body: [
         "A prompt is an instruction you type once. A brief is one you save and reuse, so the task comes out the same way every time. A good brief has five parts. The role. The input you'll paste. The output you want. The format. And the checks it must pass.",
         "An illustrative brief for a weekly client update:",
@@ -108,7 +108,7 @@ export const GUIDE = {
     },
     {
       n: "06",
-      t: "Keep the human check",
+      t: "Where does human sign-off and POPIA review stay?",
       body: [
         "Whoever checked the work before still checks it now. AI takes the blank page and the reformatting. A person still owns what goes out. Write a short review checklist for the task, so your check is quick and consistent.",
         "Decide what never goes into an AI tool. ID numbers. Banking details. Health information. Confidential client material, unless your organisation has approved a tool for it. Under POPIA, personal information needs a reason and protection wherever it goes. That includes a chat window.",
@@ -116,7 +116,7 @@ export const GUIDE = {
     },
     {
       n: "07",
-      t: "Measure, keep, then add the next one",
+      t: "How do you measure the result before adding the next task?",
       body: [
         "After two weeks, time the same task again against your baseline from step two. Is it faster, with the quality intact? Then the brief becomes part of how the task is done. The next person inherits it. Not faster? Change the brief or drop the task. Either answer is useful.",
         "Then go back to your list from step two and pick the next task. One task at a time. Each one proved before the next. That's how AI ends up in your whole business without anyone changing how they work.",
