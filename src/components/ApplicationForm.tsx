@@ -3,6 +3,7 @@ import { Eyebrow, Faint, Button, cn } from "./ui";
 import { BrandIcon } from "./BrandIcons";
 import { submitApplication, submitContactMessage, isSupabaseConfigured, type Application } from "../lib/supabase";
 import { track } from "../lib/analytics";
+import { applyEntry } from "../lib/applyFunnel";
 import { IMESSAGE_NUMBER, LINKEDIN_URL, WHATSAPP_DISPLAY, whatsappUrl } from "../lib/contact";
 
 /**
@@ -96,11 +97,14 @@ export function ApplicationForm({ schedulerUrl }: { schedulerUrl?: string }) {
       submitContactMessage({ name: app.name, email: app.email, whatsapp: app.whatsapp, message, company: "", source: "call_application" }),
     ]);
     const unconfigured = row.error === "not_configured" && mail.error === "not_configured";
-    if (!row.ok && !mail.ok && !unconfigured) {
+    /* A build without the form keys must never say "Got it" to a real person:
+       nothing was sent. Only `npm run dev` may walk on to the confirmation. */
+    if (!row.ok && !mail.ok && !(unconfigured && import.meta.env.DEV)) {
+      track("call_apply_failed", { ...applyEntry(), configured: !unconfigured });
       setState("error");
       return;
     }
-    track("call_apply", { configured: isSupabaseConfigured, instant_call: instantCall, row: row.ok, email: mail.ok });
+    track("call_apply", { ...applyEntry(), configured: isSupabaseConfigured, instant_call: instantCall, row: row.ok, email: mail.ok });
     setState("done");
   }
 
@@ -267,8 +271,14 @@ export function ApplicationForm({ schedulerUrl }: { schedulerUrl?: string }) {
       )}
 
       <Button type="submit" disabled={state === "sending"} className="mt-6 w-full">
-        {state === "sending" ? "Sending…" : instantCall ? "Call me now" : "Let's talk"} <span aria-hidden="true">&#8599;</span>
+        {state === "sending" ? "Sending…" : instantCall ? "Call me now" : "Send my application"} <span aria-hidden="true">&#8599;</span>
       </Button>
+      <noscript>
+        <p className="mt-4 text-center text-midnight">
+          The form needs JavaScript. <a href={whatsappUrl("Hi GrowthCred, I'd like to apply for an AI Work Audit.")}>WhatsApp us</a> or
+          email <a href="mailto:info@growthcred.co.za?subject=AI%20Work%20Audit">info@growthcred.co.za</a> instead.
+        </p>
+      </noscript>
       <p className="mt-4 text-center text-[13px] leading-relaxed text-muted">
         {instantCall
           ? "Sending this means we may call or WhatsApp you about it. The first call is from our AI assistant."

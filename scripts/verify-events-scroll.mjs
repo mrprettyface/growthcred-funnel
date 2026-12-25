@@ -52,7 +52,7 @@ if (mode === "page") {
   console.log("events page verification passed");
 } else if (mode === "home") {
   const h = await readFile("dist/index.html", "utf8");
-  const stories = h.match(/<section id="stories"[\s\S]*?<\/section>/)[0];
+  const stories = h.match(/<section id="work"[\s\S]*?<\/section>/)[0];
   assert.match(stories, /href="\/ai-for-events"/);
   assert.match(text(stories), /Fumba Productions/);
   assert.doesNotMatch(text(stories), /TaiAscend|2 hrs|done in two hours/);
@@ -137,7 +137,7 @@ if (mode === "page") {
   });
   console.log("film verification passed");
 } else if (mode === "regressions") {
-  const was = [["ai-consulting"], ["bundle-budget"], ["event-schema"], ["hosts-reposition"], ["menu-scenes"], ["seo-onpage"], ["seo"], ["shop"], ["stories"], ["strategy-home"], ["voice", "check"], ["workshop-moved"], ...["no-blur", "type-floor", "static-blur-only", "reveal-fails-open", "no-ignored-pt0", "no-invented-proof", "workshop-route", "perf-guards"].map((g) => ["mobile", g])];
+  const was = [["ai-consulting"], ["bundle-budget"], ["event-schema"], ["hosts-reposition"], ["landing", "built"], ["landing", "routes"], ["seo-onpage"], ["seo"], ["shop"], ["stories"], ["strategy-home"], ["voice", "check"], ["workshop-moved"], ...["no-blur", "type-floor", "static-blur-only", "reveal-fails-open", "no-ignored-pt0", "no-invented-proof", "workshop-route", "perf-guards"].map((g) => ["mobile", g])];
   const failed = [];
   for (const [n, ...args] of was) {
     const r = spawnSync("node", [`scripts/verify-${n}.mjs`, ...args], { encoding: "utf8" });

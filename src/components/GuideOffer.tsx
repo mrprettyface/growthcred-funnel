@@ -41,6 +41,8 @@ const REST_DAYS = 14;
 
 /** Pages where a form or a purchase is already the point, and the guide itself. */
 const SKIP = [
+  /* The landing page has one ask, the audit (25 Dec 2026). */
+  "/",
   "/call", "/checkout", "/upsell", "/downsell", "/build", "/thank-you",
   "/class", "/webinar", "/playbook", "/brain", "/contact", "/toolkit", "/shop", GUIDE_PATH,
   "/terms", "/privacy", "/refunds",

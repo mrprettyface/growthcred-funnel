@@ -31,7 +31,7 @@ function loadAnalytics(){
 export function cleanPage(path:string){return 'https://growthcred.co.za'+(path.split(/[?#]/)[0]||'/');}
 export function safeEventPayload(payload:Record<string,unknown>){
   const safe:Record<string,string|number|boolean>={};
-  for(const key of ['bump','configured','variant','method','currency','value','transaction_id','webinar']){
+  for(const key of ['bump','configured','variant','placement','method','currency','value','transaction_id','webinar']){
     const value=payload[key];
     if(typeof value==='boolean'||(typeof value==='number'&&Number.isFinite(value)))safe[key]=value;
     else if(typeof value==='string'&&value.length<=100&&/^[A-Za-z0-9 _.-]+$/.test(value))safe[key]=value;

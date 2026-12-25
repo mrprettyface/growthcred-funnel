@@ -102,7 +102,7 @@ export default function PrivateAi() {
 
   return (
     <>
-      <Header cta={{ to: APPLY, label: "Book a Scoping Call" }} tone="light" />
+      <Header tone="light" />
       <div aria-hidden="true" className="gc-scroll-progress" />
 
       {/* ---------- Hero ---------- */}

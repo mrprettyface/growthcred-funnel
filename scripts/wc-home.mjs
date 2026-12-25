@@ -10,8 +10,9 @@
  */
 import { readFile } from "node:fs/promises";
 
-const MIN = 900;
-const MAX = 2400;
+const MIN = 700;
+/* 25 Dec 2026: a landing page, not a brochure. This counts the header and the long footer too. */
+const MAX = 1500;
 const html = await readFile("dist/index.html", "utf8");
 
 // Everything from the app root onward, minus the trailing module scripts.

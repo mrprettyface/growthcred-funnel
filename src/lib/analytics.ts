@@ -11,7 +11,9 @@ import { analyticsEvent } from "./searchAnalytics";
  */
 
 type FunnelStep =
+  /** The homepage-to-application path. All carry variant and placement: src/lib/applyFunnel.ts. */
   | "home_view"
+  | "apply_click"
   /** /corporate-ai-training: the page, the ROI model, the proposal request. */
   | "corporate_view"
   /** /private-ai: the long-form Command Core sales page. */
@@ -72,6 +74,8 @@ type FunnelStep =
   | "thankyou_view"
   | "call_view"
   | "call_apply"
+  /** The form was sent and neither the database nor the email took it. */
+  | "call_apply_failed"
   /** /call confirmation: the visitor opened WhatsApp or Messages to talk now. */
   | "call_whatsapp"
   | "call_imessage"

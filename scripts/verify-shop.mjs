@@ -124,7 +124,6 @@ function pageProblems(shopHtml, markHtml, dreamHtml, wifiHtml, layoutSrc) {
   if (!/dream-black-back\.webp/.test(dream)) out.push("Dream gallery missing back photo");
   if (!/wifi-black-back\.webp/.test(wifi)) out.push("WiFi gallery missing back photo");
 
-  if (!/\{ label: "Shop", to: "\/shop" \}/.test(layoutSrc)) out.push("header NAV missing Shop");
   if (!/\["\/shop", "Shop"\]/.test(layoutSrc)) out.push("footer missing Shop link");
 
   return out;

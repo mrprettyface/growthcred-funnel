@@ -91,15 +91,16 @@ async function page() {
     }
   }
 
-  // Reachable: the header nav and footer on every page, and the training page's related links.
+  // Reachable: the footer on every page, and the training page's related links.
   for (const file of ["dist/index.html", "dist/workshop.html", "dist/ai-training-south-africa.html"]) {
     const other = await readFile(file, "utf8");
     if (!/href="\/corporate-ai-training"/.test(other)) problems.push(`${file} does not link /corporate-ai-training`);
   }
   const training = mainOf(await readFile("dist/ai-training-south-africa.html", "utf8"));
   if (!/href="\/corporate-ai-training"/.test(training)) problems.push("/ai-training-south-africa body does not link the corporate page");
-  const nav = (await readFile("src/components/Layout.tsx", "utf8")).match(/const NAV = \[[\s\S]*?\];/)[0];
-  if (!/\/corporate-ai-training/.test(nav)) problems.push("the header NAV does not list the corporate page");
+  // 25 Dec 2026: the header is three homepage anchors, so the footer carries this link.
+  const footerSrc = (await readFile("src/components/Layout.tsx", "utf8")).match(/const FOOTER[\s\S]*?\n\];/)[0];
+  if (!/\/corporate-ai-training/.test(footerSrc)) problems.push("the FOOTER does not list the corporate page");
 
   const sitemap = await readFile("dist/sitemap.xml", "utf8");
   if (!sitemap.includes("<loc>https://growthcred.co.za/corporate-ai-training</loc>")) problems.push("not in the sitemap");

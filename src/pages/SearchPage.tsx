@@ -35,6 +35,7 @@ const kindLabel = (page?: Page) =>
 
 const labels: Record<string, string> = {
   "/workshop": "Online AI workshop",
+  "/webinar": "Free online AI class",
   "/": "The Command Core",
   "/call": "Discuss an implementation project",
   "/brain": "Free AI Business Brain builder",

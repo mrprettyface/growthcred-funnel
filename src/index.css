@@ -1542,3 +1542,51 @@ select:focus-visible {
     padding: 0 !important;
   }
 }
+
+/* ============================================================
+   The pipeline chart on the homepage (src/components/home/PipelineChart.tsx).
+
+   A gold dot runs along each connector: down it on a phone, across it from lg.
+   Transform and opacity only. Without motion the dot is not drawn at all; the
+   line it runs on is always there.
+   ============================================================ */
+.gc-pipe-dot {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 10px;
+  width: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 999px;
+  background: var(--color-cream);
+  opacity: 0;
+}
+@keyframes gcPipeDown {
+  0% { opacity: 0; transform: translateY(0); }
+  8%, 28% { opacity: 1; }
+  36%, 100% { opacity: 0; transform: translateY(2.5rem); }
+}
+@keyframes gcPipeAcross {
+  0% { opacity: 0; transform: translateX(0); }
+  8%, 28% { opacity: 1; }
+  36%, 100% { opacity: 0; transform: translateX(4rem); }
+}
+@media (min-width: 1024px) {
+  .gc-pipe-dot {
+    top: 50%;
+    left: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gc-pipe-dot {
+    animation: gcPipeDown 3.6s ease-in-out infinite;
+  }
+  .gc-pipe-dot-late {
+    animation-delay: 1.4s;
+  }
+  @media (min-width: 1024px) {
+    .gc-pipe-dot {
+      animation-name: gcPipeAcross;
+    }
+  }
+}

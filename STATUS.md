@@ -1,3 +1,15 @@
+> **25 December 2026 — `/` is a landing page (PREVIEW, not merged, not deployed).**
+> Branch `feat/landing-page-rebuild`. One job: "Apply for an AI Work Audit" →
+> `/call`. Sections: hero, offer (pipeline chart), three pipelines, how we work,
+> work, founder, guarantee, FAQ, close. The header is three anchors and the
+> button on every page; the old menu's pages are in the footer and on
+> `/resources`. Brief: [BRAND.md](BRAND.md). Gates:
+> [GATES-landing-rebuild.md](GATES-landing-rebuild.md), oracle
+> `scripts/verify-landing.mjs`. Funnel events: `src/lib/applyFunnel.ts`.
+> **`dist/` on `main` since 23 Dec was built without `.env`, so it has no form
+> backend. Rebuild with the real `.env` before any Deploy HEAD.** This branch
+> does not commit `dist/` for the same reason.
+
 > **26 November 2026 — `/shop` uses Phila's official photos.** White, minimal
 > storefront. 23 `.webp` files in `public/shop/`. GC Mark Tee R549 (Black only),
 > Dream Tee R699 (Black/White), FREE WiFi Tee R699 (Black/White). Product pages
