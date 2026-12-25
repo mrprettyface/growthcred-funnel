@@ -71,11 +71,14 @@ export function PillLink({
   children,
   size = "lg",
   className,
+  onClick,
 }: {
   to: string;
   children: ReactNode;
   size?: "sm" | "lg";
   className?: string;
+  /** For tracking only. The link must work without it. */
+  onClick?: () => void;
 }) {
   const cls = cn(
     "cc-shine gc-press gc-magnet group inline-flex items-center justify-center gap-3 rounded-full bg-gold font-body font-semibold text-midnight no-underline shadow-[0_10px_40px_-10px_rgba(200,160,74,0.7)] hover:bg-gold-soft",
@@ -96,13 +99,13 @@ export function PillLink({
   /* An in-page anchor ("#enquire") is a plain link: the router does not scroll to hashes. */
   if (to.startsWith("#")) {
     return (
-      <a href={to} className={cls}>
+      <a href={to} className={cls} onClick={onClick}>
         {inner}
       </a>
     );
   }
   return (
-    <Link to={to} className={cls}>
+    <Link to={to} className={cls} onClick={onClick}>
       {inner}
     </Link>
   );

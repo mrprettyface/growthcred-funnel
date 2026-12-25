@@ -41,18 +41,17 @@ function homeProblems(html) {
   const body = text(main);
   const h1s = [...html.matchAll(/<h1[\s>][\s\S]*?<\/h1>/g)].map((m) => text(m[0]));
   if (h1s.length !== 1) out.push(`${h1s.length} h1`);
-  else if (!/For South African owners who are still the person every quote, hire and question runs through\./.test(h1s[0])) out.push(`h1 is "${h1s[0]}"`);
+  else if (!/Take on more work without adding headcount\./.test(h1s[0])) out.push(`h1 is "${h1s[0]}"`);
   if (!/Let us help you own your intelligence\./.test(body)) out.push("the own-your-intelligence pitch is gone");
-  if (!/Your data never leaves the building\./.test(body)) out.push("the page no longer says the data never leaves the building");
-  for (const id of ["hero", "capacity", "renting", "own", "situations", "stories", "method", "stages", "founder", "guarantee", "ways", "faq", "close"])
+  if (!/Your data stays in the building/.test(body)) out.push("the page no longer says the data stays in the building");
+  for (const id of ["hero", "offer", "pipelines", "how-we-work", "work", "founder", "guarantee", "faq", "close"])
     if (!new RegExp(`<section[^>]*\\bid="${id}"`).test(main)) out.push(`missing section #${id}`);
   if (!/Organisations we've worked with/.test(body)) out.push("the logo strip is not labelled");
   if (/R3M|20–40%|20-40%|Illustrative benchmarks|R20,000/.test(body)) out.push("an unproven numeric claim is back on the homepage");
   if (!/Runs GrowthCred on its own private AI\./.test(body)) out.push("the founder's own-deployment line is missing");
   if (!body.includes(GUARANTEE)) out.push("the guarantee is not verbatim");
   if (!/owners who worked with us through our training and builds/i.test(body)) out.push("the stories are not labelled honestly");
-  if (!/href="\/corporate-ai-training"/.test(main)) out.push("the ways in do not include corporate training");
-  for (const q of ["Where does our data go?", "What equipment do we need?", "What happens when a better AI model comes out?", "What is the Command Core?", "How is this different from ChatGPT?"])
+  for (const q of ["Does this replace my staff?", "Where does our data go?", "Isn't this just ChatGPT?", "Where are you based?", "What happens after I apply?"])
     if (!body.includes(q)) out.push(`FAQ missing: ${q}`);
   const piece = body.match(PIECES);
   if (piece) out.push(`names a hardware or model piece: ${piece[0]}`);
@@ -81,35 +80,23 @@ async function home() {
 
 /* ---------------- nav ---------------- */
 
-const GROUPS = ["Command Core", "Solutions", "Customers", "Security", "Resources"];
-const MENU_LINKS = ["/", "/corporate-ai-training", "/ai-automation-south-africa", "/ai-training-south-africa", "/ai-for-law-firms", "/ai-for-financial-services", "/stories", "/data-and-security", "/resources", "/workshop", "/webinar", "/tools/admin-time-calculator", "/about"];
+/** 25 Dec 2026: three homepage anchors. The pages the old menu listed are checked by verify-landing.mjs routes. */
+const ANCHORS = ["offer", "how-we-work", "work"];
 
 function navProblems(html, file) {
-  const out = [];
   const header = (html.match(/<header[\s\S]*?<\/header>/) || [""])[0];
   const nav = (header.match(/<nav[^>]*aria-label="Main"[\s\S]*?<\/nav>/) || [""])[0];
   if (!nav) return [`${file}: no main nav in the header`];
-  const labels = text(nav);
-  let at = -1;
-  for (const g of GROUPS) {
-    const i = labels.indexOf(g);
-    if (i < 0) out.push(`${file}: nav group "${g}" missing`);
-    else if (i < at) out.push(`${file}: nav group "${g}" out of order`);
-    else at = i;
-  }
-  for (const href of MENU_LINKS) if (!new RegExp(`href="${href}"`).test(nav)) out.push(`${file}: nav does not link ${href}`);
-  if (!/aria-expanded="false"/.test(nav)) out.push(`${file}: dropdown buttons do not expose aria-expanded`);
-  return out;
+  const hrefs = [...nav.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
+  const want = ANCHORS.map((id) => (file === "dist/index.html" ? `#${id}` : `/#${id}`));
+  return hrefs.join() === want.join() ? [] : [`${file}: nav links ${hrefs.join(", ")}`];
 }
 
 async function nav() {
-  assert.ok(navProblems("<header><nav aria-label=\"Main\"><a href=\"/\">Home</a></nav></header>", "control").length > 5, "nav rules cannot fail");
+  assert.ok(navProblems("<header><nav aria-label=\"Main\"><a href=\"/\">Home</a></nav></header>", "control").length, "nav rules cannot fail");
   const problems = [];
   for (const f of ["dist/index.html", "dist/about.html", "dist/corporate-ai-training.html", "dist/ai-for-law-firms.html", "dist/workshop.html", "dist/contact.html"])
     problems.push(...navProblems(await readFile(f, "utf8"), f));
-  const src = await readFile("src/components/Layout.tsx", "utf8");
-  const navConst = (src.match(/const NAV = \[[\s\S]*?\];/) || [""])[0]; // the same pattern verify-corporate uses
-  if (!/\/corporate-ai-training/.test(navConst)) problems.push("Layout.tsx NAV does not list the corporate page (verify-corporate reads it)");
   if (problems.length) {
     console.error(`NAV FAILED (${problems.length}):\n  - ` + problems.join("\n  - "));
     process.exit(1);

@@ -77,10 +77,24 @@ const Terms = lazy(() => import("./pages/legal/Terms"));
 const Privacy = lazy(() => import("./pages/legal/Privacy"));
 const Refunds = lazy(() => import("./pages/legal/Refunds"));
 
-/** Scrolls to top on every route change, so funnel steps start at the headline. */
+/**
+ * Scrolls to top on every route change, so funnel steps start at the headline.
+ * A link to a section (/#offer, from the header on any other page) lands on
+ * that section instead, once the lazy page holding it has arrived.
+ */
 function ScrollToTop() {
   const { pathname } = useLocation();
   useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (id) {
+      let tries = 0;
+      const look = window.setInterval(() => {
+        const target = document.getElementById(id);
+        if (target) target.scrollIntoView({ behavior: "instant" });
+        if (target || ++tries > 40) window.clearInterval(look);
+      }, 50);
+      return () => window.clearInterval(look);
+    }
     /* "instant", or the site's smooth scrolling would glide you up a page you
        have never seen. */
     window.scrollTo({ top: 0, behavior: "instant" });
@@ -171,7 +185,7 @@ export default function App() {
           <Route
             path="/playbook"
             element={
-              <Layout tone="light" cta={{ to: "/call", label: "Book a Scoping Call" }}>
+              <Layout tone="light">
                 <Suspense fallback={<WebinarLoading />}>
                   <PlaybookPage />
                 </Suspense>
@@ -235,7 +249,7 @@ export default function App() {
           <Route
             path="/ai-implementation-guide"
             element={
-              <Layout tone="light" cta={{ to: "/call", label: "Book a Scoping Call" }}>
+              <Layout tone="light">
                 <GuidePage />
               </Layout>
             }
@@ -359,7 +373,7 @@ export default function App() {
           <Route
             path="/brain"
             element={
-              <Layout tone="light" cta={{ to: "/call", label: "Book a Scoping Call" }}>
+              <Layout tone="light">
                 <BrainPage />
               </Layout>
             }

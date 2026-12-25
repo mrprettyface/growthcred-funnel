@@ -3,6 +3,7 @@ import { CheckList } from "../components/ui";
 import { Bento, Sticker, Tile } from "../components/bento";
 import { ApplicationForm } from "../components/ApplicationForm";
 import { track } from "../lib/analytics";
+import { applyEntry } from "../lib/applyFunnel";
 
 /**
  * BACKEND OFFER. Locked headline: "We Take It All Off Your Plate"
@@ -10,8 +11,14 @@ import { track } from "../lib/analytics";
  * three things, because every extra step loses someone who was ready: the
  * qualifying questions are asked on the call (see ApplicationForm).
  */
+const NEXT = [
+  { t: "We talk.", b: "You tell us what still waits on you. We ask how the work really moves through your business." },
+  { t: "We tell you straight.", b: "If an audit fits, we agree the scope and the cost before anything starts. If it's not yet, you'll hear that instead." },
+  { t: "We map the work.", b: "The audit shows what to build first, what to leave alone, and where your people keep the final say." },
+];
+
 export default function CallPage() {
-  useEffect(() => track("call_view"), []);
+  useEffect(() => track("call_view", { ...applyEntry() }), []);
   const scheduler = import.meta.env.VITE_SCHEDULER_URL;
 
   return (
@@ -25,7 +32,7 @@ export default function CallPage() {
             <Sticker i={0} tone="night" shape="circle" className="-top-5 right-4 hidden rotate-[10deg] sm:block lg:-right-3" chipClassName="h-24 w-24 text-base">
               Today, not next week
             </Sticker>
-            <p className="font-mono text-[12px] uppercase tracking-[0.22em] text-midnight/70">The Command Core</p>
+            <p className="font-semibold text-midnight">Apply for an AI Work Audit</p>
             <h1 className="mx-auto mt-4 max-w-[14ch] text-[length:clamp(2.25rem,5.4vw,4.5rem)] leading-[1.2] text-midnight lg:mx-0">
               We Take It All{" "}
               <span className="gc-pill-reveal inline-block rounded-[0.5rem] bg-white px-[0.2em] py-[0.04em]">
@@ -36,33 +43,24 @@ export default function CallPage() {
               Let us help you own your intelligence. Leave your number. We'll talk to you today, not next week.
             </p>
             <p className="mx-auto mt-4 hidden max-w-[50ch] text-midnight/75 lg:mx-0 lg:block">
-              You do not build it, learn it, or run it. We map it, build it, and run it with your team,
-              so the time comes back without you lifting a finger.
+              Private AI prepares the routine work. Your people keep the final sign-off.
             </p>
           </Tile>
           <div className="gc-hero-rise min-w-0 lg:col-span-5 [&>div]:rounded-[2rem] [&>form]:h-full [&>form]:rounded-[2rem] [&>form]:shadow-none">
             <ApplicationForm schedulerUrl={scheduler} />
           </div>
 
-          {/* What the engagement includes */}
-          <Tile tone="night" rise={0} className="flex flex-col lg:col-span-7 lg:row-span-2 lg:p-12">
-            <p className="font-mono text-[12px] uppercase tracking-[0.22em] text-gold">The engagement</p>
-            <h2 className="mt-4 text-3xl text-cream md:text-4xl">We take it all off your plate.</h2>
-            <p className="mt-5 leading-relaxed text-cream/80">
-              We build, wire, and hand over the systems that run your business without you. Your brain,
-              your workers, your overnight routines, done for you and tuned to how you actually
-              operate. You stay in your business as the owner, not the operator.
-            </p>
-            <p className="mt-4 leading-relaxed text-cream/80">
-              What we are accountable to is simple: your time back, measured. We agree the hours we are
-              freeing up before we start, and we are on the hook for them. This is not a project we
-              hand over and disappear from. It is an outcome we own with you.
-            </p>
-            <div aria-hidden="true" className="hidden min-h-6 flex-1 lg:block" />
-            <p className="mt-6 rounded-[1.5rem] bg-gold-soft p-6 font-medium leading-relaxed text-midnight lg:mt-auto">
-              The fit, the scope, and what it costs, we work out on the call. Leave your number above
-              and let us see if this is right for you.
-            </p>
+          {/* What happens after the form. Short on purpose: the form is the page. */}
+          <Tile tone="night" rise={0} className="flex flex-col justify-center lg:col-span-7 lg:row-span-2 lg:p-12">
+            <h2 className="text-3xl text-cream md:text-4xl">What happens next.</h2>
+            <ol className="mt-8 grid gap-7">
+              {NEXT.map((step) => (
+                <li key={step.t}>
+                  <h3 className="text-xl text-gold-soft">{step.t}</h3>
+                  <p className="mt-2 max-w-[52ch] text-lg leading-relaxed text-cream/80">{step.b}</p>
+                </li>
+              ))}
+            </ol>
           </Tile>
 
           {/* Who this is for, and who it is not for */}
@@ -73,7 +71,7 @@ export default function CallPage() {
               items={[
                 "You are the bottleneck, and the business slows down every time you step away",
                 "You already have clients and revenue, you just cannot buy back your own time",
-                "You want the systems built and handed over, not a course to work through",
+                "You want the systems built with your team, not a course to work through",
                 "You are ready to move now, not “sometime next quarter”",
               ]}
             />

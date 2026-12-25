@@ -228,7 +228,7 @@ function Gate({ onUnlock }: { onUnlock: (a: ToolkitAccess) => void }) {
 
   return (
     <>
-      <Header cta={{ to: "/call", label: "Book a Scoping Call" }} tone="light" />
+      <Header tone="light" />
       <div aria-hidden="true" className="gc-scroll-progress" />
 
       {/* ---------- Hero: the offer and the form ---------- */}
@@ -677,7 +677,7 @@ function Vault({ access, onLeave }: { access: ToolkitAccess; onLeave: () => void
 
   return (
     <>
-      <Header cta={{ to: "/call", label: "Book a Scoping Call" }} tone="light" />
+      <Header tone="light" />
       <div aria-hidden="true" className="gc-scroll-progress" />
       <SectionNav />
 

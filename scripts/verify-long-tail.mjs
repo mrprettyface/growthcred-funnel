@@ -79,9 +79,9 @@ if (!/do not have a measured time/i.test(hire)) out.push("new-hire guide does no
 
 for (const path of SITUATIONS) if (!resources.includes(`href="${path}"`)) out.push(`resources grid does not link ${path}`);
 for (const path of OFFERS) {
-  const header = (home.match(/<header[\s\S]*?<\/header>/) || [""])[0];
+  const offer = (home.match(/<section[^>]*id="pipelines"[\s\S]*?<\/section>/) || [""])[0];
   const footer = (home.match(/<footer[\s\S]*?<\/footer>/) || [""])[0];
-  if (!header.includes(`href="${path}"`)) out.push(`nav does not link ${path}`);
+  if (!offer.includes(`href="${path}"`)) out.push(`the homepage offer does not link ${path}`);
   if (!footer.includes(`href="${path}"`)) out.push(`footer does not link ${path}`);
 }
 

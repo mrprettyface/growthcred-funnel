@@ -95,11 +95,10 @@ async function page() {
 async function reach() {
   const problems = [];
   const home = await readFile("dist/index.html", "utf8");
-  const header = (home.match(/<header[\s\S]*?<\/header>/) || [""])[0];
-  if (!/href="\/private-ai"/.test(header)) problems.push("the header nav does not link /private-ai");
-  const own = (mainOf(home).match(/<section[^>]*id="own"[\s\S]*?<\/section>/) || [""])[0];
-  if (!/href="\/private-ai"/.test(own)) problems.push("the homepage ownership section does not link /private-ai");
-  for (const f of ["dist/about.html", "dist/corporate-ai-training.html"]) {
+  // 25 Dec 2026: slim header, so the homepage offer and every footer carry the link.
+  const offer = (mainOf(home).match(/<section[^>]*id="pipelines"[\s\S]*?<\/section>/) || [""])[0];
+  if (!/href="\/private-ai"/.test(offer)) problems.push("the homepage offer does not link /private-ai");
+  for (const f of ["dist/index.html", "dist/about.html", "dist/corporate-ai-training.html"]) {
     const html = await readFile(f, "utf8");
     // The site footer is the page's last <footer>; a quote's <footer> can come first.
     const footer = html.slice(html.lastIndexOf("<footer"));
