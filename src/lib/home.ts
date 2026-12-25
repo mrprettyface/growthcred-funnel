@@ -1,38 +1,50 @@
 /**
- * The homepage (/). Every word on the page lives here.
+ * The homepage (/) — "The Command Core". Every word on the page lives here.
  *
  * Home.tsx and its crash fallback HomeFallback.tsx both read from this file,
  * so the two can never drift. Edit copy here, not in the components.
  *
- * 25 December 2026: rebuilt as a landing page with one job, the application at
- * /call. The brief is BRAND.md. The stance: private AI does the routine work,
- * people sign it off, and the firm takes on more without adding headcount. It
- * never says or implies that anyone's job goes away. No price, timeline or new
- * client name. The guarantee is the published sentence and nothing else.
- *
  * The proof on this page (the company names, the talks, the Parliament
  * presentation) was supplied by Phila on 24 September 2026 for publication.
- * The stories are the ones already published on /stories. They come from
- * training and builds, so no client is described as running private AI: the
- * only deployment so far is GrowthCred's own.
+ *
+ * 27 October 2026: trust before the call. Three beats run through the page:
+ * what we believe (BELIEFS, folded into the hero and #own too), one
+ * judgment story (BELIEFS.story), and what working with us feels like
+ * (METHOD). The story comes from Phila's 27 Oct sales one-pager draft and is
+ * anonymised on purpose: no client is named, and it must stay a real
+ * conversation. If it ever stops matching one, rewrite it or take it out.
+ * "Working across Africa" is from the same one-pager. No price, figure or
+ * client name was added.
+ *
+ * 23 October 2026: the headline names the owner the work still runs through.
+ * The old before/after block and the unsourced revenue and weekly-share
+ * claims are gone. The published guarantee stays word for word. No client
+ * is named on the situation pages.
+ *
+ * 29 September 2026: the Command Core is private AI. Open-weight models run
+ * on equipment we choose, deploy and look after, set up around the client's
+ * business. The pitch is "Let us help you own your intelligence." Phila's
+ * rules for this page: sell the outcome, not the parts (no hardware or model
+ * names; the details come in the proposal), and it is application only. The
+ * only deployment so far is GrowthCred's own, so no client is ever described
+ * as running one. The logos and stories come from training and builds, and
+ * are labelled that way.
  */
 
-import { APPLY_LABEL } from "./apply";
+import { SITUATION_LINKS } from "../content/situationLinks";
+
+/** Where every "Apply" goes. The call is earned through an application. */
+export const APPLY_HREF = "/call";
 
 export const HERO = {
-  /** Who it's for, before the promise. */
-  buyer: "For South African owners and specialist firms where quotes, onboarding and client work still wait on you.",
-  headlineLead: "Take on more work",
-  /** The marker sits on the part an owner worries about. */
-  headlineMark: "without adding headcount.",
-  sub: "You built this firm by wearing every hat. But the routine work still queues at your desk. Therefore we build private AI that prepares it, and your people give the final sign-off.",
-  /** The three "withouts" (BRAND.md section 4), word for word. */
-  withouts: [
-    "Built on your own private system",
-    "Set up around your real workflow",
-    "Your data stays in the building",
-  ],
-  cta: APPLY_LABEL,
+  audience: "For South African business owners",
+  headlineLead: "Your team gets answers",
+  headlineMark: "without waiting for you.",
+  headlineTail: "",
+  secondary: { label: "See client results", to: "/stories" },
+  sub: "We set up private AI on your equipment. Your team can check a price or draft a quote from your files. You still approve what goes out.",
+  cta: "Request a call",
+  proof: "TaiAscend reports that one document task went from three days to two hours.",
 } as const;
 
 /* The proof strip is the client logos: src/components/ClientLogos.tsx,
@@ -40,10 +52,14 @@ export const HERO = {
    or built with us; none of them is described as running private AI. */
 export const LOGOS_LABEL = "Organisations we've worked with";
 
+export const PROOF_LINE =
+  "7 AI talks at WeWork Johannesburg. AI system presented at Parliament, Cape Town.";
+
 /**
  * The bento hero (22 Nov 2026, Phila's reference layout): a photo with
- * stickers on it and a dashed proof card under the headline. The stickers may
- * only repeat words that are already on the page.
+ * stickers on it and a dashed proof card under the headline. Layout only.
+ * Every word below is lifted from copy already on the site, with its source
+ * beside it. No new number, client or result.
  */
 export const HERO_BENTO = {
   photo: {
@@ -54,12 +70,13 @@ export const HERO_BENTO = {
     height: 727,
   },
   stickers: {
-    documents: "Your workflow", // HERO.withouts
-    place: "Rosebank, Johannesburg", // the FAQ and the footer
-    privateAi: "Private AI", // HERO.sub
-    signOff: "Your people sign off", // HERO.sub
+    documents: "Your documents", // HERO.sub: "on your documents and your rules"
+    place: "Rosebank, Johannesburg", // the schema address and the footer
+    privateAi: "Private AI", // HERO.sub: "your own private AI"
+    data: "Your data stays in the building", // HERO.sub
+    owned: "Yours", // the slogan: "Own your intelligence."
   },
-  /* 7 talks and the Parliament presentation: supplied by Phila, 24 Sep 2026. */
+  /* PROOF_LINE, split so the number can lead the card. */
   proof: {
     figure: "7",
     label: "AI talks at WeWork Johannesburg",
@@ -73,90 +90,149 @@ export const HERO_BENTO = {
   },
 } as const;
 
-/* ---------------- The offer: full pipeline + human sign-off ---------------- */
-
-export const OFFER = {
-  heading: "Full pipeline. Human sign-off.",
-  lead: "Most AI tools do one small trick. Then the work lands back on you. We build the whole line, from the request coming in to the person who approves it.",
+export const CAPACITY = {
+  heading: "A customer changes the order while you’re on site.",
+  gap: "Imagine they need 40 jackets instead of 25, with a logo on each one. Your team checks the price list and drafts the new quote. The embroidery price is missing. That’s the one question they bring to you.",
+  lead: "You make one pricing decision. Your team finishes the quote.",
+  waits: [
+    { t: "Quotes", b: "Your team drafts. You approve." },
+    { t: "New hires", b: "They practise with your scripts." },
+    { t: "Questions", b: "Staff check the source file." },
+  ],
+  tried: "Which job keeps coming back to you?",
+  closeA: "Start with one task.",
+  closeB: "Measure the time you get back.",
 };
 
-/**
- * The pipeline chart (src/components/home/PipelineChart.tsx). It shows the
- * shape of the work, not a client's setup, so it names no client and carries
- * no figure.
- */
-export const PIPELINE = {
-  title: "The GrowthCred AI pipeline",
-  intake: {
-    stage: "Intake",
-    who: "Your team and your clients",
-    title: "Work comes in",
-    items: ["A quote request", "A team question", "A new starter"],
-  },
-  execution: {
-    stage: "Execution",
-    who: "Your private AI",
-    title: "AI prepares it",
-    items: [
-      { name: "Quote Engine", does: "Drafts the quote" },
-      { name: "Company Brain", does: "Finds your answer" },
-      { name: "New Hire Trainer", does: "Teaches the job" },
-    ],
-  },
-  signOff: {
-    stage: "Human sign-off",
-    who: "You and your specialists",
-    title: "A person approves",
-    items: ["Check it", "Change it", "Say yes"],
-  },
-  caption: "We run GrowthCred on our own private AI too. AI prepares. A person decides.",
-};
+/* ---------------- Renting AI, and owning it ---------------- */
 
-export const MODULES = {
-  heading: "Three pipelines. You start with one.",
-  lead: "It starts with an AI Work Audit. We map how the work really moves, then tell you which pipeline to build first. If the honest answer is “not yet”, you'll hear that instead.",
-  prepares: "AI prepares",
-  approves: "You approve",
+export const RENTING = {
+  eyebrow: "The rented way",
+  heading: "Renting AI doesn't fix it either.",
+  lead: "Most firms rent their AI. A seat for every person. Every month. So what are you actually paying for?",
+  /** Source markers (SOURCES below) shown after the lead. */
+  leadCite: ["seat-pricing"] as SourceId[],
   items: [
     {
-      name: "Quote Engine",
-      href: "/quote-engine",
-      prepares: "A draft quote, from your own price sheets and your own rules.",
-      approves: "Every quote. You read it before it goes out.",
+      t: "The bill grows with your team.",
+      b: "Every new hire is another seat. What does one seat cost you a month? Now times your headcount. Every month. For as long as you use it.",
     },
     {
-      name: "Company Brain",
-      href: "/company-brain",
-      prepares: "Your answer, from your own files and SOPs, when you're out.",
-      approves: "What goes into the brain. You decide what it knows.",
+      t: "Your documents leave the building.",
+      cite: ["popia-21", "popia-72"] as SourceId[],
+      b: "Client files, contracts and numbers go to someone else's servers to be processed. Under POPIA, what happens to them is still on you.",
     },
     {
-      name: "New Hire Trainer",
-      href: "/new-hire-trainer",
-      prepares: "The training for one role, from your playbooks. Not your calendar.",
-      approves: "When someone is ready. That call stays yours.",
+      t: "It doesn't know your business.",
+      b: "A rented tool starts every task from zero. So your people spend the time it saved explaining your business to it.",
     },
   ],
-  owned: "Together they're your Command Core: private AI, set up around your business. Let us help you own your intelligence. You don't rent a seat for every person.",
+  close: "You're paying rent on something you use every day. At some point you buy the house.",
+};
+
+export const OWN = {
+  eyebrow: "The Command Core",
+  heading: "Your own intelligence. Owned, not rented.",
+  lead: "What you know is the most valuable thing your business owns. Let us help you own your intelligence. We handle the equipment. You never have to think about it. We choose what fits your business, set it up and look after it.",
+  items: [
+    {
+      t: "Equipment that fits you",
+      b: "Sized to your team and your work. We deploy it and we keep it running. You don't need to know what's inside.",
+    },
+    {
+      t: "An AI that knows your business",
+      b: "Set up on your documents, your templates and the way you write. It starts every task already knowing you.",
+    },
+    {
+      t: "Agents built for your work",
+      b: "Custom agents for the jobs that eat your week. Proposals. Client enquiries. Answers to questions. SOPs.",
+    },
+    {
+      t: "Your team, trained",
+      b: "We train your people on it, on their own work. It gives them your answers. It doesn't take their jobs. So it gets used on Monday. Not admired on Friday.",
+    },
+  ],
+  honest: "Is it magic? No. It's excellent at documents, questions and the admin in between. Before you sign, we tell you straight what it will and won't do for you.",
+  owned: "No per-seat subscriptions. Your data never leaves the building. And it's yours.",
   more: { to: "/private-ai", label: "Why own it? The full case" },
 };
 
-/* ---------------- How we work ---------------- */
+/* ---------------- What we believe, and one time we said "not yet" ---------------- */
+
+export const BELIEFS = {
+  eyebrow: "What we believe",
+  heading: "Three things we won't bend on.",
+  items: [
+    {
+      t: "Your intelligence belongs to you.",
+      b: "What you know shouldn't live in someone else's AI. Yours is set up on your SOPs, price lists and templates. If a big AI company changes its rules, you keep working.",
+    },
+    {
+      t: "AI backs your people. It doesn't replace them.",
+      b: "Your clients trust your team. Not a chatbot. The AI hands your people the answers that used to wait for you.",
+    },
+    {
+      t: "Don't buy a big build before you know it pays.",
+      b: "That's why every engagement starts with an audit. We don't build before the list exists.",
+    },
+  ],
+  story: {
+    eyebrow: "When we said “not yet”",
+    paragraphs: [
+      "An owner asked us for the full quoting setup. An agent for sales. One for customers. One for after-hours calls. The biggest option on the table.",
+      "The audit found a different problem. Quotes were slow because the price rules lived in one place: the owner's head. A customer-facing agent would only send wrong quotes faster.",
+      "So we said start with the internal one. Get the rules out of your head and into a system your team uses daily. Add the customer side once the rules work.",
+    ],
+    moral: "Sometimes the right advice is to spend less. We'll tell you.",
+  },
+};
+
+export type Stage = { band: string; family: string; name: string; line: string };
+
+export const STAGES = {
+  eyebrow: "Engagements",
+  heading: "Pick your stage.",
+  sub: "Same method. Same straight advice on what not to build. The scope grows with the business.",
+  /** Every stage is the Command Core, so every stage is the client's own AI. */
+  equipment: "Every stage runs on your own AI, on equipment we choose and deploy to fit you.",
+  items: [
+    {
+      band: "R5M–R50M",
+      family: "Command Core",
+      name: "Velocity",
+      line: "One day. Your biggest admin drains fixed before you leave the room.",
+    },
+    {
+      band: "R50M–R200M",
+      family: "Command Core",
+      name: "Integration",
+      line: "90 days. The same fix built into sales, delivery and admin. Your team stops queueing at your door.",
+    },
+    {
+      band: "R200M+",
+      family: "Command Core",
+      name: "Transformation",
+      line: "Your whole operating model rebuilt, department by department. You run the company, not the inbox. Custom scope.",
+    },
+  ] satisfies Stage[],
+};
 
 export const METHOD = {
+  eyebrow: "Working with us",
   heading: "How the work stops waiting for you.",
+  note: "Here's what it feels like from your side of the desk. Start with one team. Measure the return. Then decide.",
   steps: [
     {
       t: "Audit",
-      b: "You and your team talk. We read the documents. You get a plain-English plan: what to build first, and what to leave alone.",
+      b: "We do the heavy lifting. You and your team talk. We read the documents. We put a rand value on every hour stuck on your desk. You get a plain-English plan: what to build first, and what to leave alone.",
     },
     {
       t: "Deploy",
-      b: "We set up your private AI on equipment that fits you. Your staff test it on real jobs. Nothing goes live until you say so.",
+      b: "We set up your own AI on equipment that fits you, built around how you work. You see working parts early, not one big reveal. Your staff test it on real jobs. Nothing goes live until you say so. You test the first result within 14 days of deployment starting.",
     },
     {
       t: "Embed",
-      b: "We stay. When your prices, people or products change, we update it. You lead. It does the routine.",
+      b: "We stay. When your prices, people or products change, we update it. Better models go in as they come out. Hours back tracked every month. You lead. It does the routine.",
     },
   ],
 };
@@ -174,19 +250,26 @@ export const FOUNDER = {
   ],
 };
 
-/** The published guarantee, word for word. Nothing on the page paraphrases it. */
 export const GUARANTEE = {
-  label: "Our guarantee",
+  lead: "20% of your week back.",
+  accent: "Or you don't pay.",
   body: "If the Command Core doesn't give you back at least 20% of your week, the engagement is on us.",
 };
 
 export const CLOSE = {
-  heading: "Next week, it lands on you again.",
-  sub: "Apply for an audit. We'll tell you if it's a fit. If it isn't yet, we'll tell you that too.",
-  cta: APPLY_LABEL,
+  heading: "Which job still needs you every time?",
+  sub: "Tell us about the last one. We’ll discuss where it got stuck, what your team could take over and how we’d price the work. Please leave out client details.",
+  cta: "Request a call",
 };
 
-/* ---------------- Work: the proof behind the claims ---------------- */
+export const SITUATIONS = {
+  eyebrow: "If this is you",
+  heading: "Name the job that still waits for you.",
+  sub: "Choose the job that slows you down. See how it works, then request a call.",
+  items: SITUATION_LINKS,
+};
+
+/* ---------------- Stories: the proof behind the claims ---------------- */
 
 export type HomeStory = {
   href: string;
@@ -201,8 +284,10 @@ export type HomeStory = {
 };
 
 export const STORIES = {
-  heading: "Owners we've already worked with.",
+  eyebrow: "Client stories",
+  heading: "This isn't theory.",
   sub: "These are owners who worked with us through our training and builds. Same method. Different industries.",
+  subCite: ["stories"] as SourceId[],
   all: "Read all client stories",
   items: [
     {
@@ -210,7 +295,7 @@ export const STORIES = {
       client: "MNE Waste",
       sector: "Waste management",
       headline: "An Operator's Brain, built in one day.",
-      body: "One owner runs the trucks, drivers, compliance and municipal contracts. They built their Operator's Brain at the first Operator Intensive.",
+      body: "Sandile runs trucks, drivers, compliance and municipal contracts. He built his Operator's Brain at the first Operator Intensive and is now fully operational.",
       image: {
         src: "/images/stories/operators-intensive-session.jpg",
         alt: "Owners working through the first Operator Intensive at WeWork Rosebank",
@@ -242,27 +327,186 @@ export const STORIES = {
   ] satisfies HomeStory[],
 };
 
-/* ---------------- FAQ: only what stops someone applying ---------------- */
+/* ---------------- Other ways in (and the rest of the site) ---------------- */
+
+export const WAYS = {
+  eyebrow: "Other ways in",
+  heading: "Not ready for an engagement? Start smaller.",
+  sub: "Every route below uses the same method, at a smaller scale.",
+  items: [
+    {
+      href: "/corporate-ai-training",
+      title: "Corporate AI training",
+      line: "Train every team to produce its reports and documents faster. Priced per employee.",
+    },
+    {
+      href: "/ai-automation-south-africa",
+      title: "AI automation, done for you",
+      line: "We identify your repetitive work and build AI-assisted workflows around it, with your team.",
+    },
+    {
+      href: "/ai-training-south-africa",
+      title: "AI training for owners",
+      line: "Learn to use AI on the work your business already does: proposals, research, follow-ups and admin.",
+    },
+    {
+      href: "/workshop",
+      title: "The one-day online workshop",
+      line: "Build your first systems yourself, guided, in one day. Bring a laptop and real work.",
+    },
+    {
+      href: "/webinar",
+      title: "The free online class",
+      line: "A practical first hour on giving AI the context your business needs.",
+    },
+  ],
+};
+
+export const GUIDES = {
+  eyebrow: "The field guide",
+  heading: "Articles for owners who want AI to do real work.",
+  all: "Browse every guide",
+};
+
+/* ---------------- FAQ ---------------- */
 
 export const FAQ: { q: string; a: string }[] = [
   {
-    q: "Does this replace my staff?",
-    a: "No. It gives the team you already have more capacity. AI prepares the routine work, so you can take on more without hiring a bigger back office. Your people keep the client relationships and the final sign-off.",
+    q: "What is the Command Core?",
+    a: "Your own AI, on equipment we choose, deploy and look after for you. It's set up around how your business works. Quotes, training and the questions your team asks stop landing only on your desk. You own it. You don't rent it.",
   },
   {
     q: "Where does our data go?",
     a: "It stays with you. Your AI runs on your own equipment, so your documents aren't sent to an outside AI company to be processed. Before anything goes in, we agree in writing who can reach the system, and how.",
   },
   {
-    q: "Isn't this just ChatGPT?",
-    a: "No. ChatGPT is rented and general. It knows nothing about your business until someone explains it again. Yours is set up on your documents and your rules, so it starts every task knowing how you work.",
+    q: "What equipment do we need?",
+    a: "You don't buy anything yourself. We choose the equipment that fits your team and your work. We deploy it and we look after it. The details come in your proposal.",
   },
   {
-    q: "Where are you based?",
+    q: "What happens when a better AI model comes out?",
+    a: "We test it on your work. If it does the job better, we put it in. Your setup, your documents and your agents stay. You don't start again.",
+  },
+  {
+    q: "Do I need AI in my business?",
+    a: "Not for its own sake. You need it if you, the founder, are the bottleneck: quotes wait for you, new hires wait for you, every question lands on your desk. It's for owner-led businesses from R5M to over R200M in revenue. Pick your stage above. The engagement grows with your business.",
+  },
+  {
+    q: "Private AI or ChatGPT: which is better for a business?",
+    a: "ChatGPT is rented, general and outside your building. It knows nothing about your business, so its answers could be for anyone. Your Command Core runs on your own equipment and starts every task already knowing how you work. Will it beat the newest ChatGPT at everything? No. Your documents, your enquiries and your SOPs are what it's built for.",
+  },
+  {
+    q: "Does it work in my industry?",
+    a: "We've worked with owners in waste management and in beauty and cosmetics. Your AI is set up on your knowledge, not a template. So your industry changes. The method doesn't.",
+  },
+  {
+    q: "How is it different from the one-day workshop?",
+    a: "The workshop is one day, online. You build your first systems yourself, on tools you rent. The Command Core is an engagement. We deploy your own AI on your own equipment and build it into your departments.",
+  },
+  {
+    q: "How much does private AI cost for a business in South Africa?",
+    a: "It depends on your stage and your scope. Transformation engagements are scoped to you. If a smaller start is the right call, we'll say so. Engagements are limited, so apply and we'll tell you if it's a fit.",
+  },
+  {
+    q: "Where is GrowthCred based? Is there AI automation near me?",
     a: "Rosebank, Johannesburg, South Africa. I run GrowthCred from here myself. We work with owners across South Africa and the rest of Africa.",
   },
   {
-    q: "What happens after I apply?",
-    a: "You leave your name, number and email. We get in touch and talk about the work that waits on you. If an audit fits, we agree the scope and the cost before anything starts. If it's not yet, we'll say so.",
+    q: "Is it safe to put company data into ChatGPT?",
+    a: "Public AI tools process what you paste on someone else's equipment, under their terms. For client files that's a real POPIA question. With private AI, your documents stay on your own equipment, and we agree in writing who can reach the system before anything goes in.",
+  },
+  {
+    q: "When should a business get AI agents?",
+    a: "When you're doing everything twice: briefing each person separately, relaying client messages, answering the same questions. If you're still the person everything runs through, it's time. Start with one team, see what changes, then decide.",
+  },
+  {
+    q: "Can I set up private AI myself?",
+    a: "You can, if you have time to pick the models and equipment, secure them and keep them running. Most owners don't, and you want the result, not another job. If you'd rather build your first systems yourself, start with the one-day workshop.",
+  },
+  {
+    q: "Is GrowthCred legit? Where can I read reviews?",
+    a: "Read our client stories. They use the words clients actually said. Then apply, and judge us on the first call.",
+  },
+  {
+    q: "Should I buy another AI or marketing tool first?",
+    a: "Check the free ones first. Our free tools guide lists the ones we open before we recommend you pay for anything. A tool shows you the numbers. It doesn't take the work off your desk. That part we build.",
   },
 ];
+
+/* ---------------- Sources (22 Nov 2026) ----------------
+   Phila asked for sources behind the homepage's claims. Every public source
+   below was opened and checked on 22 Nov 2026 for the exact point it backs.
+   Not used: the Information Regulator's Condition 7 page (an index only, it
+   does not state the rule) and Microsoft's Copilot pricing (did not load).
+   First-party claims (the WeWork talks, Parliament, the logos, our own
+   deployment) have no public record linked yet: they wait on Phila's links. */
+
+export type SourceId = "seat-pricing" | "popia-21" | "popia-72" | "stories";
+
+export type Source = { id: SourceId; label: string; publisher: string; href: string; backs: string };
+
+export const SOURCES = {
+  eyebrow: "Sources",
+  heading: "Where our claims come from.",
+  lead: "Public facts link to the page they came from. Client results link to the client's story. None of these sources endorses us.",
+  items: [
+    {
+      id: "seat-pricing",
+      label: "ChatGPT plans and pricing",
+      publisher: "OpenAI",
+      href: "https://chatgpt.com/pricing",
+      backs: "Paid ChatGPT plans are priced per user, per month.",
+    },
+    {
+      id: "popia-21",
+      label: "POPIA section 21: information processed by an operator",
+      publisher: "popia.co.za",
+      href: "https://popia.co.za/section-21-security-measures-regarding-information-processed-by-operator/",
+      backs: "You must make sure an outside processor keeps your data safe. It takes a written contract.",
+    },
+    {
+      id: "popia-72",
+      label: "POPIA section 72: sending personal information abroad",
+      publisher: "popia.co.za",
+      href: "https://popia.co.za/section-72-transfers-of-personal-information-outside-republic/",
+      backs: "Personal information can't go to a foreign third party unless the Act allows it.",
+    },
+    {
+      id: "stories",
+      label: "Client stories",
+      publisher: "GrowthCred",
+      href: "/stories",
+      backs: "MNE Waste, Demure International, TaiAscend and the Operator Intensive, in the clients' own words.",
+    },
+  ] satisfies Source[],
+};
+
+/** The number a source shows on the page: its place in SOURCES.items. */
+export const sourceNumber = (id: SourceId) => SOURCES.items.findIndex((s) => s.id === id) + 1;
+
+export const PIPELINE = {
+  title: "The GrowthCred AI pipeline",
+  intake: {
+    stage: "Intake",
+    who: "Your team and your clients",
+    title: "Work comes in",
+    items: ["A quote request", "A team question", "A new starter"],
+  },
+  execution: {
+    stage: "Execution",
+    who: "Your private AI",
+    title: "AI prepares it",
+    items: [
+      { name: "Quote Engine", does: "Drafts the quote" },
+      { name: "Company Brain", does: "Finds your answer" },
+      { name: "New Hire Trainer", does: "Teaches the job" },
+    ],
+  },
+  signOff: {
+    stage: "Human sign-off",
+    who: "You and your specialists",
+    title: "A person approves",
+    items: ["Check it", "Change it", "Say yes"],
+  },
+  caption: "We run GrowthCred on our own private AI too. AI prepares. A person decides.",
+};

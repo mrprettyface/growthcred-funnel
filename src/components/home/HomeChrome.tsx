@@ -1,34 +1,33 @@
 import type { ReactNode } from "react";
 import { Footer, Header } from "../Layout";
 import { PillLink } from "../ui";
-import { APPLY_HREF } from "../../lib/apply";
-import { trackApplyClick, type Placement } from "../../lib/applyFunnel";
+import { APPLY_HREF } from "../../lib/home";
 
 /**
- * Chrome for the homepage: the site's own header and footer, and the page's
- * single ask, the audit application.
+ * Chrome for the homepage. It uses the site's own header and footer — so every
+ * section of the site is one click away — with the header's button turned to
+ * the homepage's single ask: the application.
  */
 
-/** The primary ask on the homepage: the shared pill, pointed at the application. */
+/** The primary ask on the homepage: the shared gold pill, pointed at the application. */
 export function ApplyButton({
   children,
-  placement,
+  size = "lg",
   className,
 }: {
   children: ReactNode;
-  /** Which button this is, for the apply_click event. */
-  placement: Placement;
+  size?: "sm" | "lg";
   className?: string;
 }) {
   return (
-    <PillLink to={APPLY_HREF} className={className} onClick={() => trackApplyClick(placement)}>
+    <PillLink to={APPLY_HREF} size={size} className={className}>
       {children}
     </PillLink>
   );
 }
 
 export function HomeHeader() {
-  return <Header tone="light" />;
+  return <Header cta={{ to: APPLY_HREF, label: "Call me" }} tone="light" />;
 }
 
 export function HomeFooter() {

@@ -15,7 +15,7 @@ import { track } from "./analytics";
  *
  * Remembered for the visit only. Slugs, never anything the visitor typed.
  */
-export const HOME_VARIANT = "audit-pipeline-v1";
+export const HOME_VARIANT = "callback-copy-v1";
 
 /** Where on the site the apply button was. */
 export type Placement = "header" | "hero" | "offer" | "close";

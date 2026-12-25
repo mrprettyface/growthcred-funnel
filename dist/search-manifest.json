@@ -3,7 +3,7 @@
     {
       "path": "/",
       "title": "GrowthCred | Private AI Implementation in South Africa",
-      "description": "Private AI prepares the routine work. Your people sign it off. Own your intelligence and take on more without adding headcount. Apply for an AI Work Audit.",
+      "description": "Private AI prepares the routine work. Your people sign it off. Own your intelligence and take on more without adding headcount. Request a call.",
       "index": true,
       "modified": "2026-12-25",
       "file": "index.html",
@@ -683,7 +683,7 @@
     },
     {
       "path": "/call",
-      "title": "Apply for an AI Work Audit | GrowthCred",
+      "title": "Request a call | GrowthCred",
       "description": "Tell us what still waits on you. We map how the work moves, then tell you straight what to build first, or that it is not yet time.",
       "index": false,
       "file": "call.html",

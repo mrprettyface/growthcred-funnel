@@ -1,9 +1,9 @@
+import { applyEntry } from "../lib/applyFunnel";
 import { useState } from "react";
 import { Eyebrow, Faint, Button, cn } from "./ui";
 import { BrandIcon } from "./BrandIcons";
 import { submitApplication, submitContactMessage, isSupabaseConfigured, type Application } from "../lib/supabase";
 import { track } from "../lib/analytics";
-import { applyEntry } from "../lib/applyFunnel";
 import { IMESSAGE_NUMBER, LINKEDIN_URL, WHATSAPP_DISPLAY, whatsappUrl } from "../lib/contact";
 
 /**
@@ -55,7 +55,7 @@ function smsUrl(body: string): string {
 const phoneOk = (v: string) => normalisePhone(v).replace(/\D/g, "").length >= 9;
 
 const fieldCls =
-  "w-full rounded-xl border border-midnight/15 bg-white px-4 py-3 text-lg text-midnight outline-none focus:border-gold";
+  "w-full rounded-xl border border-midnight/15 bg-white px-4 py-[9px] md:py-3 text-lg text-midnight outline-none focus:border-gold";
 const labelCls = "mb-1.5 block text-sm font-semibold text-midnight";
 
 export function ApplicationForm({ schedulerUrl }: { schedulerUrl?: string }) {
@@ -96,11 +96,8 @@ export function ApplicationForm({ schedulerUrl }: { schedulerUrl?: string }) {
       submitApplication(app),
       submitContactMessage({ name: app.name, email: app.email, whatsapp: app.whatsapp, message, company: "", source: "call_application" }),
     ]);
-    const unconfigured = row.error === "not_configured" && mail.error === "not_configured";
-    /* A build without the form keys must never say "Got it" to a real person:
-       nothing was sent. Only `npm run dev` may walk on to the confirmation. */
-    if (!row.ok && !mail.ok && !(unconfigured && import.meta.env.DEV)) {
-      track("call_apply_failed", { ...applyEntry(), configured: !unconfigured });
+    if (!row.ok && !mail.ok) {
+      track("call_apply_failed", { ...applyEntry(), configured: isSupabaseConfigured });
       setState("error");
       return;
     }
@@ -110,8 +107,8 @@ export function ApplicationForm({ schedulerUrl }: { schedulerUrl?: string }) {
 
   /* ---------------- After sending: talk now ---------------- */
   if (state === "done") {
-    const hello = `Hi GrowthCred, it's ${form.name.trim()}. I've just applied on the website${
-      form.want.trim() ? ` and I want ${form.want.trim()} off my plate` : ""
+    const hello = `Hi GrowthCred, it's ${form.name.trim()}. I requested a call on the website${
+      form.want.trim() ? `. My task: ${form.want.trim()}` : ""
     }. I'd like to speak to a specialist.`;
     const openLinkedIn = async () => {
       track("call_linkedin");
@@ -138,11 +135,10 @@ export function ApplicationForm({ schedulerUrl }: { schedulerUrl?: string }) {
         ) : (
           <>
             <h2 className="mx-auto mt-4 max-w-[20ch] text-2xl md:text-3xl">
-              Thanks{first ? `, ${first}` : ""}. <Faint>Let's talk now.</Faint>
+              Thanks{first ? `, ${first}` : ""}. <Faint>We’ve received your request.</Faint>
             </h2>
             <p className="mx-auto mt-4 max-w-[48ch] text-ink">
-              Message a specialist now and the conversation starts straight away. Otherwise we'll WhatsApp you on{" "}
-              {normalisePhone(form.phone)} within one working day.
+              We’ll call or WhatsApp you about the task. Think of the last time it got stuck and who had to step in.
             </p>
           </>
         )}
@@ -202,9 +198,9 @@ export function ApplicationForm({ schedulerUrl }: { schedulerUrl?: string }) {
     <form
       onSubmit={submit}
       noValidate
-      className="rounded-2xl border border-midnight/10 bg-white p-6 text-left shadow-[0_30px_80px_-40px_rgba(26,26,36,0.35)] md:p-8"
+      className="rounded-2xl border border-midnight/10 bg-white p-[18px] text-left shadow-[0_30px_80px_-40px_rgba(26,26,36,0.35)] md:p-8"
     >
-      <div className="grid gap-5">
+      <div className="grid gap-2.5 md:gap-5">
         <div>
           <label htmlFor="apply-name" className={labelCls}>Your name</label>
           <input
@@ -247,13 +243,13 @@ export function ApplicationForm({ schedulerUrl }: { schedulerUrl?: string }) {
         </div>
         <div>
           <label htmlFor="apply-want" className={labelCls}>
-            What do you most want off your plate? <span className="font-normal text-muted">(optional)</span>
+            What keeps landing on your desk? <span className="font-normal text-muted">(optional)</span>
           </label>
           <input
             id="apply-want"
             value={form.want}
             onChange={set("want")}
-            placeholder="Proposals, follow-ups, admin…"
+            placeholder="I price every quote myself."
             className={fieldCls}
           />
         </div>
@@ -266,25 +262,19 @@ export function ApplicationForm({ schedulerUrl }: { schedulerUrl?: string }) {
       )}
       {state === "error" && (
         <p role="alert" className="mt-4 text-sm text-red-700">
-          That did not send. Please try again, or WhatsApp us on {WHATSAPP_DISPLAY}.
+          We couldn’t confirm your request. Please try again, or WhatsApp us on {WHATSAPP_DISPLAY}.
         </p>
       )}
 
-      <Button type="submit" disabled={state === "sending"} className="mt-6 w-full">
-        {state === "sending" ? "Sending…" : instantCall ? "Call me now" : "Send my application"} <span aria-hidden="true">&#8599;</span>
+      <Button type="submit" disabled={state === "sending"} className="mt-4 md:mt-6 w-full">
+        {state === "sending" ? "Sending…" : "Request my call"} <span aria-hidden="true">&#8599;</span>
       </Button>
-      <noscript>
-        <p className="mt-4 text-center text-midnight">
-          The form needs JavaScript. <a href={whatsappUrl("Hi GrowthCred, I'd like to apply for an AI Work Audit.")}>WhatsApp us</a> or
-          email <a href="mailto:info@growthcred.co.za?subject=AI%20Work%20Audit">info@growthcred.co.za</a> instead.
-        </p>
-      </noscript>
-      <p className="mt-4 text-center text-[13px] leading-relaxed text-muted">
+      <p className="mt-2 md:mt-4 text-center text-[13px] leading-relaxed text-muted">
         {instantCall
           ? "Sending this means we may call or WhatsApp you about it. The first call is from our AI assistant."
-          : "Sending this means we may call or WhatsApp you about it."}{" "}
-        No list, no newsletter.
+          : "By submitting, you agree to a call or WhatsApp about this request only."}
       </p>
+      <noscript>Email info@growthcred.co.za to request a call without JavaScript.</noscript>
     </form>
   );
 }

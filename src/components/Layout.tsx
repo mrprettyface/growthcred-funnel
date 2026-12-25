@@ -1,11 +1,10 @@
-import type { ReactNode } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { PAGE_SCENES } from "./PageScenes";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import { PillLink, cn } from "./ui";
 import { BackToTop } from "./MotionCraft";
 import { AnalyticsChoice } from "./AnalyticsChoice";
 import { BrandIcon, type Brand } from "./BrandIcons";
-import { trackApplyClick } from "../lib/applyFunnel";
-import { APPLY_HREF, APPLY_LABEL } from "../lib/apply";
 import { IMESSAGE_NUMBER, LINKEDIN_URL, whatsappUrl } from "../lib/contact";
 
 /** Brand wordmark. Gold "Cred" + gold full stop, matching the current site. */
@@ -25,26 +24,153 @@ export function Brand({ dark = true }: { dark?: boolean }) {
 }
 
 /**
- * The main nav (25 Dec 2026): three places on the homepage, and nothing else.
- * The menus that used to sit here are gone from the bar, not from the site.
- * Every page they listed is in FOOTER below, and /resources collects them.
- * scripts/verify-landing.mjs reads this array, so it must stay named NAV.
+ * The icon for a menu item: the destination page's own drawing
+ * (src/components/PageScenes.tsx) with the person taken out, so only the
+ * symbol is left (the document, the bin, the signpost). Phila, 22 Nov 2026:
+ * "smaller, and just the symbol". The person is the sceneKit <Figure>, tagged
+ * data-figure and hidden here only. The view is then cropped to the symbol,
+ * measured in the browser, so each icon sits centred; until it is measured,
+ * the right-hand part of the scene (where every symbol is drawn) is shown.
+ * Lines keep one on-screen weight at any crop (non-scaling stroke).
+ * Decorative (aria-hidden); the label carries the meaning. Every NAV target
+ * must have a scene: scripts/verify-menu-scenes.mjs checks it.
  */
-const NAV = [
-  { id: "offer", label: "Offer" },
-  { id: "how-we-work", label: "How we work" },
-  { id: "work", label: "Work" },
-];
+function MenuScene({ path, light, small = false }: { path: string; light: boolean; small?: boolean }) {
+  const scene = PAGE_SCENES[path];
+  const ref = useRef<SVGGElement>(null);
+  const [box, setBox] = useState("78 18 112 112");
+  useEffect(() => {
+    const g = ref.current;
+    if (!g) return;
+    try {
+      const b = g.getBBox();
+      if (!b.width || !b.height) return;
+      const side = Math.max(b.width, b.height) * 1.14;
+      const next = `${(b.x + b.width / 2 - side / 2).toFixed(1)} ${(b.y + b.height / 2 - side / 2).toFixed(1)} ${side.toFixed(1)} ${side.toFixed(1)}`;
+      if (next !== box) setBox(next);
+    } catch {
+      /* getBBox throws while the svg is not rendered (a closed panel); keep the default crop. */
+    }
+  });
+  /* No dependency list on purpose: a dropdown is hidden when the page loads,
+     so the symbol can only be measured once it is open. Opening re-renders
+     the header, which re-measures; the comparison above stops the loop. */
+  if (!scene) return null;
+  return (
+    <span
+      aria-hidden="true"
+      className={cn(
+        "grid shrink-0 place-items-center rounded-lg border transition-[transform,border-color] duration-200 group-hover:scale-105 group-hover:border-gold/60",
+        small ? "h-8 w-8" : "h-10 w-10",
+        light ? "border-midnight/10 bg-white text-midnight" : "border-cream/10 bg-midnight-soft text-cream/80",
+      )}
+    >
+      <svg
+        viewBox={box}
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={2}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className={cn(
+          "[&_*]:[vector-effect:non-scaling-stroke] [&_*]:[stroke-width:1.5px] [&_[data-figure]]:hidden",
+          small ? "h-5 w-5" : "h-6 w-6",
+        )}
+      >
+        <g ref={ref}>{scene}</g>
+      </svg>
+    </span>
+  );
+}
+
+type NavLinkItem = { to: string; label: string; blurb: string };
+type NavItem =
+  | { label: string; to: string; menu?: undefined }
+  | { label: string; to?: undefined; menu: { heading?: string; links: NavLinkItem[] }[] };
 
 /**
- * The site header. Every page shares the wordmark and the three anchors; the
- * button is the page's one ask: the audit application almost everywhere,
- * "Register" on the workshop funnel.
+ * The main nav, grouped the way Harvey groups theirs: the product first, then
+ * what we do, who we've done it for, how we keep data safe, and the ways in.
+ * scripts/verify-corporate.mjs reads this array, so it must stay named NAV.
+ */
+const NAV = [
+  {
+    label: "Command Core",
+    menu: [
+      {
+        links: [
+          { to: "/", label: "The Command Core", blurb: "Your own AI, deployed and run for you." },
+          { to: "/private-ai", label: "Private AI, explained", blurb: "Why firms are moving AI in-house, and what owning costs." },
+        ],
+      },
+    ],
+  },
+  {
+    label: "Solutions",
+    menu: [
+      {
+        heading: "For teams and owners",
+        links: [
+          { to: "/ai-consulting-south-africa", label: "AI consulting", blurb: "Working systems for your firm. Not a slide deck." },
+          { to: "/corporate-ai-training", label: "Corporate AI training", blurb: "Every team producing its reports and documents faster." },
+          { to: "/ai-automation-south-africa", label: "AI automation", blurb: "Your repetitive work, built into AI workflows." },
+          { to: "/ai-training-south-africa", label: "AI training for owners", blurb: "AI on the work your business already does." },
+        ],
+      },
+      {
+        heading: "For one job",
+        links: [
+          { to: "/quote-engine", label: "Quote Engine", blurb: "Quotes drafted from your prices. You still approve." },
+          { to: "/company-brain", label: "Company Brain", blurb: "Your team asks your files when you are out." },
+          { to: "/new-hire-trainer", label: "New Hire Trainer", blurb: "One role, from your notes. You still sign off." },
+        ],
+      },
+      {
+        heading: "By industry",
+        links: [
+          { to: "/ai-for-law-firms", label: "Law firms", blurb: "Faster drafts. Your lawyers still sign off." },
+          { to: "/ai-for-financial-services", label: "Financial services", blurb: "Prepared work, with the adviser in charge." },
+          { to: "/ai-for-waste-management", label: "Waste management", blurb: "Trucks, compliance and contracts, organised." },
+          { to: "/ai-for-beauty-and-cosmetics", label: "Beauty and cosmetics", blurb: "Orders, bookings and brand content." },
+          { to: "/ai-for-events", label: "Event companies", blurb: "Posters, pages and promo. See Fumba's weekend." },
+        ],
+      },
+    ],
+  },
+  { label: "Customers", to: "/stories" },
+  { label: "Shop", to: "/shop" },
+  { label: "Security", to: "/data-and-security" },
+  {
+    label: "Resources",
+    menu: [
+      {
+        links: [
+          { to: "/resources", label: "Guides", blurb: "Articles for owners who want AI to do real work." },
+          { to: "/workshop", label: "The one-day workshop", blurb: "Build your first systems yourself, in one day." },
+          { to: "/webinar", label: "Free online class", blurb: "A first hour on giving AI your business context." },
+        ],
+      },
+      {
+        links: [
+          { to: "/guides/free-marketing-tools-before-you-buy", label: "Free tools before you buy", blurb: "Check these before you pay for another tool." },
+          { to: "/tools/admin-time-calculator", label: "Admin time calculator", blurb: "Put a rand figure on the hours admin takes." },
+          { to: "/quoting-uniforms-for-a-security-company", label: "Security uniform quotes", blurb: "Each site's kit, priced from the last list you approved." },
+          { to: "/senior-dispatcher-on-leave", label: "Senior person on leave", blurb: "The desk still moves when that one person is out." },
+          { to: "/about", label: "About GrowthCred", blurb: "Who we are, and why we build this way." },
+        ],
+      },
+    ],
+  },
+] as NavItem[];
+
+/**
+ * The site header. Every page shares the nav; the button is the page's one ask
+ * — "Register" for the workshop funnel by default, "Apply" on the homepage.
  *
- * Plain links only, with no state and no menu button, so it works the same
- * with JavaScript off. Phones show the wordmark and the button. Off the
- * homepage the anchors are real page loads (/#offer), because the router does
- * not scroll to hashes.
+ * Dropdowns: every panel is in the prerendered HTML (hidden until opened), so
+ * crawlers follow the links. They open on hover (pointer devices), click or
+ * keyboard, and close on Escape, an outside click, or a route change. No
+ * animation, so there is nothing to switch off under reduced motion.
  */
 export function Header({
   cta,
@@ -54,51 +180,211 @@ export function Header({
   /** "light" over the homepage's white hero and light bento pages; dark on dark funnels. */
   tone?: "dark" | "light";
 }) {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [openGroup, setOpenGroup] = useState<string | null>(null);
+  const headerRef = useRef<HTMLElement>(null);
   const { pathname } = useLocation();
   const light = tone === "light";
-  const resolvedCta = cta ?? (light ? { to: APPLY_HREF, label: APPLY_LABEL } : { to: "/checkout", label: "Register" });
+  const resolvedCta = cta ?? (light ? { to: "/call", label: "Call me" } : { to: "/checkout", label: "Register" });
   // /call is already the form: an action button there only pulls people away from it.
   const showCta = pathname !== "/call";
+
+  useEffect(() => {
+    setOpenGroup(null);
+    setMenuOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!openGroup) return;
+    const onDown = (e: MouseEvent) => {
+      if (!headerRef.current?.contains(e.target as Node)) setOpenGroup(null);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      document.getElementById(`nav-button-${openGroup}`)?.focus();
+      setOpenGroup(null);
+    };
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [openGroup]);
+
+  const hoverable = () => typeof window !== "undefined" && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const itemCls = (active: boolean) =>
+    cn(
+      "inline-flex h-16 items-center gap-1.5 whitespace-nowrap border-b-2 font-mono text-[12px] uppercase tracking-[0.16em] no-underline transition-colors",
+      active ? "border-gold text-gold" : cn("border-transparent", light ? "text-midnight/70 hover:text-gold" : "text-cream/65 hover:text-gold"),
+    );
+  const groupActive = (item: NavItem) => Boolean(item.menu?.some((col) => col.links.some((l) => l.to === pathname)));
 
   return (
     /* Solid, not backdrop-blur: a blurred sticky bar re-rasterises on every
        scroll frame, which the mobile rules in STATUS.md forbid. */
     <header
+      ref={headerRef}
       className={cn(
         "gc-header sticky top-0 z-50 border-b",
         light ? "border-midnight/10 bg-paper/95 text-midnight" : "border-cream/10 bg-midnight/95 text-cream",
       )}
     >
-      <div className="mx-auto flex h-16 w-[min(1120px,calc(100%-1.5rem))] items-center justify-between gap-2 sm:w-[min(1120px,calc(100%-2.5rem))] sm:gap-5">
+      <div className="mx-auto flex h-16 w-[min(1120px,calc(100%-2.5rem))] items-center justify-between gap-5">
         <Brand dark={!light} />
-        <nav className="hidden md:block" aria-label="Main">
-          <ul className="flex items-center gap-8">
-            {NAV.map((item) => (
-              <li key={item.id}>
-                <a
-                  href={pathname === "/" ? `#${item.id}` : `/#${item.id}`}
-                  className={cn(
-                    "inline-flex min-h-11 items-center whitespace-nowrap text-[15px] font-medium no-underline transition-colors hover:text-gold",
-                    light ? "text-midnight/80" : "text-cream/80",
-                  )}
+        <nav className="hidden h-16 lg:block" aria-label="Main">
+          <ul className="flex h-16 items-center gap-7">
+            {NAV.map((item) => {
+              if (!item.menu)
+                return (
+                  <li key={item.label}>
+                    <NavLink to={item.to} end={item.to === "/"} className={({ isActive }) => itemCls(isActive)}>
+                      {item.label}
+                    </NavLink>
+                  </li>
+                );
+              const open = openGroup === item.label;
+              const id = item.label.toLowerCase();
+              return (
+                <li
+                  key={item.label}
+                  onMouseEnter={() => hoverable() && setOpenGroup(item.label)}
+                  onMouseLeave={() => hoverable() && setOpenGroup(null)}
                 >
-                  {item.label}
-                </a>
-              </li>
-            ))}
+                  <button
+                    id={`nav-button-${item.label}`}
+                    type="button"
+                    aria-expanded={open}
+                    aria-controls={`nav-panel-${id}`}
+                    onClick={() => setOpenGroup(open ? null : item.label)}
+                    className={itemCls(open || groupActive(item))}
+                  >
+                    {item.label}
+                    <svg viewBox="0 0 12 12" aria-hidden="true" className={cn("h-3 w-3 transition-transform duration-200", open && "rotate-180")}>
+                      <path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </button>
+                  <div
+                    id={`nav-panel-${id}`}
+                    hidden={!open}
+                    className={cn(
+                      "gc-menu-in absolute inset-x-0 top-full border-b shadow-[0_30px_60px_-30px_rgba(26,26,36,0.35)]",
+                      light ? "border-midnight/10 bg-paper" : "border-cream/10 bg-midnight",
+                    )}
+                  >
+                    <div
+                      className={cn(
+                        "mx-auto grid w-[min(1120px,calc(100%-2.5rem))] gap-y-2 py-10",
+                        item.menu.length > 2 ? "grid-cols-3 gap-x-10" : "grid-cols-2 gap-x-16",
+                      )}
+                    >
+                      {item.menu.map((col, c) => (
+                        <div key={c}>
+                          {col.heading ? (
+                            <p className={cn("mb-3 font-mono text-[12px] uppercase tracking-[0.18em]", light ? "text-muted" : "text-cream/45")}>
+                              {col.heading}
+                            </p>
+                          ) : null}
+                          <ul className="space-y-1">
+                            {col.links.map((link, li) => (
+                              <li key={link.to} className="gc-menu-item" style={{ "--i": c * 4 + li } as CSSProperties}>
+                                <Link
+                                  to={link.to}
+                                  onClick={() => setOpenGroup(null)}
+                                  className={cn(
+                                    "group flex items-center gap-4 rounded-xl px-3 py-2.5 no-underline -mx-3 transition-colors duration-150",
+                                    light ? "hover:bg-midnight/[0.04]" : "hover:bg-cream/[0.05]",
+                                  )}
+                                >
+                                  <MenuScene path={link.to} light={light} />
+                                  <span className="min-w-0">
+                                    <span className={cn("block font-display text-lg font-bold tracking-[-0.02em] transition-colors group-hover:text-gold", light ? "text-midnight" : "text-cream")}>
+                                      {link.label}
+                                    </span>
+                                    <span className={cn("mt-1 block text-sm leading-relaxed", light ? "text-ink" : "text-cream/60")}>{link.blurb}</span>
+                                  </span>
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </li>
+              );
+            })}
           </ul>
         </nav>
-        {showCta && (
-          <PillLink
-            to={resolvedCta.to}
-            size="sm"
-            onClick={resolvedCta.to === APPLY_HREF ? () => trackApplyClick("header") : undefined}
-            className="whitespace-nowrap px-4 text-[13px] max-sm:[&>span]:hidden sm:px-5 sm:text-sm"
+        <div className="flex items-center gap-2">
+          <button
+            aria-expanded={menuOpen}
+            aria-controls="mobile-navigation"
+            onClick={() => setMenuOpen(!menuOpen)}
+            className={cn(
+              "min-h-11 px-2 font-mono text-[12px] uppercase tracking-[0.16em] lg:hidden",
+              light ? "text-midnight/80" : "text-cream/80",
+            )}
           >
-            {resolvedCta.label}
-          </PillLink>
-        )}
+            Menu
+          </button>
+          {showCta && (
+            <PillLink to={resolvedCta.to} size="sm" className="whitespace-nowrap">
+              {resolvedCta.label}
+            </PillLink>
+          )}
+        </div>
       </div>
+      {menuOpen && (
+        <nav
+          id="mobile-navigation"
+          aria-label="Mobile navigation"
+          className={cn(
+            "gc-menu-in max-h-[calc(100vh-4rem)] overflow-y-auto border-t px-5 pb-4 pt-2 lg:hidden",
+            light ? "border-midnight/10 bg-paper" : "border-cream/10 bg-midnight",
+          )}
+        >
+          {NAV.map((item) =>
+            item.menu ? (
+              <div key={item.label} className={cn("border-b py-2", light ? "border-midnight/10" : "border-cream/10")}>
+                <p className={cn("pt-2 font-mono text-[12px] uppercase tracking-[0.16em]", light ? "text-muted" : "text-cream/45")}>{item.label}</p>
+                {item.menu.flatMap((col) => col.links).map((link) => (
+                  <Link
+                    key={link.to}
+                    to={link.to}
+                    onClick={() => setMenuOpen(false)}
+                    className={cn("flex min-h-12 items-center gap-3 pl-1 text-base no-underline", light ? "text-midnight" : "text-cream")}
+                  >
+                    <MenuScene path={link.to} light={light} small />
+                    {link.label}
+                  </Link>
+                ))}
+              </div>
+            ) : (
+              <Link
+                key={item.label}
+                to={item.to}
+                onClick={() => setMenuOpen(false)}
+                className={cn(
+                  "flex min-h-14 items-center gap-3 border-b pl-1 font-mono text-[12px] uppercase tracking-[0.16em] no-underline",
+                  light ? "border-midnight/10 text-midnight" : "border-cream/10 text-cream",
+                )}
+              >
+                <MenuScene path={item.to} light={light} small />
+                {item.label}
+              </Link>
+            ),
+          )}
+          <Link
+            to="/contact"
+            onClick={() => setMenuOpen(false)}
+            className={cn("flex min-h-14 items-center gap-3 pl-1 font-mono text-[12px] uppercase tracking-[0.16em] no-underline", light ? "text-midnight" : "text-cream")}
+          >
+            <MenuScene path="/contact" light={light} small />
+            Contact
+          </Link>
+        </nav>
+      )}
     </header>
   );
 }
@@ -164,8 +450,6 @@ const FOOTER: { title: string; links: [string, string][] }[] = [
       ["/quoting-uniforms-for-a-security-company", "Security uniform quotes"],
       ["/senior-dispatcher-on-leave", "Senior person on leave"],
       ["/playbook", "Free resources"],
-      ["/toolkit", "Free AI toolkit"],
-      ["/ai-implementation-guide", "AI implementation guide"],
       ["/guides/free-marketing-tools-before-you-buy", "Free marketing tools"],
       ["/tools/admin-time-calculator", "Admin time calculator"],
       ["/tools/quotation-template-south-africa", "Quotation template (SA)"],
@@ -189,6 +473,8 @@ const SOCIAL: { name: Brand; href: string; label: string }[] = [
 
 /** Shared floating WhatsApp button so bare pages (like /toolkit) match the rest of the site. */
 export function WhatsAppFloat() {
+  const { pathname } = useLocation();
+  if (pathname === "/call" || pathname === "/") return null;
   return (
     <a
       href={whatsappUrl("Hi GrowthCred, I found you through your website and have a question.")}
@@ -281,8 +567,8 @@ export function Layout({
 }) {
   return (
     <>
-      <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-white focus:p-4">Skip to content</a>
       {!bare && <Header tone={tone} cta={cta} />}
+      <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-white focus:p-4">Skip to content</a>
       <main id="main-content">{children}</main>
       {!bare && <Footer />}
     </>

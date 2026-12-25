@@ -1,9 +1,12 @@
+import { trackApplyClick } from "../../lib/applyFunnel";
 import type { CSSProperties } from "react";
+import { Link } from "react-router-dom";
 import { ClientLogos } from "../ClientLogos";
+import { PillLink } from "../ui";
 import { ON_GOLD_BUTTON, StickerFrame } from "../bento";
 import { ScrollNumber } from "../MotionCraft";
-import { HERO, HERO_BENTO, LOGOS_LABEL } from "../../lib/home";
-import { ApplyButton } from "./HomeChrome";
+import { APPLY_HREF, HERO, HERO_BENTO, LOGOS_LABEL } from "../../lib/home";
+import { HomeStickScene } from "../HomeStickScenes";
 
 /**
  * The homepage's first screen as a bento (22 Nov 2026, Phila's reference).
@@ -52,39 +55,41 @@ export function BentoHero() {
 
   return (
     <section id="hero" data-tone="light" className="relative isolate overflow-hidden bg-paper text-midnight">
-      <div className="mx-auto w-[min(1240px,calc(100%-1.5rem))] pb-12 pt-3 md:pb-16 md:pt-6">
+      <div className="mx-auto w-[min(1240px,calc(100%-1.5rem))] pb-12 pt-5 md:pb-16 md:pt-8">
         <div className="grid gap-4 lg:grid-cols-12">
           {/* ---- The headline card: on top, ringed in paper. ---- */}
           <div
-            className="gc-hero-settle relative z-10 rounded-[2rem] bg-gold-soft px-6 py-7 sm:px-10 sm:py-10 lg:col-span-7 lg:col-start-1 lg:row-start-1 lg:px-12 lg:py-10 lg:shadow-[0_0_0_1rem_var(--color-paper)]"
+            className="gc-hero-settle relative z-10 rounded-[2rem] bg-gold-soft px-6 py-9 sm:px-10 sm:py-12 lg:col-span-7 lg:col-start-1 lg:row-start-1 lg:px-12 lg:py-14 lg:shadow-[0_0_0_1rem_var(--color-paper)]"
             style={{ "--i": 0 } as CSSProperties}
           >
-            <p className="max-w-[46ch] text-[15px] font-medium leading-snug text-midnight md:text-base">{HERO.buyer}</p>
-            <h1 className="mt-4 max-w-[15ch] text-[length:clamp(2.1rem,4.3vw,3.9rem)] leading-[1.2] tracking-[-0.045em] text-midnight md:mt-5">
+            <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-white/75 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-midnight">
+              <span aria-hidden="true" className="h-2 w-2 rounded-full bg-midnight" />
+              {HERO.audience}
+            </p>
+            <h1 className="max-w-[19ch] text-[length:clamp(2rem,3.7vw,3.5rem)] leading-[1.16] tracking-[-0.045em] text-midnight">
               {HERO.headlineLead}{" "}
               <span className="gc-pill-reveal rounded-[0.5rem] bg-white px-[0.18em] py-[0.02em] [-webkit-box-decoration-break:clone] [box-decoration-break:clone]">
                 {HERO.headlineMark}
-              </span>
+              </span>{" "}
+              {HERO.headlineTail}
             </h1>
-            <p className="mt-4 max-w-[50ch] text-base leading-relaxed text-midnight/85 md:mt-6 md:text-lg">{HERO.sub}</p>
-            <ul className="mt-4 grid gap-1.5 md:mt-5 md:gap-2">
-              {HERO.withouts.map((line) => (
-                <li key={line} className="flex items-center gap-2.5 font-semibold text-midnight">
-                  <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M5 12.5l4.5 4.5L19 7.5" />
-                  </svg>
-                  {line}
-                </li>
-              ))}
-            </ul>
-            <div className="mt-6 md:mt-7">
-              <ApplyButton placement="hero" className={`w-full sm:w-auto ${ON_GOLD_BUTTON}`}>
+            <p className="mt-7 max-w-[48ch] text-base leading-relaxed text-midnight/80 md:text-lg">{HERO.sub}</p>
+            <div id="home-callback" className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:gap-8">
+              <PillLink
+                to={APPLY_HREF} onClick={() => trackApplyClick("hero")}
+                className={`w-full sm:w-auto ${ON_GOLD_BUTTON}`}
+              >
                 {HERO.cta}
-              </ApplyButton>
+              </PillLink>
+              <Link
+                to={HERO.secondary.to}
+                className="inline-flex min-h-11 items-center gap-2 self-start border-b-2 border-midnight font-semibold text-midnight no-underline hover:border-white sm:self-auto"
+              >
+                {HERO.secondary.label} <span aria-hidden="true">&rarr;</span>
+              </Link>
             </div>
+            <p className="mt-3.5 text-[15px] leading-snug text-midnight">{HERO.proof}</p>
 
-            {/* The ring's own rounded corner lets a sliver of photo through here; this fills it. */}
-            <span aria-hidden="true" className="absolute left-full top-0 hidden h-12 w-4 bg-paper lg:block" />
             {/* Fillets: round the photo's two outer corners at the ring (desktop only). */}
             <span aria-hidden="true" className="absolute top-0 hidden lg:block" style={filletStyle({ left: `calc(100% + ${GAP})` })} />
             <span
@@ -132,7 +137,16 @@ export function BentoHero() {
 
             <StickerFrame i={5} className="bottom-[10%] right-[5%] rotate-[-6deg] lg:bottom-[25%] lg:left-[36%] lg:right-auto">
               <span data-parallax="-14" className="block max-w-[11rem] rounded-2xl bg-white px-4 py-3 font-display text-sm font-extrabold leading-snug tracking-[-0.02em] text-midnight shadow-[0_18px_40px_-18px_rgba(26,26,36,0.6)] sm:max-w-none lg:px-6 lg:py-4 lg:text-xl">
-                {s.signOff}
+                {s.data}
+              </span>
+            </StickerFrame>
+
+            <StickerFrame i={6} className="bottom-[4%] right-[6%] hidden rotate-[14deg] lg:block">
+              <span data-parallax="24" className="relative grid h-36 w-40 place-items-center">
+                <svg viewBox="0 0 100 90" className="absolute inset-0 h-full w-full" aria-hidden="true">
+                  <path d="M50 10 L90 80 L10 80 Z" fill="var(--color-gold-soft)" stroke="var(--color-gold-soft)" strokeWidth="16" strokeLinejoin="round" />
+                </svg>
+                <span className="relative mt-8 font-display text-2xl font-extrabold tracking-[-0.03em] text-midnight">{s.owned}</span>
               </span>
             </StickerFrame>
           </div>
@@ -169,6 +183,10 @@ export function BentoHero() {
             </p>
           </div>
         </div>
+      </div>
+
+      <div className="mx-auto w-[min(1240px,calc(100%-1.5rem))] pb-10 md:pb-12">
+        <HomeStickScene name="homeHats" size="hero" className="mx-auto max-w-xl shadow-[0_30px_70px_-40px_rgba(26,26,36,0.35)]" />
       </div>
 
       {/* The logo strip, as before. */}
