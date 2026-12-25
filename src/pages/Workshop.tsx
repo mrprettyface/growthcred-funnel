@@ -38,7 +38,7 @@ export default function WorkshopPage() {
 
         <div className="mx-auto mt-8 flex max-w-[420px] flex-col gap-3 rounded-2xl border border-midnight/15 p-4">
           <ButtonLink to="/checkout" className="w-full">
-            Get my time back <span aria-hidden="true">&#8599;</span>
+            Book the workshop · R990 <span aria-hidden="true">&#8599;</span>
           </ButtonLink>
           <ButtonLink to="/webinar" variant="outline" className="w-full">
             Sit in on the free class first
@@ -250,7 +250,7 @@ export default function WorkshopPage() {
         </div>
         <div className="mt-8">
           <ButtonLink to="/checkout">
-            Get my time back <span aria-hidden="true">&#8599;</span>
+            Book the workshop · R990 <span aria-hidden="true">&#8599;</span>
           </ButtonLink>
         </div>
       </Section>
@@ -391,7 +391,7 @@ export default function WorkshopPage() {
         </p>
         <div className="mt-8">
           <ButtonLink to="/checkout">
-            Get my time back <span aria-hidden="true">&#8599;</span>
+            Book the workshop · R990 <span aria-hidden="true">&#8599;</span>
           </ButtonLink>
         </div>
       </Section>
@@ -402,7 +402,7 @@ export default function WorkshopPage() {
       {/* Sticky CTA, mobile-first conversion aid */}
       <div className="sticky bottom-0 z-40 border-t border-midnight/10 bg-paper/95 p-3 md:hidden">
         <ButtonLink to="/checkout" className="w-full">
-          Get my time back <span aria-hidden="true">&#8599;</span>
+          Book the workshop · R990 <span aria-hidden="true">&#8599;</span>
         </ButtonLink>
       </div>
     </>

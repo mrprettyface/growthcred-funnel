@@ -25,6 +25,6 @@ export const GUIDE_FAQ: { q: string; a: string }[] = [
   },
   {
     q: "What if I want GrowthCred to implement this for my firm or train my staff?",
-    a: "Book a scoping call if you want us to audit your bottlenecks and deploy your own private AI, or book live corporate AI training in Johannesburg or online for your team.",
+    a: "Request a call if you want us to audit your bottlenecks and deploy your own private AI, or book live corporate AI training in Johannesburg or online for your team.",
   },
 ];

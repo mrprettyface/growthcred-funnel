@@ -35,7 +35,7 @@ export const TRAINING_PAGES: SearchPage[] = [
       why: WHY,
       minutes: 4,
       mentions: [
-        { text: "Want to see if live corporate training fits your team? Ask for a quote after a short call. There is no public team price. We look at your real tasks, your confidentiality rule and who signs off. You commit only when the fit is clear.", phrase: "Ask for a quote", href: "/call" },
+        { text: "Want to see if live corporate training fits your team? Request a team proposal. There is no public team price. We look at your real tasks, your confidentiality rule and who signs off. You commit only when the fit is clear.", phrase: "Request a team proposal", href: "/corporate-ai-training#enquire" },
         { text: "If you are the owner, and you want one live day online, that is the R990 founding rate. Confirm the date, VAT and any tool costs before you pay.", phrase: "R990 founding rate", href: "/workshop" },
       ],
     },
@@ -132,8 +132,8 @@ export const TRAINING_PAGES: SearchPage[] = [
     ],
     close: {
       line: "The licence is already on the desk. The habit is not.",
-      ask: "Want your team to practise on real documents in Johannesburg or online? Ask for a quote.",
-      cta: { to: "/call", label: "Ask for a quote" },
+      ask: "Want your team to practise on real documents in Johannesburg or online? Request a team proposal.",
+      cta: { to: "/corporate-ai-training#enquire", label: "Request a team proposal" },
     },
     related: ["/corporate-ai-training", "/guides/ai-training-cost-south-africa", "/ai-training-south-africa", "/workshop", "/guides/popia-safe-ai-policy-staff-training-checklist", "/data-and-security", "/contact"],
   },
@@ -157,7 +157,7 @@ export const TRAINING_PAGES: SearchPage[] = [
       why: WHY,
       minutes: 4,
       mentions: [
-        { text: "Want the team to practise stripping examples and checking drafts together? Ask for a quote for a live session in Johannesburg or online. We use your real tasks and the confidentiality rule you already have. You do not get a canned template you still have to adapt.", phrase: "Ask for a quote", href: "/call" },
+        { text: "Want the team to practise stripping examples and checking drafts together? Request a team proposal for a live session in Johannesburg or online. We use your real tasks and the confidentiality rule you already have. You do not get a canned template you still have to adapt.", phrase: "Request a team proposal", href: "/corporate-ai-training#enquire" },
         { text: "This page is practical guidance, not legal advice. You can start the working checklist before a formal sign-off. Your Information Officer and your lawyer should still review your facts before you roll it out.", phrase: "Information Officer", href: "/data-and-security" },
       ],
     },
@@ -262,13 +262,13 @@ export const TRAINING_PAGES: SearchPage[] = [
       { q: "Does this page give a downloadable POPIA policy or a legal compliance guarantee?", a: "No. This page is not legal advice. It does not publish a downloadable policy. Training does not make a workflow POPIA-compliant. Your Information Officer and your lawyer must review your facts." },
     ],
     ctas: [
-      { to: "/call", label: "Ask for a quote" },
+      { to: "/corporate-ai-training#enquire", label: "Request a team proposal" },
       { to: "/guides/private-ai-popia", label: "Read the POPIA guide" },
     ],
     close: {
       line: "A client file is not a test prompt.",
-      ask: "Want your team to practise the rule on real tasks in Johannesburg or online? Ask for a quote.",
-      cta: { to: "/call", label: "Ask for a quote" },
+      ask: "Want your team to practise the rule on real tasks in Johannesburg or online? Request a team proposal.",
+      cta: { to: "/corporate-ai-training#enquire", label: "Request a team proposal" },
     },
     related: ["/tools/popia-ai-policy-template", "/corporate-ai-training", "/data-and-security", "/guides/private-ai-popia", "/guides/what-to-expect-corporate-ai-training-south-africa", "/contact"],
   },
@@ -301,7 +301,7 @@ export const TRAINING_PAGES: SearchPage[] = [
       why: WHY,
       minutes: 4,
       mentions: [
-        { text: "Want the team to build one shared habit, rather than watch separate videos? Ask for a quote after a short call. We plan around the group size and the desk cover, so you do not have to empty the office.", phrase: "Ask for a quote", href: "/call" },
+        { text: "Want the team to build one shared habit, rather than watch separate videos? Request a team proposal. We plan around the group size and the desk cover, so you do not have to empty the office.", phrase: "Request a team proposal", href: "/corporate-ai-training#enquire" },
         { text: "If you only want one live day for yourself, take the online workshop at the R990 founding rate. You do not have to buy a library of recorded videos you will not finish.", phrase: "R990 founding rate", href: "/workshop" },
       ],
     },
@@ -381,8 +381,8 @@ export const TRAINING_PAGES: SearchPage[] = [
     ],
     close: {
       line: "A video can sit unfinished. A live day cannot.",
-      ask: "Want the team practising together in one live session? Ask for a quote.",
-      cta: { to: "/call", label: "Ask for a quote" },
+      ask: "Want the team practising together in one live session? Request a team proposal.",
+      cta: { to: "/corporate-ai-training#enquire", label: "Request a team proposal" },
     },
     related: ["/corporate-ai-training", "/guides/ai-training-cost-south-africa", "/ai-training-south-africa", "/workshop", "/guides/ai-training-vs-automation", "/contact"],
   },
@@ -405,7 +405,7 @@ export const TRAINING_PAGES: SearchPage[] = [
       why: WHY,
       minutes: 5,
       mentions: [
-        { text: "Want to test live practice with one team, without leaving the desks empty? Ask for a short call. We map the headcount, the roles and the rotation first. You move ahead only with a plan that fits the day.", phrase: "Ask for a short call", href: "/call" },
+        { text: "Want to test live practice with one team, without leaving the desks empty? Request a team proposal. We map the headcount, the roles and the rotation first. You move ahead only with a plan that fits the day.", phrase: "Request a team proposal", href: "/corporate-ai-training#enquire" },
         { text: "You do not need to hand over sensitive member files to scope the session. We work inside the confidentiality limits you already have, and on stripped examples. The one-day online workshop at the R990 founding rate is for an owner, not for this team.", phrase: "R990 founding rate", href: "/workshop" },
       ],
     },
@@ -480,13 +480,13 @@ export const TRAINING_PAGES: SearchPage[] = [
       { q: "How is training priced for a council, a statutory body or an institute?", a: "There is no public team price. We quote per person after a short call on headcount, roles, cover and format. The R990 one-day online workshop is for an owner, not for this team session. GrowthCred (Pty) Ltd is not Growth Credit Ltd. We do not lend money." },
     ],
     ctas: [
-      { to: "/call", label: "Ask for a quote" },
+      { to: "/corporate-ai-training#enquire", label: "Request a team proposal" },
       { to: "/contact", label: "Contact us" },
     ],
     close: {
       line: "The notice still needs a person behind it.",
-      ask: "Want a short call about one team in Johannesburg or online? Ask for a quote.",
-      cta: { to: "/call", label: "Ask for a quote" },
+      ask: "Want a short call about one team in Johannesburg or online? Request a team proposal.",
+      cta: { to: "/corporate-ai-training#enquire", label: "Request a team proposal" },
     },
     related: ["/corporate-ai-training", "/guides/popia-safe-ai-policy-staff-training-checklist", "/guides/what-to-expect-corporate-ai-training-south-africa", "/ai-for-law-firms", "/ai-for-financial-services", "/data-and-security", "/contact"],
   },

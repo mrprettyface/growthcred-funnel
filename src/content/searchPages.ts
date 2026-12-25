@@ -176,7 +176,7 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
     guide: { after: 1, line: "Want the templates before you pick a session? Get the free AI Implementation Guide." },
     close: {
       line: "Stop watching generic prompt videos. Train on your real work.",
-      ask: "Join the R990 one-day owner workshop, or book a scoping call for your team.",
+      ask: "Join the R990 one-day owner workshop, or request a call for your team.",
       cta: { to: "/workshop", label: "See the R990 owner workshop" },
     },
     faq: [
@@ -205,7 +205,7 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
     intro: "Every week the same work lands back on your desk. Bulk quotes. Proposals. Lead follow-ups. Staff questions only you know how to answer. We map that work and build AI workflows around your rules so your business stops queueing at your door.",
     heroCtas: true,
     ctas: [
-      { to: "/call", label: "Book a scoping call" },
+      { to: "/call", label: "Request a call" },
       { to: "/tools/admin-time-calculator", label: "Calculate your admin cost" },
     ],
     sections: [
@@ -252,19 +252,19 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
       ] },
       { title: "Choose between staff training and done-for-you implementation", mark: "diy", paragraphs: [
         "Want to understand the method and build your first workflow yourself? Join the one-day owner workshop, or see what AI training costs in South Africa.",
-        "Need your whole team trained on their weekly reports? Book corporate AI training. Need the workflow built, tested, and handed over? Book a scoping call with us.",
+        "Need your whole team trained on their weekly reports? Book corporate AI training. Need the workflow built, tested, and handed over? Request a call with us.",
       ], links: [
         { index: 0, phrase: "one-day owner workshop", href: "/workshop" },
         { index: 0, phrase: "what AI training costs in South Africa", href: "/guides/ai-training-cost-south-africa" },
         { index: 1, phrase: "corporate AI training", href: "/corporate-ai-training" },
-        { index: 1, phrase: "Book a scoping call", href: "/call" },
+        { index: 1, phrase: "Request a call", href: "/call" },
       ] },
     ],
     guide: { after: 1, line: "Want to see how we map a bottleneck before building? Get the free AI Implementation Guide." },
     close: {
       line: "Stop doing the same repeat admin every week.",
-      ask: "Pick one workflow that still waits on you and book a scoping call.",
-      cta: { to: "/call", label: "Book a scoping call" },
+      ask: "Pick one workflow that still waits on you and request a call.",
+      cta: { to: "/call", label: "Request a call" },
     },
     faq: [
       { q: "What does AI automation cost in South Africa?", a: "There is no single flat price. Your quote depends on the workflow, your data readiness, the systems involved, exception rules, and support. We quote after scoping your brief. The R990 workshop is owner training, not a custom build." },
@@ -340,7 +340,7 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
         { index: 2, phrase: "Operator's Brain", href: "/guides/business-brain" },
       ]},
       { title: "How an AI consulting engagement starts", paragraphs: [
-        "Book a scoping call. You leave your details and tell us what still waits on your desk. The call is a practical working conversation, not a pitch.",
+        "Request a call. You leave your details and tell us what still waits on your desk. The call is a practical working conversation, not a pitch.",
         "On the call we check fit, scope, governance rules, and cost. Engagements are limited, and if a smaller step makes more sense first, we tell you straight.",
         "When we move ahead, the audit comes first and deploy follows. Your first working result is due within 14 days.",
         "Velocity takes one day. Integration runs 90 days. You pick the stage that matches your headcount and complexity.",
@@ -358,16 +358,16 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
       { q: "Who is your South African AI consulting built for?", a: "Owner-led firms turning over roughly R5M to above R200M where key quotes, approvals, and questions still wait on the founder. If you only want a slide deck, we are the wrong fit." },
       { q: "Do you only advise, or do you build and govern the systems too?", a: "We build. We audit where your hours go, set POPIA-aware access and human review rules, deploy private AI around your documents, and train your team to run it." },
       { q: "What if I don't get the time back?", a: "If the Command Core doesn't give you back at least 20% of your week, the engagement is on us." },
-      { q: "How do I start?", a: "Book a scoping call. We review your bottleneck, confirm whether our method fits your firm, and agree scope and cost before any work begins." },
+      { q: "How do I start?", a: "Request a call. We review your bottleneck, confirm whether our method fits your firm, and agree scope and cost before any work begins." },
     ],
     guide: { after: 0, line: "If this sounds like your week, get the AI Implementation Guide." },
     close: {
       line: "Next week, the same work is waiting on you.",
-      ask: "Want us to take it off your desk? Book a scoping call.",
-      cta: { to: "/call", label: "Book a scoping call" },
+      ask: "Want us to take it off your desk? Request a call.",
+      cta: { to: "/call", label: "Request a call" },
     },
     ctas: [
-      { to: "/call", label: "Book a scoping call" },
+      { to: "/call", label: "Request a call" },
       { to: "/workshop", label: "Build it in the workshop" },
     ],
     related: ["/ai-automation-south-africa", "/private-ai", "/corporate-ai-training", "/ai-training-south-africa", "/data-and-security", "/tools/admin-time-calculator", "/guides/ai-training-cost-south-africa", "/guides/how-we-work-first-30-days", "/call"],
@@ -538,8 +538,8 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
     ],
     close: {
       line: "A vague quote is how you pay twice.",
-      ask: "Want to compare the options, or get a clear scope for your team? Book a scoping call.",
-      cta: { to: "/call", label: "Book a scoping call" },
+      ask: "Want to compare the options, or get a clear scope for your team? Request a call.",
+      cta: { to: "/call", label: "Request a call" },
     },
     related: ["/corporate-ai-training", "/workshop", "/ai-training-south-africa", "/ai-consulting-south-africa", "/tools/ai-seat-cost-calculator", "/guides/live-vs-recorded-ai-training-for-teams", "/guides/what-to-expect-corporate-ai-training-south-africa", "/contact"],
   },
@@ -548,7 +548,7 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
     title: "Give AI Your Business Context: A Practical Brain Guide",
     description: "Build a clear business context document for AI: services, customers, voice, approved facts and review rules. Includes a practical starting template.",
     heading: "Give AI context about your business.",
-    answer: "A Business Brain is one structured reference document that tells AI what your company sells, who you serve, how you price, how you sound, and what must never be guessed. Write confirmed facts once, keep client secrets out of it, and still have a person check outputs.",
+    answer: "A Business Brain is a reference document for AI. It explains what you sell, who you serve and how you price your work. Include your tone and what AI must never guess. Write confirmed facts once, keep client secrets out of it, and still have a person check outputs.",
     heroPhoto: {
       src: "/images/stories/operators-intensive-session.jpg",
       webp: "/images/stories/operators-intensive-session.webp",
@@ -643,15 +643,15 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
         "Does the proposed next step match the conversation?",
       ] },
       { title: "Measure turnaround without fooling yourself", paragraphs: ["Record the full baseline first. Finding inputs. Drafting. Fixing. Review. Sending. Then test the new workflow on a few similar proposals, including one with messy notes. A draft that shows up fast but needs a forensic review hasn't fixed anything.", "Track the elapsed time, your hands-on time, the fixing time and how many missing-input questions came up. Keep expected gains apart from measured ones. Faster proposals make you more responsive. They don't guarantee the prospect buys.", "What does a measured result look like? TaiAscend reported that a document process that took three days now takes two hours. That's their process, measured by them. Yours will land somewhere else. That's exactly why you measure."] },
-      { title: "Build it yourself or have it implemented", mark: "diy", paragraphs: ["Want to build it yourself? Take the one-day workshop. You'll create your business brief, map your proposal inputs and practise the first source-bound draft. Bring a made-up or properly redacted example and your approved commercial rules.", "Would you rather we build it? Apply for implementation. That fits when proposals pass through several people or tools, pricing needs controlled sources, or you need intake, document generation and approval steps. We scope it, test it and hand it over. Every proposal you send is still yours."] },
+      { title: "Build it yourself or have it implemented", mark: "diy", paragraphs: ["Want to build it yourself? Take the one-day workshop. You'll create your business brief, map your proposal inputs and practise the first source-bound draft. Bring a made-up or properly redacted example and your approved commercial rules.", "Would you rather we build it? Request a call. That fits when proposals pass through several people or tools, pricing needs controlled sources, or you need intake, document generation and approval steps. We scope it, test it and hand it over. Every proposal you send is still yours."] },
     ],
     faq: [
       { q: "Can AI write the whole proposal for me?", a: "It can prepare a first draft from approved inputs. But a person still confirms the client facts, scope, figures, terms, exclusions and commitments before you send it." },
       { q: "What should go into the business brief?", a: "Your positioning, services, tone, approved proof and who owns each fact. Keep client-specific notes and anything confidential in a separate discovery record." },
       { q: "How do I know whether the workflow is faster?", a: "Measure the whole task before and after: finding inputs, drafting, fixing, review and sending. Test a few similar proposals. Count the missing-input cases as well as the minutes." },
-      { q: "Should I attend the workshop or apply for implementation?", a: "Take the workshop to build and understand your first proposal workflow yourself. Apply for implementation if the process crosses people or systems and needs controlled inputs, approvals, testing and handover." },
+      { q: "Should I attend the workshop or request a call?", a: "Take the workshop to build and understand your first proposal workflow yourself. Request a call if the process crosses people or systems and needs controlled inputs, approvals, testing and handover." },
     ],
-    ctas: [{ to: "/call", label: "Apply for implementation" }, { to: "/workshop", label: "Build it in the workshop" }],
+    ctas: [{ to: "/call", label: "Request a call" }, { to: "/workshop", label: "Build it in the workshop" }],
     related: ["/ai-proposal-automation", "/guides/business-brain", "/guides/ai-proposals-and-follow-ups", "/guides/choose-ai-tools-small-business", "/workshop", "/call"],
   },
   {
@@ -673,7 +673,7 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
         "Exit: can we export our data and continue operating if the price, product or integration changes?",
       ] },
       { title: "Run a ten-example pilot", paragraphs: ["Pick ten real examples from your own work. Ordinary ones, messy ones and at least one awkward exception. Record how you handle them now. Then set up the smallest workflow that could work. Measure your setup, running, fixing and review time.", "It passes only if your total effort or delay goes down without losing quality or control. Fast output that creates rework, hides failures or depends on one enthusiast isn't a win. Be honest with yourself here.", "And before you start, do five things. Name the owner and the reviewer. Define a good output and what the tool must never do. Log every exception and what the system did with it. Write down how to pause it and go back to the manual way. Then decide on the evidence. Keep it, change it or remove it."] },
-      { title: "Build it yourself or have it implemented", mark: "diy", paragraphs: ["Want to map your bottleneck and build the first controlled workflow yourself? Take the workshop. You'll learn how to judge the output too. And please don't subscribe to a stack of tools before you know what the task needs.", "Apply for implementation when the workflow crosses accounts, permissions or systems. Or when monitoring and exception handling need proper design. We check compatibility before we promise an integration. Third-party costs get scoped separately."] },
+      { title: "Build it yourself or have it implemented", mark: "diy", paragraphs: ["Want to map your bottleneck and build the first controlled workflow yourself? Take the workshop. You'll learn how to judge the output too. And please don't subscribe to a stack of tools before you know what the task needs.", "Request a call when the workflow crosses accounts, permissions or systems. Or when monitoring and exception handling need proper design. We check compatibility before we promise an integration. Third-party costs get scoped separately."] },
     ],
     faq: [
       { q: "Which AI tool is best for a small business?", a: "There's no universal best tool. The right one is the smallest kind of tool that improves your most valuable repeated task, and passes a pilot on your real workflow." },
@@ -681,7 +681,7 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
       { q: "How many examples should I test?", a: "Ten is a practical start. Include your ordinary cases, messy inputs and awkward exceptions. It's a pilot design, not a statistical guarantee." },
       { q: "When do I need implementation help?", a: "When your workflow crosses systems, needs permissions, sends external messages or needs monitoring and exception handling. A simple drafting task you review yourself may suit the workshop." },
     ],
-    ctas: [{ to: "/call", label: "Apply for implementation" }, { to: "/workshop", label: "Build it in the workshop" }],
+    ctas: [{ to: "/call", label: "Request a call" }, { to: "/workshop", label: "Build it in the workshop" }],
     sources: [
       { label: "n8n documentation: workflows, integrations and deployment choices", href: "https://docs.n8n.io/" },
       { label: "n8n documentation: security audit and configuration risks", href: "https://docs.n8n.io/hosting/securing/security-audit/" },
@@ -709,7 +709,7 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
         "Resilience: how do we detect failure, pause safely and recover without duplicates?",
         "Ownership: who maintains our sources, permissions, vendor terms and test cases?",
       ] },
-      { title: "Build it yourself or have it implemented", mark: "diy", paragraphs: ["Take the workshop if you want to map one local workflow, practise on safe examples and leave with a method your team understands. The workshop doesn't certify legal or POPIA compliance. Nothing I sell does.", "Apply for implementation when the workflow crosses tools or customer channels, uses approved business data, or needs permissions, monitoring and a tested fallback. Bring your legal, regulatory and internal requirements to scoping. I don't replace your professional advisers."] },
+      { title: "Build it yourself or have it implemented", mark: "diy", paragraphs: ["Take the workshop if you want to map one local workflow, practise on safe examples and leave with a method your team understands. The workshop doesn't certify legal or POPIA compliance. Nothing I sell does.", "Request a call when the workflow crosses tools or customer channels, uses approved business data, or needs permissions, monitoring and a tested fallback. Bring your legal, regulatory and internal requirements to scoping. I don't replace your professional advisers."] },
     ],
     faq: [
       { q: "Does a paid AI plan make a workflow POPIA compliant?", a: "No. Review the purpose, necessity, safeguards, operators, contracts, retention, access and cross-border processing for the actual workflow. And get proper professional advice on your obligations." },
@@ -717,7 +717,7 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
       { q: "Is loadshedding still the main AI challenge?", a: "Eskom reported 476 consecutive days without loadshedding by 4 September 2026. You still need resilience for local outages, signal, provider downtime and broken integrations. But national loadshedding isn't your defining barrier right now." },
       { q: "Do we need an AI engineer?", a: "Not for every task. Start with your process owner and one bounded workflow. Bring in implementation help when your data crosses systems, permissions matter, failures are costly or it needs ongoing monitoring." },
     ],
-    ctas: [{ to: "/call", label: "Apply for implementation" }, { to: "/workshop", label: "Build it in the workshop" }],
+    ctas: [{ to: "/call", label: "Request a call" }, { to: "/workshop", label: "Build it in the workshop" }],
     sources: [
       { label: "Information Regulator: POPIA security safeguards and operator responsibilities", href: "https://inforegulator.org.za/wp-content/uploads/2025/05/POPIA-document-gazz.pdf" },
       { label: "Statistics South Africa: General Household Survey 2025", href: "https://www.statssa.gov.za/publications/P0318/MEDIA%20RELEASE%20-%20%20GHS%202025%20.pdf" },
@@ -949,7 +949,7 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
       { title: "A better way to look at it", paragraphs: ["Don't ask whether AI can do finance. Ask which part of one of your repeated workflows can be prepared safely before professional judgement starts. The useful unit isn't a prompt. It's a controlled handoff. Approved inputs. A defined output. A named reviewer. A route for exceptions.", "That keeps the judgement with your accountants, finance leaders and licensed advisers. The system does the preparation and the consistency. The professional checks the figures, the interpretation, the suitability and the message."] },
       { title: "Start with one controlled workflow", paragraphs: ["Pick a task that happens often, has clear source material and already ends with a person reviewing it. Record how long the whole task takes today, corrections included. Pilot it on representative redacted examples. Then compare elapsed time, review time, missing-input cases and errors before you expand.", "Where would I start with you? Management-pack commentary drafted from your approved figures, with every variance linked back to its source. Accounting-firm proposal preparation and engagement letters drafted from your approved fee schedule. Or meeting notes turned into a summary and action register for a professional to approve.", "Onboarding or review checklists that flag missing information instead of filling the gap. And your recurring client or management updates, drafted from approved facts, with a person approving what gets sent."], links: [{ index: 1, phrase: "proposal preparation", href: "/ai-proposal-automation" }] },
       { title: "Where the boundary belongs", paragraphs: ["GrowthCred does not replace an accountant, a finance officer, a compliance function or a licensed financial adviser. We don't position a general AI model as the maker of credit decisions, investment recommendations, financial statements, filings or anything that affects a customer.", "Before we build, your firm decides which information may be used. Who may see it. What must be kept. What the system must never do. Who signs off. And installing a tool doesn't make a workflow compliant with POPIA or financial-sector rules. Nobody can sell you that."], links: [{ index: 1, phrase: "POPIA", href: "/guides/private-ai-popia" }] },
-      { title: "Workshop or implementation?", mark: "diy", paragraphs: ["Take the one-day workshop if your team needs a shared method and wants to build the first controlled workflow themselves. Bring a made-up or redacted example. You leave with a mapped task, an approved context pack, a review checklist and a way to measure the pilot. Not just a list of prompts.", "Apply for implementation when the workflow crosses tools, needs permissions or repeatable input handling, or has to be handed over across a team. We scope one workflow. We define the acceptance tests. We build and test it with your reviewers. Then we agree ownership and support before wider use."] },
+      { title: "Workshop or implementation?", mark: "diy", paragraphs: ["Take the one-day workshop if your team needs a shared method and wants to build the first controlled workflow themselves. Bring a made-up or redacted example. You leave with a mapped task, an approved context pack, a review checklist and a way to measure the pilot. Not just a list of prompts.", "Request a call when the workflow crosses tools, needs permissions or repeatable input handling, or has to be handed over across a team. We scope one workflow. We define the acceptance tests. We build and test it with your reviewers. Then we agree ownership and support before wider use."] },
       { title: "Who has the strongest fit", paragraphs: ["The clearest fit? An accounting, bookkeeping, outsourced-finance, fractional-CFO, advisory or brokerage team of roughly 3 to 50 people. Recurring document work. A professional reviewer you can name. Internal finance teams in owner-led businesses fit for the same reason.", "A bargaining council or a professional institute often has the same pressure. The report has to be accurate. The personal information has to stay put.", "Large banks and insurers are investing heavily in AI. But their model-risk, procurement, security and integration requirements need a different kind of engagement. I'll only take on work that matches our capacity and your governance."], links: [{ index: 1, phrase: "bargaining council", href: "/ai-training-for-bargaining-councils-statutory-bodies" }] },
       { title: "Who's telling you this", paragraphs: ["I'll be straight with you. I haven't published a finance case study yet, so I won't show you one. What I have done: I co-developed an AI system presented at Parliament. I've given seven AI talks at WeWork Johannesburg. And I build every workflow the same controlled way, with the professional at the controls."] },
     ],
@@ -957,10 +957,10 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
       { q: "Do you do finance automation in South Africa?", a: "We prepare recurring finance work with AI. Packs, notes and updates come from figures you approved. A professional still signs off. We do not give financial advice, and we have not published a finance case study." },
       { q: "Can AI give financial advice or approve credit?", a: "That's not the offer. We focus on controlled preparation, drafting and internal workflows. Licensed advice, credit decisions, financial statements, filings and other consequential decisions stay with properly authorised people and your compliance process." },
       { q: "What finance workflow should we start with?", a: "Pick a task you do often, with approved source material and a person who already reviews it. Management-pack commentary, meeting summaries, missing-document checklists or recurring client-update drafts all work well." },
-      { q: "Should we choose the workshop or implementation?", a: "Take the workshop if your team wants to learn the method and build a first controlled workflow. Apply for implementation if the process crosses systems, needs permissions or must be mapped, built, tested and handed over for you." },
+      { q: "Should we choose the workshop or implementation?", a: "Take the workshop if your team wants to learn the method and build a first controlled workflow. Request a call if the process crosses systems, needs permissions or must be mapped, built, tested and handed over for you." },
       { q: "Can we use real client financial data in the workshop?", a: "Bring a made-up or properly redacted example, unless your organisation has explicitly approved something else. Data access, retention and tool permissions go into the implementation scope before real information is used." },
     ],
-    ctas: [{ to: "/call", label: "Apply for implementation" }, { to: "/workshop", label: "Explore the workshop" }],
+    ctas: [{ to: "/call", label: "Request a call" }, { to: "/workshop", label: "Explore the workshop" }],
     sources: [
       { label: "SARB & FSCA: Artificial Intelligence in the South African Financial Sector (2025)", href: "https://www.resbank.co.za/en/home/publications/publication-detail-pages/prudential-authority/pa-public-awareness/Communication/2025/AI-in-the-South-African-Financial-Sector" },
       { label: "FSCA & Prudential Authority: report release and key findings (2025)", href: "https://www.fsca.co.za/News%20Documents/Press%20Release%20-%20Artificial%20Intelligence%20in%20the%20South%20African%20Financial%20Sector%20Final_24%20November%202025.pdf" },
@@ -987,7 +987,7 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
       { title: "A better way to look at it", paragraphs: ["Separate legal judgement from workflow labour. A controlled system can collect the facts you supply and spot missing documents. It can organise a chronology, compare a clause with an approved precedent or prepare a client update. The practitioner verifies it and makes every legal decision.", "The aim isn't for you to trust AI more. It's to make your verification visible. Approved sources. Source references. A review checklist. A named matter owner. And an exception path when the information is incomplete."] },
       { title: "Fix one matter workflow first", paragraphs: ["Pick one repeated stage of one practice area. Map the inputs, your approved precedent or playbook, the output, what the system must never do and who signs off. Test it with made-up, redacted or properly authorised matters. Then measure the whole task, review and correction time included.", "Where would I start? An intake pack that collects the matter facts and flags missing conflict-check information for a person to decide. Or a chronology or matter summary built only from supplied documents, with references back to them.", "Or a first-draft structure from one of your approved precedents, with unconfirmed facts marked as questions. Or a client-update draft from your approved matter notes, checked and sent by the responsible practitioner."] },
       { title: "What must stay with the practitioner", paragraphs: ["Every authority, legal proposition, deadline, material fact and quotation you rely on gets checked against the authoritative source before it reaches advice, pleadings or court. GrowthCred does not offer autonomous legal research. Or legal advice, conflict decisions, automatic filing or trust-account actions.", "Your firm defines the confidentiality, privilege, supervision, access and retention rules. Read our POPIA and data security page for how we scope safe boundaries. The Legal Practice Council's ethics material deals with the consequences of false AI-generated authorities. A fast draft never removes your duties. You still verify every authority."], links: [{ index: 1, phrase: "POPIA and data security", href: "/data-and-security" }] },
-      { title: "Workshop or implementation?", mark: "diy", paragraphs: ["Take the one-day workshop when your partners and staff need one safe-use method and want to build the first workflow themselves. You'll work on a made-up or redacted matter. You leave with a mapped workflow, a source-and-verification checklist, escalation rules and a pilot scorecard.", "Apply for implementation through our AI consulting team when a practice group wants us to map, build, test and hand over a repeatable workflow. Intake, chronology, first draft or client update. Your nominated practitioner defines what counts as acceptable. And stays responsible for the professional output."], links: [{ index: 1, phrase: "AI consulting", href: "/ai-consulting-south-africa" }] },
+      { title: "Workshop or implementation?", mark: "diy", paragraphs: ["Take the one-day workshop when your partners and staff need one safe-use method and want to build the first workflow themselves. You'll work on a made-up or redacted matter. You leave with a mapped workflow, a source-and-verification checklist, escalation rules and a pilot scorecard.", "Request a call through our AI consulting team when a practice group wants us to map, build, test and hand over a repeatable workflow. Intake, chronology, first draft or client update. Your nominated practitioner defines what counts as acceptable. And stays responsible for the professional output."], links: [{ index: 1, phrase: "AI consulting", href: "/ai-consulting-south-africa" }] },
       { title: "Who has the strongest fit", paragraphs: ["Boutique and small-to-mid-sized teams fit best. Commercial, property, employment, family, conveyancing and litigation. Especially when you handle repeated matter patterns and partner review is the bottleneck. Start with something operational and bounded. Not your hardest point of law.", "National firms may have the appetite. But their information-security, conflicts, procurement and integration requirements are heavy. We only scope work that fits our capacity and your governance."] },
       { title: "Where the money leaks", paragraphs: ["Want the numbers? Clio's 2025 benchmarks say the average lawyer records 3.0 billable hours in an eight-hour day. And collects 2.4. I've written up where the rest goes in the law-firm billing guide."] },
       { title: "Who's telling you this", paragraphs: ["I haven't published a law-firm case study yet, so I won't pretend. What I have done: I co-developed an AI system presented at Parliament. I've given seven AI talks at WeWork Johannesburg. And I build every workflow the same way, with the practitioner at the controls.", "If you train a council or an institute, you still sign the work. Start on the councils page. Team training itself is corporate AI training."], links: [{ index: 1, phrase: "councils page", href: "/ai-training-for-bargaining-councils-statutory-bodies" }, { index: 1, phrase: "corporate AI training", href: "/corporate-ai-training" }] },
@@ -996,9 +996,9 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
       { q: "Can the system do legal research for us?", a: "We don't offer unsupervised legal research or autonomous legal advice. Any research aid must point back to authoritative sources. And a legal practitioner verifies every authority and proposition before professional use." },
       { q: "What law-firm workflow should we start with?", a: "Start with a stage you repeat every week. Intake, a chronology from supplied documents, a precedent-based first-draft structure or a client-update draft. Don't begin with your firm's hardest legal judgement." },
       { q: "How do we protect confidential information?", a: "Use made-up or redacted material in the workshop. For implementation, your firm approves the tools, permissions, data access, retention and supervision rules before real matter information is used." },
-      { q: "Should we choose the workshop or implementation?", a: "Take the workshop to teach your team one shared method and build a first workflow. Apply for implementation when you want the workflow mapped, built, tested and handed over, with a practitioner-defined acceptance test." },
+      { q: "Should we choose the workshop or implementation?", a: "Take the workshop to teach your team one shared method and build a first workflow. Request a call when you want the workflow mapped, built, tested and handed over, with a practitioner-defined acceptance test." },
     ],
-    ctas: [{ to: "/call", label: "Apply for implementation" }, { to: "/workshop", label: "Explore the workshop" }],
+    ctas: [{ to: "/call", label: "Request a call" }, { to: "/workshop", label: "Explore the workshop" }],
     sources: [
       { label: "Legal Practice Council: Guide for Professional Legal Ethics (2026)", href: "https://lpc.org.za/wp-content/uploads/2026/03/b-LPC-Guide-for-Professional-Legal-Ethics-ito-Regulation-610b.pdf" },
       { label: "Thomson Reuters: 2025 GenAI report for legal professionals", href: "https://legal.thomsonreuters.com/blog/genai-report-executive-summary-for-legal-professionals-tri/" },
@@ -1040,7 +1040,7 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
   {
     path: "/ai-automation-uk", kind: "service", published: SEO_PUBLISHED, noindex: true,
     title: "AI Automation Services for UK Businesses | GrowthCred",
-    description: "Founder-led AI automation for owner-led UK businesses, delivered online from Johannesburg, only one to two hours ahead of UK time. Apply to work with us.",
+    description: "Founder-led AI automation for owner-led UK businesses, delivered online from Johannesburg, only one to two hours ahead of UK time. Request a call.",
     heading: "AI automation for UK businesses, one or two hours away.",
     intro: "Johannesburg is only one or two hours ahead of you. So working with me happens inside your normal day. I build AI systems from your own business knowledge, for owner-led UK firms that have outgrown the founder doing everything.",
     sections: [
@@ -1230,7 +1230,7 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
     guide: { after: 4, line: "If this sounds like your firm, get the free AI Implementation Guide. Playbooks, templates and trackers that put AI into the way you already work, inside the tools you already use. No new software. No rebuild." },
     close: {
       line: "Faster, cheaper, no risk. You don't have to be convinced. You just have to look at the 7% you never collect, and ask how long you want to leave it on the table. You practise law. We handle the rest.",
-      ask: "Want us to do this for you? Apply.",
+      ask: "Want us to set this up for you?",
       cta: { to: "/call", label: "Apply" },
     },
     faq: [
@@ -1333,13 +1333,13 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
       { title: "What I will not claim", paragraphs: ["I will not name a PPE or uniform supplier on this page. Nobody has given me permission to do that.", "I will not give you a before and after time. I do not have a measured quote result I can show you yet.", "When a supplier gives me both, the story goes here. Until then, this page tells you the job. It does not pretend we have already done it."] },
     ],
     guide: { after: 1, line: "If this sounds like your week, get the AI Implementation Guide. Start with one task. Yours can be the quote." },
-    close: { line: "The quote can leave your desk. The price does not leave your hands.", ask: "Want us to look at one product line? Ask for an audit.", cta: { to: "/call", label: "Ask for an audit" } },
+    close: { line: "The quote can leave your desk. The price does not leave your hands.", ask: "Want us to look at one product line? Request a call.", cta: { to: "/call", label: "Request a call" } },
     faq: [
       { q: "Can the Quote Engine send PPE quotes without me?", a: "No. It drafts from your price list and your rules. You approve the price, the lead time and the promise. Then a person sends it." },
       { q: "Will it invent a price if the list is missing one?", a: "No. A missing price stays a question. It does not become a guess on the quote." },
-      { q: "What does a Quote Engine cost?", a: "There is no price on this page. We look at one product line in an audit, then we quote the work. Contact us if you would rather write first." },
+      { q: "What does a Quote Engine cost?", a: "We look at one product line in an audit, then we quote the work. Contact us if you would rather write first." },
     ],
-    ctas: [{ to: "/call", label: "Ask for an audit" }, { to: "/contact", label: "Contact us" }],
+    ctas: [{ to: "/call", label: "Request a call" }, { to: "/contact", label: "Contact us" }],
     related: ["/tools/quotation-template-south-africa", "/quote-engine", "/company-brain", "/ai-proposal-automation", "/guides/ai-proposals-and-follow-ups", "/guides/how-we-work-first-30-days", "/call"],
   },
   {
@@ -1356,13 +1356,13 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
       { title: "Run this check this week", paragraphs: ["Pick one task your staff already do in a chat window. Write down the fields that task needs. If a made-up file is enough, use that.", "Name the person who may approve the real workflow. Write the one line your staff can repeat on a busy day. If you cannot say it, they cannot follow it.", "Then stop. Take that note to your Information Officer and to a lawyer. Don't put a live client file in until they have reviewed it."] },
     ],
     guide: { after: 2, line: "If you want the task mapped before you pick a tool, get the AI Implementation Guide. Start with the work. Then decide what information it may use." },
-    close: { line: "A client file is not a test prompt.", ask: "Want help mapping one workflow? Ask for an audit. A lawyer still reviews the legal call.", cta: { to: "/call", label: "Ask for an audit" } },
+    close: { line: "A client file is not a test prompt.", ask: "Want help mapping one workflow? Request a call. A lawyer still reviews the legal call.", cta: { to: "/call", label: "Request a call" } },
     faq: [
       { q: "Can my staff use ChatGPT with client files under POPIA?", a: "There is no blanket yes, and no blanket no. You stay responsible for the workflow. Have a lawyer review your facts. Start with the checks in our ChatGPT and POPIA guides." },
       { q: "Does private AI make us POPIA-compliant?", a: "No. It can change where some work is processed. You still need a lawful purpose, limits on the file, and a person who checks the output. A lawyer reviews your case." },
       { q: "Will you give us a legal opinion?", a: "No. This page is not legal advice. We can help you map a workflow. Your lawyer, or your Information Officer, reviews the legal question." },
     ],
-    ctas: [{ to: "/call", label: "Ask for an audit" }, { to: "/guides/private-ai-popia", label: "Read the POPIA guide" }],
+    ctas: [{ to: "/call", label: "Request a call" }, { to: "/guides/private-ai-popia", label: "Read the POPIA guide" }],
     sources: [
       { label: "South African Government: Protection of Personal Information Act 4 of 2013", href: "https://www.gov.za/documents/protection-personal-information-act" },
       { label: "Information Regulator: Condition 7 security safeguards, sections 19–22", href: "https://inforegulator.org.za/knowledge-base/category/popia/chapter-3-conditions-for-lawful-processing/part-a-processing-of-personal-information-in-general/condition-7-security-safeguards/" },
@@ -1385,19 +1385,19 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
       { title: "Start with one role", paragraphs: ["Pick the role you hire most often. Write the first week. The questions they always ask. The tasks they must not do alone yet.", "Measure it yourself. How many days until they work without you in the chair? Write your number down before you start. Write it again after.", "I will not give you that number. I do not have a measured time I can publish. And I will not name a client here. I don't have permission."] },
     ],
     guide: { after: 2, line: "If this sounds like your hiring month, get the AI Implementation Guide. Start with one role. Write that job down first." },
-    close: { line: "You can stop being the only copy of the job.", ask: "Want us to start with one role? Ask for an audit.", cta: { to: "/call", label: "Ask for an audit" } },
+    close: { line: "You can stop being the only copy of the job.", ask: "Want us to start with one role? Request a call.", cta: { to: "/call", label: "Request a call" } },
     faq: [
       { q: "Will a New Hire Trainer replace me with new staff?", a: "No. It teaches one role from notes you approved. You still sign off before they face a customer. You still take the exceptions." },
       { q: "Can it talk to customers?", a: "No. It stays inside the business. A client never talks to it. People still send anything a customer will see." },
       { q: "How fast will a new hire work alone?", a: "I won't give you a number. I don't have a measured result I can publish. Write your own days-to-work-alone before you start, then measure it again." },
     ],
-    ctas: [{ to: "/call", label: "Ask for an audit" }, { to: "/new-hire-trainer", label: "See the New Hire Trainer" }],
+    ctas: [{ to: "/call", label: "Request a call" }, { to: "/new-hire-trainer", label: "See the New Hire Trainer" }],
     related: ["/new-hire-trainer", "/company-brain", "/corporate-ai-training", "/guides/admin-assistant-vs-ai-automation", "/guides/how-we-work-first-30-days", "/call"],
   },
   {
     path: "/quote-engine", kind: "service", published: "2026-10-25",
     title: "AI Quote Automation & Quote Engine (SA) | GrowthCred",
-    description: "A Quote Engine drafts PPE and uniform quotes from your price list and your rules. You approve every price and every send. Ask for an audit.",
+    description: "A Quote Engine drafts PPE and uniform quotes from your price list and your rules. You approve every price and every send. Request a call.",
     heading: "Quotes go out. You still own the price.",
     intro: "You want PPE and uniform quotes to leave the building without you pricing every line. That is the Quote Engine. It drafts from your price list and your rules. You approve the price and the send. We quote the build after an audit. There is no price on this page.",
     sections: [
@@ -1405,21 +1405,21 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
       { title: "What it drafts", paragraphs: ["It drafts from the list and the rules you gave it. Size. Branding. Lead time. What you will not discount.", "A missing price stays a question. The draft shows where each line came from. You can see the source before you trust the total.", "The rules can live in a Company Brain, so the next quote does not start from a blank page."], links: [{ index: 2, phrase: "Company Brain", href: "/company-brain" }] },
       { title: "What stays human", paragraphs: ["You approve the price. You approve the date. You approve the promise. Then a person sends it.", "It does not email the customer on its own. It does not haggle. It does not invent a line to make the quote look finished.", "You still stand behind what goes out."] },
       { title: "Start with one line", paragraphs: ["Pick the product line you quote every week. We look at how you price it now, and where the quote waits for you.", "The long version of that job is on the PPE quotes page. Read it if you want the situation first, and the offer second.", "A proposal follows the same rule. Approved facts in. A person sends it."], links: [{ index: 1, phrase: "PPE quotes page", href: "/guides/ppe-quotes-without-the-owner" }, { index: 2, phrase: "proposal", href: "/ai-proposal-automation" }] },
-      { title: "What it costs", paragraphs: ["There's no price on this page. I won't invent one.", "Ask for an audit. We look at one product line. We tell you if it fits. Then we quote the work. You can also contact us and write it down first.", "I won't name a supplier, and I won't show you a faster-quote number. I don't have a measured result, or permission, to publish."] },
+      { title: "What it costs", paragraphs: ["We price the work after reviewing your product range and quoting rules.", "Request a call. We look at one product line. We tell you if it fits. Then we quote the work. You can also contact us and write it down first.", "Time a recent quote from request to sign-off. Use that as your starting point."] },
     ],
-    close: { line: "The outcome is a quote that does not wait for you to type it.", ask: "Want us to look at one product line? Ask for an audit.", cta: { to: "/call", label: "Ask for an audit" } },
+    close: { line: "The outcome is a quote that does not wait for you to type it.", ask: "Want us to look at one product line? Request a call.", cta: { to: "/call", label: "Request a call" } },
     faq: [
       { q: "Is the Quote Engine a public chatbot?", a: "No. It drafts from your price list and your rules, on private AI we set up for you. You approve the price and the send. A customer does not chat with it." },
-      { q: "What does it cost?", a: "We don't publish a price. Ask for an audit of one product line, or contact us, and we quote the work before you commit." },
-      { q: "Do you have a PPE client result I can see?", a: "Not on this page. I won't name a supplier, and I won't invent a before and after. When someone gives permission and a measured result, it can go on the site." },
+      { q: "What does it cost?", a: "We don't publish a price. Request a call of one product line, or contact us, and we quote the work before you commit." },
+      { q: "Do you have a PPE client result I can see?", a: "We don’t have a measured PPE result we can publish yet. We can walk through how you’d check a draft against your price list." },
     ],
-    ctas: [{ to: "/call", label: "Ask for an audit" }, { to: "/contact", label: "Contact us" }],
+    ctas: [{ to: "/call", label: "Request a call" }, { to: "/contact", label: "Contact us" }],
     related: ["/tools/quotation-template-south-africa", "/guides/ppe-quotes-without-the-owner", "/company-brain", "/ai-proposal-automation", "/private-ai", "/guides/how-we-work-first-30-days", "/call"],
   },
   {
     path: "/company-brain", kind: "service", published: "2026-10-25",
     title: "Company Brain: Answers From Your Files | GrowthCred",
-    description: "A Company Brain answers your team from your own files, on equipment you control. It shows the source. You decide who can ask. Ask for an audit.",
+    description: "A Company Brain answers your team from your own files, on equipment you control. It shows the source. You decide who can ask. Request a call.",
     heading: "Your team gets the answer when you are out.",
     intro: "You hold the know-how. When you are on leave, or on a site, the questions stop. A Company Brain answers from your own files. It runs on equipment we choose, deploy and look after. It shows the source. You decide who can ask. Ask us for a quote. There is no price on this page.",
     sections: [
@@ -1427,15 +1427,15 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
       { title: "What your team can ask", paragraphs: ["How you price. What you promised. Which form to use. What the last job taught you. The things that today live in two senior heads.", "You choose the files. You choose the roles. A person in one role does not see another role's files just because they can log in.", "Quotes can use the same facts.", "A new hire can use them too. One brain. Two jobs. You still approve what each one may do."], links: [{ index: 2, phrase: "Quotes", href: "/quote-engine" }, { index: 3, phrase: "new hire", href: "/new-hire-trainer" }] },
       { title: "What stays human", paragraphs: ["You still make the promise to a customer. You still decide the exception. You still say who may see a client file.", "The brain does not send mail, place an order or sign anything. A person does that.", "If a file is old, the answer will be old. You own the files. We don't pretend otherwise."] },
       { title: "This is not the free document builder", paragraphs: ["The business context guide helps you write the facts down.", "The Business Brain builder turns your answers into a document you can copy. Both are free. Both are a start.", "A Company Brain is the private system your team asks. It is not a download. It is not a public chat. We scope it in an audit, then we quote it.", "Private AI is the setup underneath. Your own AI. On equipment we look after. The only one we run today is our own. I won't say a client already has this."], links: [{ index: 0, phrase: "business context guide", href: "/guides/business-brain" }, { index: 1, phrase: "Business Brain builder", href: "/brain" }, { index: 3, phrase: "Private AI", href: "/private-ai" }] },
-      { title: "What it costs", paragraphs: ["There's no price on this page. The audit tells us how many files, how many roles, and whether the files are ready.", "Ask for an audit, or contact us with the team you want to start with. We quote before you commit.", "I won't give you a count of questions saved. I don't have that measurement."] },
+      { title: "What it costs", paragraphs: ["The audit tells us how many files, how many roles, and whether the files are ready.", "Request a call, or contact us with the team you want to start with. We quote before you commit.", "Choose a question your team asks often. Track how often they still need you after the trial."] },
     ],
-    close: { line: "The outcome is an answer your team can check, without waiting for you.", ask: "Want us to start with one team? Ask for an audit.", cta: { to: "/call", label: "Ask for an audit" } },
+    close: { line: "The outcome is an answer your team can check, without waiting for you.", ask: "Want us to start with one team? Request a call.", cta: { to: "/call", label: "Request a call" } },
     faq: [
       { q: "Is a Company Brain the free Business Brain builder?", a: "No. The builder gives you a document you can copy. A Company Brain is a private system your team asks, on equipment we set up. We quote that after an audit." },
       { q: "Will it answer if the file does not say?", a: "No. If the source is silent, the answer stays a question. It should show you the file it used." },
-      { q: "What does it cost?", a: "We don't publish a price. Ask for an audit, or contact us, and we quote the work before you commit." },
+      { q: "What does it cost?", a: "We don't publish a price. Request a call, or contact us, and we quote the work before you commit." },
     ],
-    ctas: [{ to: "/call", label: "Ask for an audit" }, { to: "/contact", label: "Contact us" }],
+    ctas: [{ to: "/call", label: "Request a call" }, { to: "/contact", label: "Contact us" }],
     related: ["/guides/business-brain", "/private-ai", "/quote-engine", "/new-hire-trainer", "/guides/private-ai-popia", "/call"],
   },
   {
@@ -1445,18 +1445,18 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
     heading: "New hires learn the job without you in the chair.",
     intro: "You want to stop training every new person yourself. The New Hire Trainer teaches one role from your scripts, your notes and your calls. It stays inside the business. Nothing a customer sees. You still sign off. We price it after an audit. There is no price on this page.",
     sections: [
-      { title: "You get the month back", paragraphs: ["A new person has the questions on day one. They ask the trainer before they ask you. You review the work. You don't re-teach the whole job.", "You still hire. You still lead. You stop being the only person who can explain the role.", "If you still train every new hire yourself, the guide walks the situation. This page is the offer."], links: [{ index: 2, phrase: "train every new hire", href: "/guides/stop-training-every-new-hire" }] },
+      { title: "Your first week with a new hire", paragraphs: ["A new person has the questions on day one. They ask the trainer before they ask you. You review the work. You don't re-teach the whole job.", "You still hire. You still lead. You stop being the only person who can explain the role.", "If you still train every new hire yourself, the guide walks the situation. This page is the offer."], links: [{ index: 2, phrase: "train every new hire", href: "/guides/stop-training-every-new-hire" }] },
       { title: "What they can use", paragraphs: ["Your scripts. Your notes. Your calls. The way you actually do the job, not a generic course.", "One role first. The role you hire most often. We don't load the whole company on day one.", "The wider know-how can live in a Company Brain. The trainer is for the person who just arrived."], links: [{ index: 2, phrase: "Company Brain", href: "/company-brain" }] },
       { title: "What stays human", paragraphs: ["You decide what good looks like. You sign off before they face a customer, a site or a regulator.", "The trainer does not speak to customers. It does not send their work out. A person does.", "Wrong notes teach the wrong job. You own the notes. We say so before we build."] },
-      { title: "What it costs", paragraphs: ["There's no price on this page. I won't invent a days-to-productive number either. I don't have one I can stand behind.", "Ask for an audit of one role. Or contact us and name the role. We tell you if it fits, then we quote.", "Team training is a different offer. Use it when the whole team needs a shared way to work. Use the trainer when each new hire still learns from you."], links: [{ index: 2, phrase: "Team training", href: "/corporate-ai-training" }] },
+      { title: "What it costs", paragraphs: ["We start with one role. We look at the scripts and examples you already use.", "Tell us where your new hires need the most help. We’ll discuss what fits and quote the work.", "Team training is a different offer. Use it when the whole team needs a shared way to work. Use the trainer when each new hire still learns from you."], links: [{ index: 2, phrase: "Team training", href: "/corporate-ai-training" }] },
     ],
-    close: { line: "The outcome is a new hire who can learn the role while you run the business.", ask: "Want us to start with one role? Ask for an audit.", cta: { to: "/call", label: "Ask for an audit" } },
+    close: { line: "The outcome is a new hire who can learn the role while you run the business.", ask: "Want us to start with one role? Request a call.", cta: { to: "/call", label: "Request a call" } },
     faq: [
       { q: "Does the New Hire Trainer talk to customers?", a: "No. It stays inside the business. It teaches from your notes. You still sign off before a new hire faces a customer." },
       { q: "Will you promise a faster time to productivity?", a: "No. I don't have a measured number I can publish. You write down how long it takes today, and you measure it again after." },
-      { q: "What does it cost?", a: "We don't publish a price. Ask for an audit of one role, or contact us, and we quote the work before you commit." },
+      { q: "What does it cost?", a: "We don't publish a price. Request a call about one role, or contact us, and we quote the work before you commit." },
     ],
-    ctas: [{ to: "/call", label: "Ask for an audit" }, { to: "/contact", label: "Contact us" }],
+    ctas: [{ to: "/call", label: "Request a call" }, { to: "/contact", label: "Contact us" }],
     related: ["/guides/stop-training-every-new-hire", "/company-brain", "/corporate-ai-training", "/private-ai", "/guides/how-we-work-first-30-days", "/call"],
   },
   {
@@ -1497,13 +1497,13 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
       { q: "How do we stop staff pasting client files into public AI chats?", a: "Give your staff a plain one-page rule. Train them live on redacted examples. Then put an approved workflow in front of them so they do not improvise under pressure." },
     ],
     ctas: [
-      { to: "/call", label: "Book a scoping call" },
+      { to: "/call", label: "Request a call" },
       { to: "/private-ai", label: "Explore private AI" },
     ],
     close: {
       line: "Keep your client files inside boundaries you control.",
-      ask: "Want to scope private AI or a controlled workflow with your team? Book a scoping call.",
-      cta: { to: "/call", label: "Book a scoping call" },
+      ask: "Want to scope private AI or a controlled workflow with your team? Request a call.",
+      cta: { to: "/call", label: "Request a call" },
     },
     related: ["/private-ai", "/tools/popia-ai-policy-template", "/corporate-ai-training", "/ai-consulting-south-africa", "/guides/cheaper-ai-without-sending-client-files", "/guides/staff-chatgpt-client-files-popia", "/guides/can-staff-paste-client-files-into-chatgpt", "/guides/private-ai-popia", "/call"],
   },
@@ -1524,7 +1524,7 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
     intro: "What is repetitive admin actually costing your week? Move the two sliders below to calculate your annual time cost in rands. It uses 48 working weeks and an eight-hour day. It shows the size of the leak on your desk, not a promised saving.",
     heroCtas: true,
     ctas: [
-      { to: "/call", label: "Book a scoping call" },
+      { to: "/call", label: "Request a call" },
       { to: "/ai-admin-automation", label: "See admin automation" },
     ],
     sections: [
@@ -1535,12 +1535,12 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
     faq: [
       { q: "How do you calculate annual business admin cost?", a: "Multiply the hours you spend on repetitive admin each week by 48 working weeks, then multiply by what one hour of your time is worth in rands. Divide total annual hours by eight to see how many full working days go to admin." },
       { q: "Does this admin calculator guarantee AI cost savings?", a: "No. It calculates the time value of the hours you enter. Real savings depend on which workflow you change, how much review stays with your team, and what you do with the freed-up hours." },
-      { q: "What should I do once I see my annual admin number?", a: "Pick the single highest-value task behind those hours, such as quotes, proposals, or follow-ups. Build a first workflow yourself in our R990 workshop, or book a scoping call for done-for-you automation." },
+      { q: "What should I do once I see my annual admin number?", a: "Pick the single highest-value task behind those hours, such as quotes, proposals, or follow-ups. Build a first workflow yourself in our R990 workshop, or request a call for done-for-you automation." },
     ],
     close: {
       line: "Your most expensive hour should not go to copy-paste admin.",
-      ask: "Want us to audit your biggest admin bottleneck and build the fix? Book a scoping call.",
-      cta: { to: "/call", label: "Book a scoping call" },
+      ask: "Want us to audit your biggest admin bottleneck and build the fix? Request a call.",
+      cta: { to: "/call", label: "Request a call" },
     },
     related: ["/ai-admin-automation", "/ai-automation-south-africa", "/ai-consulting-south-africa", "/guides/admin-assistant-vs-ai-automation", "/guides/ai-automation-cost-south-africa", "/workshop"],
   },
@@ -1558,7 +1558,7 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
       { title: "Where do your numbers live?", paragraphs: ["Keep the numbers you already have access to. Social, video, tracking, reporting and email. Open Meta Business Suite, YouTube Studio and TikTok Studio. Open Google Tag Manager, Looker Studio and Google Postmaster Tools."] },
       { title: "When a free tool is not enough", paragraphs: ["Free tools show you the numbers. They don't do the work. Someone still has to read them, answer the enquiry and send the quote. If that someone is always you, the problem isn't a missing tool. It's that everything runs through you.", "That's the part we fix. We build private AI that your business owns, so quotes, follow-ups and the questions your team asks stop landing only on your desk."], links: [{ index: 1, phrase: "quotes, follow-ups", href: "/ai-proposal-automation" }] },
     ],
-    ctas: [{ to: "/call", label: "Apply to work with us" }, { to: "/tools/admin-time-calculator", label: "Work out what admin costs you" }],
+    ctas: [{ to: "/call", label: "Request a call" }, { to: "/tools/admin-time-calculator", label: "Work out what admin costs you" }],
     related: ["/guides/choose-ai-tools-small-business", "/guides/ai-automation-cost-south-africa", "/tools/admin-time-calculator", "/resources"],
   },
   {
@@ -1849,7 +1849,7 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
     ],
     ctas: [
       { to: "/quote-engine", label: "See the Quote Engine" },
-      { to: "/call", label: "Ask for a quoting audit" },
+      { to: "/call", label: "Request a call about quoting" },
     ],
     related: ["/quote-engine", "/guides/ppe-quotes-without-the-owner", "/ai-proposal-automation", "/tools/ai-seat-cost-calculator", "/tools/popia-ai-policy-template", "/call"],
   },
@@ -1942,7 +1942,7 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
         paragraphs: [
           "Want to learn the method and build your first workflow yourself? Join our one-day online workshop at R990, or compare options in our AI training cost guide.",
           "Want your whole staff trained on their own real documents? Look at live corporate AI training in Johannesburg or online, or explore our AI training for business overview.",
-          "Want us to build and hand over your own private AI or custom AI automation with a first working result in 14 days? Read about our AI consulting and book a scoping call. If the Command Core doesn't give you back at least 20% of your week, the engagement is on us.",
+          "Want us to build and hand over your own private AI or custom AI automation with a first working result in 14 days? Read about our AI consulting and request a call. If the Command Core doesn't give you back at least 20% of your week, the engagement is on us.",
         ],
         links: [
           { index: 0, phrase: "one-day online workshop", href: "/workshop" },
@@ -1951,7 +1951,7 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
           { index: 1, phrase: "AI training for business", href: "/ai-training-south-africa" },
           { index: 2, phrase: "AI automation", href: "/ai-automation-south-africa" },
           { index: 2, phrase: "AI consulting", href: "/ai-consulting-south-africa" },
-          { index: 2, phrase: "book a scoping call", href: "/call" },
+          { index: 2, phrase: "request a call", href: "/call" },
         ],
       },
     ],
@@ -1962,7 +1962,7 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
     close: {
       line: "Stop being the bottleneck in your own small business.",
       ask: "Pick one repeat job and let us scope it with you.",
-      cta: { to: "/call", label: "Apply to work with us" },
+      cta: { to: "/call", label: "Request a call" },
     },
     sources: [
       { label: "OpenAI: ChatGPT plans and per-seat pricing", href: "https://openai.com/chatgpt/pricing/" },
@@ -1978,5 +1978,6 @@ const SEARCH_PAGE_SOURCE: SearchPage[] = [
     related: ["/ai-automation-south-africa", "/ai-consulting-south-africa", "/ai-training-south-africa", "/corporate-ai-training", "/guides/ai-training-cost-south-africa", "/tools/admin-time-calculator", "/data-and-security", "/private-ai", "/call"],
   },
 ];
-export const SEARCH_PAGES: SearchPage[] = applyGeminiOverlay(SEARCH_PAGE_SOURCE);
+import { ownerCopy } from "./ownerCopy";
+export const SEARCH_PAGES: SearchPage[] = applyGeminiOverlay(SEARCH_PAGE_SOURCE).map(ownerCopy);
 export const searchPage = (path: string) => SEARCH_PAGES.find(page => page.path === path);

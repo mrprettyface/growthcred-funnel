@@ -13,7 +13,7 @@ export const CORPORATE_SERVICE =
 
 /** Visible under the corporate heading, and reused as the Course description. */
 export const CORPORATE_ANSWER =
-  "Corporate AI training at GrowthCred is live training for a South African team. We use the reports your people already write. Sessions run in Johannesburg, or online. You pay per employee after we time a baseline. 3× faster is the target we measure. It is not a result I have banked for you. This is not a recorded video course.";
+  "Live corporate AI training for South African teams in Johannesburg or online. Bring a report you write regularly. Time the draft and review, practise together and measure again. We quote per employee.";
 
 /** Visible on the page and emitted as FAQPage structured data, so the two must match. */
 export const FAQ: { q: string; a: string }[] = [

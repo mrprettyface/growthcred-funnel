@@ -96,11 +96,11 @@ export const SRC = {
 
 export const HERO = {
   eyebrow: "Private AI · The Command Core",
-  headlineLead: "Stop renting your intelligence.",
-  headlineMark: "Own it.",
-  sub: "Every prompt your team types goes to someone else's servers. Every seat is a bill that never ends. Private AI puts your own AI on your own equipment, set up around your business. We choose it. We deploy it. We run it. You own it.",
-  cta: "Apply for the Command Core",
-  secondary: "See what it costs",
+  headlineLead: "Run private AI on",
+  headlineMark: "your own equipment.",
+  sub: "We set it up, look after it and train your team. Compare subscriptions with equipment, setup and ongoing support before you decide.",
+  cta: "Request a call",
+  secondary: "Compare the costs",
 };
 
 export const PAIN = {
@@ -237,6 +237,6 @@ export const GUARANTEE = {
 
 export const CLOSE = {
   heading: "Every month you rent, you pay for intelligence you'll never own.",
-  sub: "Want us to do this for you? Apply.",
-  cta: "Apply for the Command Core",
+  sub: "Want us to set this up for you?",
+  cta: "Request a call",
 };

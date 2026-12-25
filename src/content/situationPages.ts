@@ -4,8 +4,8 @@ const PUBLISHED = "2026-10-26";
 
 const call = {
   line: "Bring one job. We will tell you if we can take it off your desk.",
-  ask: "Book a call. We will say straight whether this is a fit.",
-  cta: { to: "/call", label: "Book a call" },
+  ask: "Request a call. We’ll discuss whether it fits your business.",
+  cta: { to: "/call", label: "Request a call" },
 } as const;
 
 /**
@@ -61,7 +61,7 @@ export const SITUATION_PAGES: SearchPage[] = [
       },
     ],
     close: { ...call, line: "A new site should start from the last kit you approved." },
-    ctas: [{ to: "/call", label: "Book a call" }],
+    ctas: [{ to: "/call", label: "Request a call" }],
     related: ["/senior-dispatcher-on-leave", "/private-ai", "/guides/ai-proposals-and-follow-ups", "/call"],
   },
   {
@@ -110,7 +110,7 @@ export const SITUATION_PAGES: SearchPage[] = [
       },
     ],
     close: { ...call, line: "Leave should not stop the questions your desk can already answer." },
-    ctas: [{ to: "/call", label: "Book a call" }],
+    ctas: [{ to: "/call", label: "Request a call" }],
     related: ["/quoting-uniforms-for-a-security-company", "/private-ai", "/guides/how-we-work-first-30-days", "/call"],
   },
 ];

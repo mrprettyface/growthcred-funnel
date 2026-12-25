@@ -80,12 +80,12 @@ export default function BrainPage() {
               </p>
 
               <p className="mt-5 max-w-[56ch] text-lg font-medium leading-[1.52] text-midnight/85">
-                Generic AI writes like a stranger because it knows nothing about your firm. Answer 15 short questions below to write your context once. Want a private Company Brain for your whole team? Book a scoping call.
+                Answer 15 questions and get a paragraph you can reuse to brief AI about your business. Check each draft before using it. Enter your name and email to start.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <PillLink to="/call" className={ON_GOLD_BUTTON}>
-                  Book a Scoping Call
+                  Request a call
                 </PillLink>
                 <ButtonLink
                   to="/company-brain"
@@ -193,10 +193,10 @@ export default function BrainPage() {
                 Want your whole team asking your files instead of interrupting you?
               </p>
               <p className="mt-5 text-lg text-cream/80">
-                Book a scoping call to discuss a private Company Brain or done-for-you AI workflows for your business.
+                Request a call to discuss a private Company Brain or done-for-you AI workflows for your business.
               </p>
               <div className="mt-7 flex flex-wrap items-center gap-4">
-                <PillLink to="/call">Book a Scoping Call</PillLink>
+                <PillLink to="/call">Request a call</PillLink>
                 <Link
                   to="/toolkit"
                   className="gc-press inline-flex min-h-11 items-center justify-center rounded-full border border-cream/25 px-5 text-sm font-semibold text-cream no-underline hover:border-gold hover:text-gold"
@@ -260,7 +260,7 @@ export default function BrainPage() {
                 </p>
                 <div className="mt-4 grid gap-3">
                   <PillLink to="/call" size="sm" className={`w-full ${ON_GOLD_BUTTON}`}>
-                    Book a Scoping Call
+                    Request a call
                   </PillLink>
                   <ButtonLink
                     to="/company-brain"

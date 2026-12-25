@@ -48,8 +48,8 @@ export const POSTERS = {
 export const HERO = {
   lockup: "GrowthCred × Fumba Productions",
   heading: "Fumba's J.\u00a0Cole weekend, promoted with AI.",
-  sub: "Fumba Productions hosted a VIP suite for J.\u00a0Cole at FNB Stadium. We made the graphics that announced it and the website people landed on. This is how the weekend turned out.",
-  cta: "Get this for your event",
+  sub: "For Fumba Productions’ VIP suite at FNB Stadium, we made the event posters and the website guests visited.",
+  cta: "Request a call about my event",
   secondary: "Watch the weekend",
   photo: { src: img("fumba-crowd-wide"), alt: "Two guests filming a packed FNB Stadium from the stands at dusk", width: 1220, height: 630 },
   stickers: { place: "FNB Stadium", date: "12 Dec 2026" },
@@ -136,7 +136,7 @@ export const CONTENT_PHOTO = { src: img("fumba-phones"), alt: "Silhouettes holdi
 export const CLOSE = {
   heading: "What's your next event?",
   sub: "Give me the date. I'll tell you what we'd make for it.",
-  cta: "Tell us about it",
+  cta: "Request a call about my event",
   whatsapp: { label: "Or WhatsApp me", href: whatsappUrl("Hi Phila, I saw the Fumba J. Cole weekend page. I have an event coming up and I'd like to talk about it.") },
   note: "Fumba Productions hosted VIP hospitality at these concerts. J.\u00a0Cole and Limp Bizkit are not GrowthCred clients and have not endorsed this page.",
 };

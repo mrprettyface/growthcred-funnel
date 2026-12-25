@@ -79,13 +79,13 @@ export default function ContactPage() {
             <div>
               <p className="font-mono text-[12px] uppercase tracking-[0.22em] text-midnight/70">Contact</p>
               <h1 className="mt-4 max-w-[14ch] text-[length:clamp(2.25rem,5.4vw,4.5rem)] leading-[1.2] text-midnight">
-                Talk to a real person.{" "}
+                What would you{" "}
                 <span className="gc-pill-reveal inline-block rounded-[0.5rem] bg-white px-[0.2em] py-[0.04em]">
-                  Get a real reply.
+                  like help with?
                 </span>
               </h1>
               <p className="mt-6 max-w-[50ch] text-lg leading-relaxed text-midnight/85">
-                Questions about the Command Core, corporate training, the workshop, or whether Done For You is a fit — send it here. We&rsquo;ll respond using the contact details you provide.
+                Describe the job in one sentence. For class dates, write “Next AI class”. Please leave out client details.
               </p>
             </div>
             <div aria-hidden="true" className="mt-8 w-44 text-midnight">

@@ -26,7 +26,7 @@ export function isArticlePage(page: Page) {
 const labels: Record<string, string> = {
   "/workshop": "Online AI workshop",
   "/": "The Command Core",
-  "/call": "Discuss an implementation project",
+  "/call": "Request a call",
   "/brain": "Free AI Business Brain builder",
   "/toolkit": "The 10 Hours Back System: free AI toolkit",
   "/ai-implementation-guide": "The AI Implementation Guide: seven practical steps",
@@ -248,8 +248,8 @@ export function ArticleLayout({ page }: { page: Page }) {
   const pain = page.article?.pain ?? (page.answer ? page.intro : (split?.[1] ?? page.intro));
   const wayOut = page.article?.wayOut ?? page.answer ?? split?.[2] ?? "";
   const fallbackLessons = lessonsFor(page.path, [
-    `You learn ${page.sections[0]?.title ?? "the problem"}.`,
-    `You get ${page.sections[1]?.title ?? "a next step you can use"}.`,
+    page.sections[0]?.title ?? "Where to start",
+    page.sections[1]?.title ?? "A next step you can use",
   ]);
   const lessons: [string, string] = page.article?.learn && page.article?.get
     ? [page.article.learn, page.article.get]
@@ -260,7 +260,7 @@ export function ArticleLayout({ page }: { page: Page }) {
     page.introLink && text.includes(page.introLink.phrase)
       ? linkPhrase(text, page.introLink.phrase, page.introLink.href, tone)
       : text;
-  const endCta = page.close?.cta ?? {
+  const endCta = page.ctas?.[0] ?? page.close?.cta ?? {
     to: page.path.includes("automation") ? "/call" : "/workshop",
     label: page.path.includes("automation") ? "Discuss your workflow" : "Explore the workshop",
   };
@@ -329,7 +329,7 @@ export function ArticleLayout({ page }: { page: Page }) {
                   {page.article?.wayOut || !page.answer ? linkIntro(wayOut, "light") : wayOut}
                 </p>
               ) : (
-                <span data-direct-answer className="sr-only">{pain}</span>
+                <span data-direct-answer className="sr-only">{page.answer ?? page.article?.quickAnswer ?? page.heading}</span>
               )}
             </div>
 
@@ -681,11 +681,9 @@ export function ArticleLayout({ page }: { page: Page }) {
               </div>
               <Tile tone="gold" className="p-6 md:p-6">
                 <p className="font-mono text-[12px] uppercase tracking-[0.16em] text-midnight/70">Next step</p>
-                <p className="mt-2 font-display text-lg font-extrabold leading-snug text-midnight">
-                  {endCta.label}
-                </p>
+
                 <PillLink to={endCta.to} size="sm" className={`mt-4 w-full ${ON_GOLD_BUTTON}`}>
-                  Continue
+                  {endCta.label}
                 </PillLink>
               </Tile>
             </div>

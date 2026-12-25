@@ -686,7 +686,7 @@ export function QuotationToolkit() {
             Read the PPE quoting guide
           </ButtonLink>
           <ButtonLink to="/call" variant="outline">
-            Ask for a quoting audit
+            Request a call about quoting
           </ButtonLink>
         </div>
       </div>

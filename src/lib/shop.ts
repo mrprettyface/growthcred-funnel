@@ -75,7 +75,7 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
     shortName: "GC Mark",
     amountCents: 54900, // R549
     blurb:
-      "A pared-back black tee with the GrowthCred mark on the left chest. Heavyweight cotton. Oversized fit.",
+      "A black tee with a small GrowthCred mark on the left chest.",
     fabric: "Heavyweight cotton. Oversized fit.",
     colours: ["Black"],
     cardImage: img("gc-black-front.webp", "Front", "GC Mark Tee, Black, front"),
@@ -95,7 +95,7 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
     shortName: "Dream",
     amountCents: 69900, // R699
     blurb:
-      "Chest mark on the front. On the back, the dream line. How big would you dream if you knew you could not fail? Black or white.",
+      "A small chest mark on the front and the Dream message on the back. Choose black or white, then select your size.",
     fabric: "Heavyweight cotton. Soft hand.",
     colours: ["Black", "White"],
     cardImage: img("dream-black-front.webp", "Front", "Dream Tee, Black, front"),
@@ -124,7 +124,7 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
     shortName: "FREE WiFi",
     amountCents: 69900, // R699
     blurb:
-      "Small chest mark on the front. On the back, FREE WiFi over a QR. Black or white.",
+      "A small chest mark on the front and the FREE WiFi QR design on the back. Choose black or white.",
     fabric: "Heavyweight cotton. Soft hand.",
     colours: ["Black", "White"],
     cardImage: img("wifi-black-front.webp", "Front", "FREE WiFi Tee, Black, front"),
@@ -190,7 +190,7 @@ export function buyMailto(product: ShopProduct, size: ShopSize, colour: ShopColo
 export const SHOP_STORY = {
   eyebrow: "Merch",
   h1: "Wear the work.",
-  lead: "Three tees I made for you. Simple. Printed here in South Africa.",
+  lead: "Three GrowthCred tees, printed to order in South Africa. Choose a design to see the fit and colours.",
   storyTitle: "I sell the destination.",
   story: [
     "I build AI systems for owners who are still the bottleneck. You know the feeling. Every quote, hire and question still runs through you.",

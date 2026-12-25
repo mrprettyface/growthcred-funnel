@@ -334,14 +334,14 @@ export function BrainBuilder() {
 
       <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-cream/15 pt-6">
         <p className="max-w-[44ch] text-sm text-cream/75">
-          Want your whole team querying your files on private AI instead? Book a scoping call with us.
+          Want your whole team querying your files on private AI instead? Request a call with us.
         </p>
         <div className="flex flex-wrap gap-3">
           <Link
             to="/call"
             className="inline-flex min-h-11 items-center rounded-full bg-gold px-5 text-sm font-semibold text-midnight no-underline hover:bg-gold-soft"
           >
-            Book a Scoping Call
+            Request a call
           </Link>
           <button
             type="button"

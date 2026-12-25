@@ -64,7 +64,7 @@ export default function Playbook() {
             <div>
               <p className="font-mono text-[12px] uppercase tracking-[0.22em] text-midnight/70">Free starter workflows</p>
               <h1 className="mt-4 max-w-[16ch] text-[length:clamp(2.25rem,5vw,4rem)] leading-[1.06] tracking-[-0.045em] text-midnight">
-                Free AI starter workflows you can use today.
+                Write a short business brief for AI.
               </h1>
               <p className="mt-6 max-w-[54ch] text-lg leading-relaxed text-midnight/85">
                 Start with our free 12-file toolkit, build your Business Brain in five minutes, or read the seven-step AI Implementation Guide. Everything opens right in your browser.
@@ -85,7 +85,7 @@ export default function Playbook() {
             <p className="mt-8 border-t border-midnight/15 pt-5 text-sm text-midnight/80">
               I share these same worksheets at my WeWork Johannesburg talks and WeWork Rosebank sessions. Want us to build the systems for you instead?{" "}
               <Link to="/call" className="font-semibold text-midnight underline decoration-midnight/40 underline-offset-4 hover:decoration-midnight">
-                Book a Scoping Call
+                Request a call
               </Link>
               .
             </p>
@@ -150,7 +150,7 @@ export default function Playbook() {
               </p>
             </div>
             <PillLink to="/call" className="shrink-0">
-              Book a Scoping Call
+              Request a call
             </PillLink>
           </Tile>
 
@@ -159,7 +159,7 @@ export default function Playbook() {
               <p className="font-mono text-[12px] uppercase tracking-[0.18em] text-gold">Live introduction</p>
               <h2 className="mt-2 text-2xl text-midnight">Prefer a live class?</h2>
               <p className="mt-2 text-sm text-ink">
-                Register for the free online AI class, or browse all guides on the resources hub.
+                Ask about the next free class or browse the guides.
               </p>
             </div>
             <div className="flex flex-col gap-2 shrink-0">

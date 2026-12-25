@@ -118,7 +118,7 @@ export function ContactForm({ id, className }: { id?: string; className?: string
     <div id={id} className={shell}>
       <h2 className="text-xl text-midnight md:text-2xl">Send us a message</h2>
       <p className="mt-2 font-mono text-[12px] leading-relaxed text-muted">
-        Send your question here, or use any of the direct options above.
+        How can we reach you?
       </p>
 
       <form onSubmit={onSubmit} className="mt-6" noValidate>
@@ -206,7 +206,7 @@ export function ContactForm({ id, className }: { id?: string; className?: string
       )}
 
       <p className="mt-4 text-center font-mono text-[12px] leading-relaxed text-muted">
-        One confirmation email, one reply. No list, no newsletter.
+        One confirmation email, one reply. <a href="/privacy" className="underline">How we handle your details</a>
       </p>
     </div>
   );

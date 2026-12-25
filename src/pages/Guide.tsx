@@ -72,7 +72,7 @@ export default function GuidePage() {
 
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <PillLink to="/call" className={ON_GOLD_BUTTON}>
-                  Book a Scoping Call
+                  Request a call
                 </PillLink>
                 <ButtonLink
                   to="/toolkit"
@@ -157,11 +157,11 @@ export default function GuidePage() {
                     >
                       <p className="font-mono text-[12px] uppercase tracking-[0.18em] text-midnight/70">Want help picking that first task?</p>
                       <p className="mt-3 max-w-[58ch] text-lg font-medium leading-relaxed text-midnight">
-                        Book a scoping call if you want us to map your week and build the workflow for you, or open the free 12-file toolkit to run it yourself.
+                        Request a call if you want us to map your week and build the workflow for you, or open the free 12-file toolkit to run it yourself.
                       </p>
                       <div className="mt-6 flex flex-wrap items-center gap-4">
                         <PillLink to="/call" className={ON_GOLD_BUTTON}>
-                          Book a Scoping Call
+                          Request a call
                         </PillLink>
                         <ButtonLink
                           to="/toolkit"
@@ -273,7 +273,7 @@ export default function GuidePage() {
                 </p>
                 <div className="mt-4 grid gap-3">
                   <PillLink to="/call" size="sm" className={`w-full ${ON_GOLD_BUTTON}`}>
-                    Book a Scoping Call
+                    Request a call
                   </PillLink>
                   <ButtonLink
                     to="/toolkit"

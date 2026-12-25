@@ -37,7 +37,7 @@ const labels: Record<string, string> = {
   "/workshop": "Online AI workshop",
   "/webinar": "Free online AI class",
   "/": "The Command Core",
-  "/call": "Discuss an implementation project",
+  "/call": "Request a call",
   "/brain": "Free AI Business Brain builder",
   "/toolkit": "The 10 Hours Back System: free AI toolkit",
   "/ai-implementation-guide": "The AI Implementation Guide: seven practical steps",
@@ -100,7 +100,7 @@ export function SearchPage({ page }: { page: Page }) {
   const isHub = page.kind === "hub";
   const defaultCta =
     page.kind === "story" || page.path === "/stories"
-      ? { to: "/call", label: "Apply to work with us" }
+      ? { to: "/call", label: "Request a call" }
       : page.path.includes("automation")
         ? { to: "/call", label: "Discuss your workflow" }
         : { to: "/workshop", label: "Explore the workshop" };

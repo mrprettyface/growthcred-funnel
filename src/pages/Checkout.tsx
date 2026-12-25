@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate, useSearchParams, Link } from "react-router-dom";
-import { Section, Eyebrow, Faint, Button, cn } from "../components/ui";
+import { Section, Eyebrow, Button, cn } from "../components/ui";
 import { Brand } from "../components/Layout";
 import { WhopPay } from "../components/WhopPay";
 import { Modal } from "../components/Modal";
@@ -187,8 +187,9 @@ export default function CheckoutPage() {
         <form onSubmit={onSubmit} className="rounded-2xl border border-midnight/10 bg-white p-6 md:p-8">
           <Eyebrow>Your details</Eyebrow>
           <h1 className="mt-4 text-2xl md:text-3xl">
-            Almost there. <Faint>Where do we send it?</Faint>
+            Book your one-day online workshop
           </h1>
+          <p className="mt-3">We’ll email your joining details. The R500 setup service is optional.</p>
 
           <div className="mt-6 grid gap-4">
             <div>

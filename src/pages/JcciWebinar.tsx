@@ -163,6 +163,17 @@ export default function JcciWebinar() {
     activeAttribution();
   }, []);
 
+  if (sessionHasPassed()) return (
+    <main className="min-h-screen bg-paper px-6 py-16 text-midnight">
+      <div className="mx-auto max-w-2xl">
+        <Link to="/" className="font-semibold">GrowthCred</Link>
+        <h1 className="mt-14 text-4xl md:text-6xl">Want to hear about the next free AI class?</h1>
+        <p className="my-7 text-lg">The last class has finished. Send us a message with “Next AI class” and tell us which task you’d like to try.</p>
+        <CtaButton />
+        <Link className="mt-8 block underline" to="/brain">Build your business brief for free</Link>
+      </div>
+    </main>
+  );
   return (
     <>
       <WebinarTopBar />

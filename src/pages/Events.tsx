@@ -25,7 +25,7 @@ export default function Events() {
 
   return (
     <>
-      <Header cta={{ to: APPLY, label: "Apply" }} tone="light" />
+      <Header cta={{ to: APPLY, label: "Request a call" }} tone="light" />
       <div aria-hidden="true" className="gc-scroll-progress" />
 
       {/* ---------- Hero ---------- */}

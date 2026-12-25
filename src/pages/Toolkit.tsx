@@ -350,7 +350,7 @@ function Gate({ onUnlock }: { onUnlock: (a: ToolkitAccess) => void }) {
                 <p className="mt-3 border-t border-midnight/10 pt-3 text-center text-sm text-ink">
                   Want us to build your systems instead?{" "}
                   <Link to="/call" className="font-semibold text-midnight underline decoration-gold underline-offset-4 hover:text-gold">
-                    Book a Scoping Call
+                    Request a call
                   </Link>
                   .
                 </p>
@@ -999,7 +999,7 @@ function Vault({ access, onLeave }: { access: ToolkitAccess; onLeave: () => void
                 }}
                 className={cn(PILL, "mt-7 self-start whitespace-nowrap px-6", ON_GOLD_BUTTON)}
               >
-                Apply to work with us <PillArrow />
+                Request a call <PillArrow />
               </Link>
             </Tile>
           </Bento>

@@ -40,12 +40,7 @@ export default function Shop() {
               <ButtonLink href="#tees" className="min-w-[10rem]">
                 See the tees
               </ButtonLink>
-              <Link
-                to="/call"
-                className="font-body text-sm font-semibold text-ink no-underline hover:text-gold"
-              >
-                Or apply for the work →
-              </Link>
+
             </div>
           </div>
         </section>

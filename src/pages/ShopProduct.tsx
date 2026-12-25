@@ -49,7 +49,7 @@ export default function ShopProduct() {
       >
         Skip to content
       </a>
-      <Header tone="light" cta={{ to: product.path, label: "Buy" }} />
+      <Header tone="light" cta={{ to: product.path + "#order", label: "Order" }} />
       <main id="main-content">
         <section id="product" data-tone="light" className="pb-16 pt-8 md:pb-24 md:pt-12">
           <div className="mx-auto w-[min(1120px,calc(100%-2.5rem))]">
@@ -132,7 +132,7 @@ export default function ShopProduct() {
                   </div>
                 </fieldset>
 
-                <BuyButton product={product} size={size} colour={colour} className="mt-7 max-w-md" />
+                <div id="order" className="scroll-mt-24"><BuyButton product={product} size={size} colour={colour} className="mt-7 max-w-md" /></div>
 
                 <p className="mt-10">
                   <Link to={SHOP_PATH} className="text-sm font-semibold text-ink no-underline hover:text-gold">

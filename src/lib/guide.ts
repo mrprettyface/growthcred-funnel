@@ -52,7 +52,7 @@ export const GUIDE = {
   eyebrow: "The AI Implementation Guide",
   heading: "Put AI to work without changing how you work.",
   intro: [
-    "Most AI projects fail at the same point. They ask your business to change first. New software. A new process. A new way of filing things. And a team that has to learn all of it before anything gets faster. So what happens? Most people quietly go back to the old way within a month.",
+    "Start with a document you write each week. Try the method below in a tool your team already uses.",
     "This guide works the other way round. You keep your tools, your process and your people. AI goes into the steps you already do. In the platforms you already have open. One task at a time. Nothing moves until it has proved itself.",
   ],
   steps: [
@@ -138,7 +138,7 @@ export const GUIDE = {
       "Want us to map your bottlenecks, deploy private AI on your documents, or train your staff? Pick your next step below.",
     ],
     links: [
-      { to: "/call", label: "Book a Scoping Call" },
+      { to: "/call", label: "Request a call" },
       { to: "/toolkit", label: "Open the free AI toolkit" },
       { to: "/corporate-ai-training", label: "Corporate AI training" },
       { to: "/workshop", label: "See the R990 owner workshop" },

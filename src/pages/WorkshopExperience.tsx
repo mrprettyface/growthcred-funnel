@@ -95,7 +95,7 @@ const BLOCKS = [
 function BuyButton({ className }: { className?: string }) {
   return (
     <ButtonLink to="/checkout" className={className}>
-      Get my time back <span aria-hidden="true">&#8599;</span>
+      Book the workshop · R990 <span aria-hidden="true">&#8599;</span>
     </ButtonLink>
   );
 }
@@ -130,11 +130,11 @@ export default function WorkshopExperience() {
         <div className="mx-auto max-w-[860px] text-center">
           <Eyebrow dark>One-day online AI workshop · South Africa</Eyebrow>
           <h1 className="mx-auto mt-5 max-w-[14ch] text-4xl text-cream md:text-6xl lg:text-7xl">
-            Same business. <span className="text-gold">10 hours a week back.</span>
+            Bring a task you do <span className="text-gold">every week.</span>
           </h1>
           <p className="mx-auto mt-6 max-w-[48ch] text-lg text-cream/85 md:text-xl">
             {linkPhrase(
-              "Hand over the proposals, follow-ups and admin that eat your week. Built with you in one day, online.",
+              "Build a repeatable way to draft proposals or follow-ups in one live online day. Bring a laptop and a safe example.",
               "proposals",
               "/ai-proposal-automation",
               "dark",
@@ -146,9 +146,10 @@ export default function WorkshopExperience() {
             underneath it. Someone who is not ready to pay has somewhere to go
             that is not the back button. */}
         <div className="mx-auto mt-8 flex max-w-[420px] flex-col gap-3 rounded-2xl border border-cream/20 p-4">
+          <p className="text-sm text-cream">Session details follow registration. <a href="/contact" className="underline">Check dates and tool costs before paying.</a></p>
           <BuyButton className="w-full" />
-          <ButtonLink to="/webinar" variant="outline" className="w-full border-cream/30 text-cream">
-            Sit in on the free class first
+          <ButtonLink to="/contact" variant="outline" className="w-full border-cream/30 text-cream">
+            Ask about the next free class
           </ButtonLink>
         </div>
         <p className="mt-4 text-center font-mono text-[12px] uppercase tracking-[0.14em] text-cream/50">

@@ -147,7 +147,7 @@ export const GEMINI_OVERLAY: Record<string, GeminiOverlay> = {
       "ask": "Check your hours with the admin time calculator or request a scoping chat about your workflow.",
       "cta": {
         "to": "/call",
-        "label": "Ask for a quote"
+        "label": "Request a call"
       }
     },
     "faq": [
@@ -157,11 +157,11 @@ export const GEMINI_OVERLAY: Record<string, GeminiOverlay> = {
       },
       {
         "q": "Does AI automation replace human checking?",
-        "a": "No. A person still checks what goes out so mistakes. Wrong details or sensitive edge cases do not slip through."
+        "a": "No. A person still checks what goes out so mistakes, wrong details or sensitive edge cases do not slip through."
       },
       {
         "q": "How do I know what AI automation costs?",
-        "a": "Costs depend on your workflow, setup, running usage, review. Maintenance rather than a single flat price,. Scope your task first and compare full costs."
+        "a": "Compare setup, usage, review and maintenance costs for one task."
       }
     ],
     "dropFaq": false
@@ -210,7 +210,7 @@ export const GEMINI_OVERLAY: Record<string, GeminiOverlay> = {
             "Testing) separately from running costs (subscriptions, usage, support). You check current pricing for every tool in scope."
           ]
         },
-        "line": "Separate setup from running costs. A low first quote does not hide a heavy monthly bill. You still check the result here.",
+        "line": "Separate setup from running costs. A low first quote does not hide a heavy monthly bill. Review the result before you use it.",
         "figure": {
           "name": "split",
           "alt": "Splitting setup from ongoing usage. Checking live tool prices prevents billing surprises for you",
@@ -232,7 +232,7 @@ export const GEMINI_OVERLAY: Record<string, GeminiOverlay> = {
             "Quality checks and ongoing support before asking for quotes. You compare each workflow on its own merits."
           ]
         },
-        "line": "Exceptions, review and maintenance often cost just as much as your build. You still check the result here.",
+        "line": "Exceptions, review and maintenance often cost just as much as your build. Review the result before you use it.",
         "figure": {
           "name": "list",
           "alt": "True scope depends on data, integrations, volume, failure handling. Upkeep, not tool count alone for you",
@@ -254,7 +254,7 @@ export const GEMINI_OVERLAY: Record<string, GeminiOverlay> = {
             "Human checkpoints and common exceptions. You include one redacted input and one good final output."
           ]
         },
-        "line": "Do not use one project's price to guess another workflow's cost. You still check the result here.",
+        "line": "Do not use one project's price to guess another workflow's cost. Review the result before you use it.",
         "figure": {
           "name": "lock",
           "alt": "A focused brief with a redacted example gives builders a real basis to scope accurately for you",
@@ -276,7 +276,7 @@ export const GEMINI_OVERLAY: Record<string, GeminiOverlay> = {
             "Then weigh net hours against setup and running costs. Test your own assumptions with the calculator. Separate estimates from measured results."
           ]
         },
-        "line": "You keep expected savings apart from measured results. Because time is not automatically revenue. You still check the result here.",
+        "line": "You keep expected savings apart from measured results. Because time is not automatically revenue. Review the result before you use it.",
         "figure": {
           "name": "scale",
           "alt": "Real return depends on what your team does with net hours saved after checking output",
@@ -298,7 +298,7 @@ export const GEMINI_OVERLAY: Record<string, GeminiOverlay> = {
             "Exclusions and change rules upfront. You use those terms to compare quotes and judge delivery."
           ]
         },
-        "line": "You agree what good looks like. What happens on failure before anything is built. You still check the result here.",
+        "line": "You agree what good looks like. What happens on failure before anything is built. Review the result before you use it.",
         "figure": {
           "name": "list",
           "alt": "Clear acceptance criteria protect both sides before development or configuration begins for you",
@@ -308,11 +308,11 @@ export const GEMINI_OVERLAY: Record<string, GeminiOverlay> = {
       }
     ],
     "close": {
-      "line": "You agree what good looks like. What happens on failure before anything is built. You still check the result here.",
+      "line": "You agree what good looks like. What happens on failure before anything is built. Review the result before you use it.",
       "ask": "Send a short workflow description to talk through whether a build or training makes sense.",
       "cta": {
         "to": "/call",
-        "label": "Ask for a quote"
+        "label": "Request a call"
       }
     },
     "faq": [
@@ -349,7 +349,7 @@ export const GEMINI_OVERLAY: Record<string, GeminiOverlay> = {
           "href": "/workshop"
         },
         {
-          "text": "If your proposals cross several people, tools or pricing controls. You can apply for implementation. We scope it. Test it and hand it over while keeping every proposal yours.",
+          "text": "If your proposals cross several people, tools or pricing controls. You can request a call. We scope it. Test it and hand it over while keeping every proposal yours.",
           "phrase": "implementation",
           "href": "/call"
         }
@@ -482,7 +482,7 @@ export const GEMINI_OVERLAY: Record<string, GeminiOverlay> = {
           ],
           "fix": [
             "Take the one-day workshop to build your brief, map inputs.",
-            "You practise a source-bound draft on safe or redacted examples. Apply for implementation when workflows span people, tools, controlled pricing or approvals."
+            "You practise a source-bound draft on safe or redacted examples. Request a call when workflows span people, tools, controlled pricing or approvals."
           ]
         },
         "line": "Every proposal you send stays yours. Whether you build the workflow or have it implemented.",
@@ -536,7 +536,7 @@ export const GEMINI_OVERLAY: Record<string, GeminiOverlay> = {
           "href": "/workshop"
         },
         {
-          "text": "If your workflow spans systems, customer channels or strict permissions and controls. You can apply for implementation and bring your legal. Regulatory and internal requirements to scoping.",
+          "text": "If your workflow spans systems, customer channels or strict permissions and controls. You can request a call and bring your legal. Regulatory and internal requirements to scoping.",
           "phrase": "implementation",
           "href": "/call"
         }
@@ -562,7 +562,7 @@ export const GEMINI_OVERLAY: Record<string, GeminiOverlay> = {
             "You build around real daily operations rather than chasing a flashy demo or bigger tool stack."
           ]
         },
-        "line": "A small system that survives a normal Tuesday beats an impressive demo that needs perfect inputs. You still check the result here.",
+        "line": "A small system that survives a normal Tuesday beats an impressive demo that needs perfect inputs. Review the result before you use it.",
         "figure": {
           "name": "table",
           "alt": "Local fit and clear exception ownership matter more than importing another company's setup for you",
@@ -584,7 +584,7 @@ export const GEMINI_OVERLAY: Record<string, GeminiOverlay> = {
             "Whose data it is. Why it is used, where it goes, who sees it. How long it stays and how updates or deletions work. You test with made-up or redacted examples before real workflows go live."
           ]
         },
-        "line": "A subscription badge does not answer POPIA duties around purpose. Minimisation, safeguards or operators. You still check the result here.",
+        "line": "A subscription badge does not answer POPIA duties around purpose. Minimisation, safeguards or operators. Review the result before you use it.",
         "figure": {
           "name": "lock",
           "alt": "You map personal data flows and safeguards. Connecting live information to any AI tool for you",
@@ -598,15 +598,15 @@ export const GEMINI_OVERLAY: Record<string, GeminiOverlay> = {
         "figureCaption": "Practical channel choices and failure recovery keep workflows steady during signal drops or service downtime.",
         "points": {
           "problem": [
-            "Household internet access does not mean every customer wants another portal or has fibre,.",
+            "Some customers have internet access but still prefer a message to a new portal. Check which channel they actually use.",
             "Ending national loadshedding does not remove local outages. Patchy signal or tool downtime. Pushing unwanted messages or assuming cloud tools run offline breaks reliability. Statistics South Africa reported that 85.6% of households had some form of internet access in 2025. By 4 September 2026, Eskom reported 476 consecutive days without loadshedding."
           ],
           "fix": [
             "You use channels customers actually use with proper permissions.",
-            "Clear opt-outs and human fallback,. You design workflows to pause, queue, alert an owner. Avoid duplicates and reconcile after outages. Do not assume offline cloud execution unless current provider docs confirm it."
+            "Give customers a way to opt out or reach a person. If the connection drops, queue the work, alert the person responsible and check for duplicates when service returns."
           ]
         },
-        "line": "Resilience is still an operating requirement, just not a slogan. You still check the result here.",
+        "line": "Resilience is still an operating requirement, just not a slogan. Review the result before you use it.",
         "figure": {
           "name": "check",
           "alt": "Practical channel choices and failure recovery keep workflows steady during signal drops or service downtime for you",
@@ -628,7 +628,7 @@ export const GEMINI_OVERLAY: Record<string, GeminiOverlay> = {
             "Using workshops for bounded tasks. Specialist builds for multi-system or high-risk workflows. You keep AI preparing inputs and summaries while qualified people check figures. Sources, legal points, advice, deadlines and decisions."
           ]
         },
-        "line": "AI can prepare your work. But people still own your review and the decision. You still check the result here.",
+        "line": "AI can prepare your work. But people still own your review and the decision. Review the result before you use it.",
         "figure": {
           "name": "check",
           "alt": "Clear process ownership and human sign-off keep accountability intact across routine and specialist work for you",
@@ -646,11 +646,11 @@ export const GEMINI_OVERLAY: Record<string, GeminiOverlay> = {
             "Baseline metrics hides flaws behind polished demos. Trying to solve every workflow at once stalls execution."
           ],
           "fix": [
-            "You check work, information, channel, control, resilience and ownership,.",
-            "You measure current time, effort, fixes, failures and delays against pilot metrics. You choose a workshop to map one local workflow safely. Or apply for implementation for multi-tool, customer-facing or controlled workflows."
+            "For each task, list the information it uses, how it reaches the customer, who checks it and what happens if the service fails.",
+            "You measure current time, effort, fixes, failures and delays against pilot metrics. You choose a workshop to map one local workflow safely. Or request a call for multi-tool, customer-facing or controlled workflows."
           ]
         },
-        "line": "You measure the real task before and during a pilot. A polished demo cannot hide a worse process. You still check the result here.",
+        "line": "You measure the real task before and during a pilot. A polished demo cannot hide a worse process. Review the result before you use it.",
         "figure": {
           "name": "list",
           "alt": "Six readiness checks and honest baseline tracking separate working local workflows from demo hype for you",
@@ -660,8 +660,8 @@ export const GEMINI_OVERLAY: Record<string, GeminiOverlay> = {
       }
     ],
     "close": {
-      "line": "You measure the real task before and during a pilot. A polished demo cannot hide a worse process. You still check the result here.",
-      "ask": "Take your workshop to map a local workflow or apply for implementation.",
+      "line": "You measure the real task before and during a pilot. A polished demo cannot hide a worse process. Review the result before you use it.",
+      "ask": "Take your workshop to map a local workflow or request a call.",
       "cta": {
         "to": "/call",
         "label": "Apply"
@@ -678,7 +678,7 @@ export const GEMINI_OVERLAY: Record<string, GeminiOverlay> = {
       },
       {
         "q": "When should I choose a workshop versus an implementation build?",
-        "a": "Choose a workshop for a bounded task your team wants to map. You test on safe examples. Apply for implementation. Your workflow crosses systems, customer channels or strict controls."
+        "a": "Choose a workshop for a bounded task your team wants to map. You test on safe examples. Request a call if your workflow crosses systems, customer channels or strict controls."
       }
     ],
     "dropFaq": false
@@ -715,7 +715,7 @@ export const GEMINI_OVERLAY: Record<string, GeminiOverlay> = {
         "figureCaption": "Clean, separated inputs and redacted tests stop guesses. Cross-client leaks before drafting starts.",
         "points": {
           "problem": [
-            "Missing scope, pricing or terms push drafts toward guessing,.",
+            "If the brief leaves out the scope, price or terms, flag the gap before drafting.",
             "Putting one client's confidential notes into a shared template risks leaks. Testing on live data too early creates avoidable exposure."
           ],
           "fix": [
@@ -723,7 +723,7 @@ export const GEMINI_OVERLAY: Record<string, GeminiOverlay> = {
             "Leaving unknowns as questions and testing with redacted examples. Keep client-specific notes separate from your reusable business brief."
           ]
         },
-        "line": "If something is missing in your inputs. You keep it as a question instead of a confident guess. You still check the result here.",
+        "line": "If something is missing in your inputs. You keep it as a question instead of a confident guess. Review the result before you use it.",
         "figure": {
           "name": "lock",
           "alt": "Clean, separated inputs and redacted tests stop guesses. Cross-client leaks before drafting starts for you",
@@ -745,7 +745,7 @@ export const GEMINI_OVERLAY: Record<string, GeminiOverlay> = {
             "Meeting notes in your house style, marking gaps as questions. For follow-ups, request a brief summary of agreed next steps plus a separate list of uncertain items."
           ]
         },
-        "line": "Tell your draft what not to invent. A guess cannot slip into an email as a promise. You still check the result here.",
+        "line": "Tell your draft what not to invent. A guess cannot slip into an email as a promise. Review the result before you use it.",
         "figure": {
           "name": "list",
           "alt": "Explicit prompt boundaries keep proposal figures. Follow-up commitments tied to real discussions for you",
@@ -767,7 +767,7 @@ export const GEMINI_OVERLAY: Record<string, GeminiOverlay> = {
             "Cost are asked as questions rather than invented. You treat any unverified number or date as a review failure before sending."
           ]
         },
-        "line": "A draft that invents a deadline or discount sounds polished. But only a truthful draft is safe to send. You still check the result here.",
+        "line": "A draft that invents a deadline or discount sounds polished. But only a truthful draft is safe to send. Review the result before you use it.",
         "figure": {
           "name": "split",
           "alt": "Checking drafts against original notes catches invented terms that polished prose can disguise for you",
@@ -789,7 +789,7 @@ export const GEMINI_OVERLAY: Record<string, GeminiOverlay> = {
             "Store your final version clearly and run the pre-send checklist. Time prep, drafting, fixing and review on varied examples including messy ones. Considering automated sends."
           ]
         },
-        "line": "You keep prices, promises and the send button with a person. Your workflow and controls are proven. You still check the result here.",
+        "line": "You keep prices, promises and the send button with a person. Your workflow and controls are proven. Review the result before you use it.",
         "figure": {
           "name": "list",
           "alt": "Pre-send checks and full-cycle timing show real value long. Any sending step is automated for you",
@@ -799,11 +799,11 @@ export const GEMINI_OVERLAY: Record<string, GeminiOverlay> = {
       }
     ],
     "close": {
-      "line": "You keep prices, promises and the send button with a person. Your workflow and controls are proven. You still check the result here.",
+      "line": "You keep prices, promises and the send button with a person. Your workflow and controls are proven. Review the result before you use it.",
       "ask": "Start with a redacted test draft or reach out to map your proposal. Follow-up workflow.",
       "cta": {
         "to": "/call",
-        "label": "Ask for a quote"
+        "label": "Request a call"
       }
     },
     "faq": [
@@ -1076,7 +1076,7 @@ export const GEMINI_OVERLAY: Record<string, GeminiOverlay> = {
       "ask": "Try your free Business Brain builder. Check your draft against your current facts.",
       "cta": {
         "to": "/call",
-        "label": "Ask for a quote"
+        "label": "Request a call"
       }
     },
     "faq": [],
@@ -1086,7 +1086,7 @@ export const GEMINI_OVERLAY: Record<string, GeminiOverlay> = {
     "heading": "Can your staff paste client files into ChatGPT?",
     "article": {
       "pain": "POPIA does not ban every AI use.",
-      "wayOut": "But pasting identifiable client files into an unapproved tool creates real risk. You map what data moves, who handles it,. Where it goes before staff use it.",
+      "wayOut": "Before staff use a tool, map what information it receives, who handles it and where it goes.",
       "learnItems": [
         "You learn why a tool name, paid plan, or privacy toggle does not settle POPIA or confidentiality duties.",
         "You learn how to test tasks safely with de-identified data and approve one clear workflow rule."
@@ -1118,10 +1118,10 @@ export const GEMINI_OVERLAY: Record<string, GeminiOverlay> = {
           ],
           "fix": [
             "You check both POPIA personal information duties and contractual or professional confidentiality rules.",
-            "Strip names, ID numbers, contact details,. Clues first, or test with a made-up example."
+            "Use a fictional example for practice. Leave out names, ID numbers, contact details and clues that could identify a client."
           ]
         },
-        "line": "A client file is not a test prompt,. You check the task before sending real details.",
+        "line": "Test the task with a made-up file first.",
         "figure": {
           "name": "lock",
           "alt": "You check confidentiality duties and remove identifying fields before testing a workflow",
@@ -1161,11 +1161,11 @@ export const GEMINI_OVERLAY: Record<string, GeminiOverlay> = {
             "Guessing what is allowed in an unapproved chat. Letting unverified outputs reach clients or change records creates avoidable mistakes."
           ],
           "fix": [
-            "You name an approving business owner, set allowed data, approved accounts, access, retention,.",
-            "Mistake steps, and state your rule in one line. You test with safe examples, check outputs against sources,. You keep a human approving client-facing or record-changing actions."
+            "Name the person who approves each use. List permitted information, accounts, access rights and retention periods.",
+            "Explain what to do if someone makes a mistake. Practise with safe examples and check each output against its source."
           ]
         },
-        "line": "Set a one-line rule your team can repeat,. You keep human approval on consequential outputs.",
+        "line": "Give staff one rule they can repeat. A person must approve client messages and changes to records.",
         "figure": {
           "name": "table",
           "alt": "Clear boundaries and human sign-off keep daily staff use controlled for you",
@@ -1201,7 +1201,7 @@ export const GEMINI_OVERLAY: Record<string, GeminiOverlay> = {
       "ask": "Get the free AI Implementation Guide to map your workflow. Using real client data.",
       "cta": {
         "to": "/call",
-        "label": "Ask for a quote"
+        "label": "Request a call"
       }
     },
     "dropFaq": false
@@ -1209,7 +1209,7 @@ export const GEMINI_OVERLAY: Record<string, GeminiOverlay> = {
   "/guides/choose-ai-tools-small-business": {
     "heading": "How to choose AI tools for your small business.",
     "article": {
-      "pain": "AI tool lists go stale fast,.",
+      "pain": "Tool lists age quickly. Test one task before paying for a subscription.",
       "wayOut": "Shiny demos rarely match messy daily operations. Score your bottleneck, pick the smallest tool type. And run a ten-example pilot before committing.",
       "learnItems": [
         "You learn how to score bottlenecks, pick the smallest tool category, and use a six-question buying test.",
@@ -1245,7 +1245,7 @@ export const GEMINI_OVERLAY: Record<string, GeminiOverlay> = {
             "What goes in, steps, output, reviewer, and where it breaks. Fix systems of record and settle your process before buying or automating."
           ]
         },
-        "line": "Do not start with a tool list. Start with a measured bottleneck. Settled process. You still check the result here.",
+        "line": "Do not start with a tool list. Start with a measured bottleneck. Settled process. Review the result before you use it.",
         "figure": {
           "name": "tools",
           "alt": "Unsettled processes and scattered records fail faster when automated for you",
@@ -1267,7 +1267,7 @@ export const GEMINI_OVERLAY: Record<string, GeminiOverlay> = {
             "Hands-on minutes, delay, rework rate, and impact when late or wrong. Check that someone on your team can judge quality consistently before shopping."
           ]
         },
-        "line": "A short bottleneck blocking sales can cost more than a long task. You still check the result here.",
+        "line": "A short bottleneck blocking sales can cost more than a long task. Review the result before you use it.",
         "figure": {
           "name": "lock",
           "alt": "You measure frequency, delay, rework, and team review ability before picking software",
@@ -1289,7 +1289,7 @@ export const GEMINI_OVERLAY: Record<string, GeminiOverlay> = {
             "Workflow automation for predictable routing, or system of record for current status. You check current docs and contracts using six questions: Fit. Context, Control, Visibility, Data, and Exit."
           ]
         },
-        "line": "You pick the smallest tool category that fits,. Verify current terms and exit options. You still check the result here.",
+        "line": "Choose the simplest tool that does the job. Check the current terms and how you can move your work elsewhere.",
         "figure": {
           "name": "tools",
           "alt": "You match the smallest tool type to the job. Verify fit, control, data, and exit terms for you",
@@ -1300,28 +1300,28 @@ export const GEMINI_OVERLAY: Record<string, GeminiOverlay> = {
       {
         "title": "A ten-example pilot proves whether effort drops without losing control for you",
         "paragraphs": [],
-        "figureCaption": "Real examples, exception logs,. A fallback plan show if a workflow truly helps.",
+        "figureCaption": "Keep one caption only. “Test with real examples, record exceptions and agree what the team will do if the tool fails.”",
         "points": {
           "problem": [
             "Fast outputs that cause rework, hide failures.",
             "Or rely on one enthusiast are not real wins. Launching without clear owners, failure logs. Or a manual fallback leaves teams stuck when things go wrong."
           ],
           "fix": [
-            "You test ten real examples, including ordinary, messy,.",
-            "Awkward cases, and track setup, run, fix, and review time. Set owner, reviewer, good output, forbidden actions, exception logging. And a manual fallback before testing."
+            "Use ten examples, including routine work and awkward exceptions. Count the time spent setting up, running, correcting and reviewing each one.",
+            "Agree who checks the result and how the team will finish the job manually if needed."
           ]
         },
-        "line": "You keep a workflow only if total effort or delay drops. Quality and control hold. You still check the result here.",
+        "line": "You keep a workflow only if total effort or delay drops. Quality and control hold. Review the result before you use it.",
         "figure": {
           "name": "check",
-          "alt": "Real examples, exception logs,. A fallback plan show if a workflow truly helps for you",
-          "caption": "Real examples, exception logs,. A fallback plan show if a workflow truly helps.",
+          "alt": "Keep one caption only. “Test with real examples, record exceptions and agree what the team will do if the tool fails.”",
+          "caption": "Keep one caption only. “Test with real examples, record exceptions and agree what the team will do if the tool fails.”",
           "motion": "bubble"
         }
       }
     ],
     "close": {
-      "line": "You keep a workflow only if total effort or delay drops. Quality and control hold. You still check the result here.",
+      "line": "You keep a workflow only if total effort or delay drops. Quality and control hold. Review the result before you use it.",
       "ask": "Choose a workshop to build your first controlled workflow or request a compatibility. Scope check for implementation.",
       "cta": {
         "to": "/workshop",
@@ -1335,7 +1335,7 @@ export const GEMINI_OVERLAY: Record<string, GeminiOverlay> = {
     "heading": "Free marketing tools to check before you pay.",
     "article": {
       "pain": "Many business owners pay for tools that free options already cover.",
-      "wayOut": "You check free tools by question first,. Remember that reporting tools do not do the follow-up work.",
+      "wayOut": "Choose the question first. A report can show where leads drop out. Someone still needs to follow up.",
       "learnItems": [
         "You learn which free tools help answer competitor, search, site, local listing, and reporting questions.",
         "Why free reporting tools still leave manual follow-up on your desk, and how to address that bottleneck."
@@ -1363,11 +1363,11 @@ export const GEMINI_OVERLAY: Record<string, GeminiOverlay> = {
         "points": {
           "problem": [
             "Buying paid tools before checking what competitors run.",
-            "What people search, or where visitors drop off wastes budget. Tool terms and limits change often,. Old advice or assumptions can catch you out."
+            "Find out what people search for and where they leave your site. Check current tool limits before increasing your budget."
           ],
           "fix": [
             "You use ad libraries, Wayback Machine, and Trustpilot for competitor and history checks.",
-            "Plus search and site tools like Search Console, Analytics, Clarity, and PageSpeed. You check current terms and limits yourself,. Answer real customer search questions on your site."
+            "Check how people find your site and where they struggle. Use their search questions to improve the page."
           ]
         },
         "line": "You start with free tools and current terms before paying for extra software.",
@@ -1388,8 +1388,8 @@ export const GEMINI_OVERLAY: Record<string, GeminiOverlay> = {
             "And scattered metrics make decisions harder. Collecting dashboards without a clear question does not fix slow responses or missed enquiries."
           ],
           "fix": [
-            "Set up and check local listings like Google Business Profile, Bing Places,.",
-            "Apple Business Connect, plus directories and merchant tools. You keep existing reporting, tag,. Studio numbers in one view. Such as Search Console, Analytics, and Looker Studio."
+            "Check your entries on Google Business Profile, Bing Places and Apple Business Connect.",
+            "Bring the figures you already track into one view. For example, compare search clicks with enquiries on the same landing page."
           ]
         },
         "line": "Clear local listings and organised numbers give you a cleaner baseline than extra subscriptions.",
@@ -1450,7 +1450,7 @@ export const GEMINI_OVERLAY: Record<string, GeminiOverlay> = {
       "ask": "Start with the free tools on your list, and talk to GrowthCred. Quoting and follow-up still land on you.",
       "cta": {
         "to": "/call",
-        "label": "Ask for a quote"
+        "label": "Request a call"
       }
     },
     "faq": [],
@@ -1677,12 +1677,12 @@ export const GEMINI_OVERLAY: Record<string, GeminiOverlay> = {
         "figureCaption": "Written rules power faster drafts while keeping final sign-off in your hands.",
         "points": {
           "problem": [
-            "Intake, fee rules, precedents,.",
-            "Chasing habits live scattered across people and files. Waiting days for proposals and weeks for billing slows cash coming in."
+            "Intake notes, fee rules, precedents and payment reminders often sit in different files or with different people.",
+            "Waiting days for proposals and weeks for billing slows cash coming in."
           ],
           "fix": [
-            "You write down intake, fee rules, precedents,.",
-            "Billing triggers once for your system. Draft time entries, invoices, reminders, and proposals for quick practitioner approval."
+            "Record how the firm opens a matter, calculates fees, uses precedents and decides when to bill. A practitioner checks each draft.",
+            "Draft time entries, invoices, reminders, and proposals for quick practitioner approval."
           ]
         },
         "line": "You stop doing the prep work and start approving it.",
@@ -1718,7 +1718,7 @@ export const GEMINI_OVERLAY: Record<string, GeminiOverlay> = {
     ],
     "close": {
       "line": "You are the lawyer. The system prepares, and you decide.",
-      "ask": "Want us to scope how your firm's billing and intake workflow runs? Apply to start.",
+      "ask": "Want us to scope how your firm's billing and intake workflow runs? Tell us about one task.",
       "cta": {
         "to": "/call",
         "label": "Apply"
@@ -1780,7 +1780,7 @@ export const GEMINI_OVERLAY: Record<string, GeminiOverlay> = {
         "points": {
           "problem": [
             "Guessing prices, discounts, or lead times creates risky promises customers hold you to.",
-            "Re-explaining your same rules every Monday wastes time across quotes and proposals."
+            "Explaining the same rules every Monday wastes time across quotes and proposals."
           ],
           "fix": [
             "Draft quotes from your price list and written rules on size.",
@@ -1805,8 +1805,8 @@ export const GEMINI_OVERLAY: Record<string, GeminiOverlay> = {
             "Customers expect accurate delivery dates and firm commitments on bulk orders."
           ],
           "fix": [
-            "You keep final approval on price, lead time,.",
-            "Commitments with you before anything goes out. Have a person send your quote after checking the drafted lines."
+            "You approve the price, lead time and any commitments. A person checks the final lines and sends the quote.",
+            "Have a person send your quote after checking the drafted lines."
           ]
         },
         "line": "The quote can leave your desk. The price does not leave your hands.",
@@ -1842,10 +1842,10 @@ export const GEMINI_OVERLAY: Record<string, GeminiOverlay> = {
     ],
     "close": {
       "line": "Start with one product line you quote every week.",
-      "ask": "Want us to look at one product line with you? You ask for an audit.",
+      "ask": "Want us to look at one product line with you? Start with an example from your week.",
       "cta": {
         "to": "/call",
-        "label": "Ask for a quote"
+        "label": "Request a call"
       }
     },
     "dropFaq": true
@@ -1882,7 +1882,7 @@ export const GEMINI_OVERLAY: Record<string, GeminiOverlay> = {
         "points": {
           "problem": [
             "Buying hardware or tools first ignores personal information.",
-            "Confidentiality duties in client files. Unchecked connected tools, storage,. Access can pull in data your task never needed."
+            "Check connected tools, storage and permissions. A connection may expose information the task does not need."
           ],
           "fix": [
             "You list the information in the task.",
@@ -1952,7 +1952,7 @@ export const GEMINI_OVERLAY: Record<string, GeminiOverlay> = {
           ],
           "fix": [
             "You test one recurring task on sample data without personal information.",
-            "Then get sign-off before approved data. Record chosen controls, measure improvements,. Recheck them whenever data or workflows change."
+            "Get approval before using client information. Record the controls you chose, measure the result and review the controls whenever the data or task changes."
           ]
         },
         "line": "You start with a sample without personal information. And get sign-off before approved data.",
@@ -1969,7 +1969,7 @@ export const GEMINI_OVERLAY: Record<string, GeminiOverlay> = {
       "ask": "Want a clear view of how a workflow handles information. Changing tools. Review the workflow with your lawyer. Reach out if you want to map the process.",
       "cta": {
         "to": "/call",
-        "label": "Ask for a quote"
+        "label": "Request a call"
       }
     },
     "dropFaq": false
@@ -2068,10 +2068,10 @@ export const GEMINI_OVERLAY: Record<string, GeminiOverlay> = {
     ],
     "close": {
       "line": "A client file is not a test prompt.",
-      "ask": "Want help mapping one workflow before legal sign-off? Ask for an audit, with your lawyer reviewing the legal call.",
+      "ask": "Want help mapping one workflow before legal sign-off? Your lawyer reviews the decision. We can help you map the work.",
       "cta": {
         "to": "/call",
-        "label": "Ask for a quote"
+        "label": "Request a call"
       }
     },
     "dropFaq": true
@@ -2135,7 +2135,7 @@ export const GEMINI_OVERLAY: Record<string, GeminiOverlay> = {
         "points": {
           "problem": [
             "Another hire still needs your way of doing the job.",
-            "So they pull it out of you one question at a time. Repeating what you already know is an easy trap,. Ignoring it leaves your next hire starting from zero."
+            "If the answers stay in your head, you’ll teach the same lesson again next month. Capture the first week of one role and track how often new hires need help."
           ],
           "fix": [
             "You write the job down once instead of re-explaining it every few months.",
@@ -2219,10 +2219,10 @@ export const GEMINI_OVERLAY: Record<string, GeminiOverlay> = {
     ],
     "close": {
       "line": "You start with one role, write the first week down. And measure your days yourself.",
-      "ask": "Want us to start with one role? You ask for an audit.",
+      "ask": "Want us to start with one role? Start with an example from your week.",
       "cta": {
         "to": "/call",
-        "label": "Ask for a quote"
+        "label": "Request a call"
       }
     },
     "faq": [],

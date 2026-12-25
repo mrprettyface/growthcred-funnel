@@ -194,8 +194,8 @@ export function CostCalculator({ linkQuotes = false }: { linkQuotes?: boolean })
               </div>
             </div>
 
-            <ButtonLink to="/checkout" className="mt-5 w-full">
-              Get my time back <span aria-hidden="true">&#8599;</span>
+            <ButtonLink to="/workshop" className="mt-5 w-full">
+              See workshop details <span aria-hidden="true">&#8599;</span>
             </ButtonLink>
           </div>
         </div>

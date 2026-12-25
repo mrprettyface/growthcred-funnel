@@ -40,7 +40,7 @@ export default function FaqPage() {
                 data-direct-answer
                 className="mt-5 max-w-[58ch] rounded-[1.25rem] border-l-4 border-midnight/25 bg-white/90 px-5 py-4 text-base font-semibold leading-snug text-midnight md:text-[1.0625rem]"
               >
-                Plain answers on private AI, POPIA, pricing, timelines, and our guarantee. No hype. Every answer matches how we actually deliver.
+                Start with the call, the cost and what happens next. Then check how your team would use private AI.
               </p>
               <div className="mt-7 flex flex-wrap gap-2">
                 {FAQ_HUB_GROUPS.map((group) => (
@@ -122,7 +122,7 @@ export default function FaqPage() {
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-4">
             <PillLink to="/call" className={ON_GOLD_BUTTON}>
-              Apply to work with us
+              Request a call
             </PillLink>
             <ButtonLink to="/workshop" variant="ghostLight">
               Explore the R990 workshop
