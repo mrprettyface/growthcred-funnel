@@ -50,6 +50,14 @@ export const FAQ: { q: string; a: string }[] = [
     a: "No. This is practical workplace training, not an accredited qualification, and no accreditation is claimed.",
   },
   {
+    q: "Do you offer AI literacy or AI awareness training for employees?",
+    a: "Yes. Our corporate AI training is hands-on AI literacy training for employees. Your staff practise on the reports, proposals and SOPs they already write. We also train sales teams, finance teams, managers and leaders on their own documents.",
+  },
+  {
+    q: "Can you train our team on ChatGPT or Microsoft Copilot?",
+    a: "Yes. We train on the platform you have approved, such as ChatGPT, Microsoft Copilot, Claude or Gemini. Your people learn it on their own documents, inside your company accounts.",
+  },
+  {
     q: "How much does corporate AI training cost in South Africa?",
     a: "We quote per employee after a baseline. There is no published per-head price. The R990 workshop is a separate one-day session for owners. It is not the team price.",
   },

@@ -40,7 +40,7 @@ const openings: Record<string, Opening> = {
     }
   },
   "/ai-consulting-south-africa": {
-    "intro": "Which part of your week still depends on you? We map that job, build a working system and train your team to use it.",
+    "intro": "AI consulting in South Africa should leave you with a working system. We map where your week goes, build your own private AI around that work and train your team to run it.",
     "heading": "AI consulting for owner-led South African firms",
     "action": {
       "to": "/call",
@@ -306,8 +306,8 @@ const openings: Record<string, Opening> = {
     "intro": "Enter your weekly hours and hourly rate to estimate the value of that time over 48 working weeks.",
     "heading": "What is your admin time worth?",
     "action": {
-      "to": "/workshop",
-      "label": "See workshop details"
+      "to": "/call",
+      "label": "Request a call"
     }
   },
   "/guides/free-marketing-tools-before-you-buy": {

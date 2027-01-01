@@ -130,6 +130,7 @@ const NAV = [
         links: [
           { to: "/ai-for-law-firms", label: "Law firms", blurb: "Faster drafts. Your lawyers still sign off." },
           { to: "/ai-for-financial-services", label: "Financial services", blurb: "Prepared work, with the adviser in charge." },
+          { to: "/ai-for-accountants", label: "Accounting firms", blurb: "Client letters and proposals, drafted for your check." },
           { to: "/ai-for-waste-management", label: "Waste management", blurb: "Trucks, compliance and contracts, organised." },
           { to: "/ai-for-beauty-and-cosmetics", label: "Beauty and cosmetics", blurb: "Orders, bookings and brand content." },
           { to: "/ai-for-events", label: "Event companies", blurb: "Posters, pages and promo. See Fumba's weekend." },
@@ -399,7 +400,7 @@ const FOOTER: { title: string; links: [string, string][] }[] = [
     title: "Services",
     links: [
       ["/", "The Command Core"],
-      ["/ai-consulting-south-africa", "AI consulting"],
+      ["/ai-consulting-south-africa", "AI consulting in South Africa"],
       ["/ai-automation-south-africa", "AI automation"],
       ["/ai-proposal-automation", "Proposal automation"],
       ["/ai-follow-up-automation", "Follow-up automation"],
@@ -418,6 +419,7 @@ const FOOTER: { title: string; links: [string, string][] }[] = [
     title: "Industries",
     links: [
       ["/ai-for-financial-services", "Financial services"],
+      ["/ai-for-accountants", "Accounting firms"],
       ["/ai-for-law-firms", "Law firms"],
       ["/ai-for-waste-management", "Waste management"],
       ["/ai-for-beauty-and-cosmetics", "Beauty & cosmetics"],

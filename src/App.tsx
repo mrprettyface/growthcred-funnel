@@ -246,6 +246,7 @@ export default function App() {
           />
           <Route path="/jcci" element={<Navigate to="/toolkit" replace />} />
           <Route path="/intensive" element={<Navigate to="/call" replace />} />
+          <Route path="/ai-work-audit" element={<Navigate to="/call" replace />} />
           <Route
             path="/ai-implementation-guide"
             element={
