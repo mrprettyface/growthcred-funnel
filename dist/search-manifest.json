@@ -11,8 +11,8 @@
     },
     {
       "path": "/private-ai",
-      "title": "Private AI South Africa: Own Your Intelligence | GrowthCred",
-      "description": "Your own AI, on your own equipment, set up around your business. Why firms are moving AI in-house, what owning costs, and when it's the wrong call.",
+      "title": "Private AI for Business in South Africa | GrowthCred",
+      "description": "Private AI for business: your own AI, on your own equipment or on-premise, set up around your firm. Why firms move AI in-house, and what owning costs.",
       "index": true,
       "published": "2026-09-29",
       "modified": "2026-09-29",
@@ -116,7 +116,7 @@
     },
     {
       "path": "/ai-consulting-south-africa",
-      "title": "AI Consulting in South Africa | GrowthCred",
+      "title": "AI Consulting South Africa: Working Systems, Not Slide Decks",
       "description": "AI consulting for South African owner-led firms. We find where your week goes, build your own private AI around it, and train your team. Rosebank, Joburg.",
       "index": true,
       "modified": "2026-12-24",
@@ -355,11 +355,20 @@
     },
     {
       "path": "/ai-for-law-firms",
-      "title": "AI Automation for Law Firms in South Africa | GrowthCred",
-      "description": "Practical AI workflows for South African law firms: controlled intake, matter summaries, chronologies and client updates with practitioner verification.",
+      "title": "AI for Law Firms and Lawyers in South Africa | GrowthCred",
+      "description": "AI for law firms and lawyers in South Africa: controlled intake, matter summaries, chronologies and client updates. Your practitioner still checks each draft.",
       "index": true,
       "modified": "2026-12-24",
       "file": "ai-for-law-firms.html",
+      "prerendered": true
+    },
+    {
+      "path": "/ai-for-accountants",
+      "title": "AI for Accountants and Accounting Firms in SA | GrowthCred",
+      "description": "AI for accountants and accounting firms in South Africa. Draft client letters, proposals and document lists from files you approve. Your accountant signs off.",
+      "index": true,
+      "modified": "2027-01-01",
+      "file": "ai-for-accountants.html",
       "prerendered": true
     },
     {
@@ -469,8 +478,8 @@
     },
     {
       "path": "/guides/staff-chatgpt-client-files-popia",
-      "title": "Staff, ChatGPT and Client Files under POPIA | GrowthCred",
-      "description": "You suspect staff already paste client files into ChatGPT. POPIA gives no blanket yes. Read the checks, then have a lawyer review your own workflow.",
+      "title": "Staff AI Policy for ChatGPT and Client Files | GrowthCred",
+      "description": "Give staff a clear rule for client files and ChatGPT. Build a draft staff AI policy, then have a lawyer review your own workflow. Not legal advice.",
       "index": true,
       "modified": "2026-10-25",
       "published": "2026-10-25",
@@ -489,8 +498,8 @@
     },
     {
       "path": "/quote-engine",
-      "title": "AI Quote Automation & Quote Engine (SA) | GrowthCred",
-      "description": "A Quote Engine drafts PPE and uniform quotes from your price list and your rules. You approve every price and every send. Request a call.",
+      "title": "AI Quoting Software and Quote Automation (SA) | GrowthCred",
+      "description": "AI quoting software built for your firm. A Quote Engine drafts quotes from your price list and rules. You approve every price and every send.",
       "index": true,
       "modified": "2026-10-25",
       "file": "quote-engine.html",
@@ -498,8 +507,8 @@
     },
     {
       "path": "/company-brain",
-      "title": "Company Brain: Answers From Your Files | GrowthCred",
-      "description": "A Company Brain answers your team from your own files, on equipment you control. It shows the source. You decide who can ask. Request a call.",
+      "title": "Company Knowledge Base AI: Answers From Files | GrowthCred",
+      "description": "A company knowledge base AI that answers your team from your own files, on equipment you control. It shows the source. You decide who can ask.",
       "index": true,
       "modified": "2026-10-25",
       "file": "company-brain.html",
@@ -507,8 +516,8 @@
     },
     {
       "path": "/new-hire-trainer",
-      "title": "AI Staff Onboarding & SOP Assistant | GrowthCred",
-      "description": "A New Hire Trainer teaches one role from your scripts and calls. It stays inside the business. You still sign off. Ask us for a quote.",
+      "title": "New Hire Training and AI Staff Onboarding | GrowthCred",
+      "description": "New hire training without you in the chair. A New Hire Trainer teaches one role from your scripts and calls. It stays in the business. You sign off.",
       "index": true,
       "modified": "2026-10-25",
       "file": "new-hire-trainer.html",
@@ -525,8 +534,8 @@
     },
     {
       "path": "/tools/admin-time-calculator",
-      "title": "Free Admin Time & Cost Calculator (ZAR) | GrowthCred",
-      "description": "Calculate what repetitive admin costs your business in rands per year. Move the hours and hourly rate sliders to see your annual admin cost. Free, no signup.",
+      "title": "Admin Cost Calculator: What Admin Costs You in Rands",
+      "description": "See what repetitive admin costs your business each year in rands. Set your hours and hourly rate. Free, no signup. Then ask us to audit your biggest bottleneck.",
       "index": true,
       "modified": "2026-12-24",
       "file": "tools/admin-time-calculator.html",
@@ -554,8 +563,8 @@
     },
     {
       "path": "/tools/ai-seat-cost-calculator",
-      "title": "AI Seat Cost: ChatGPT, Claude & Copilot | GrowthCred",
-      "description": "Compare official ChatGPT, Claude, and Microsoft Copilot prices in rands for 5, 20, and 50 seats. Edit USD/ZAR and VAT assumptions. Updated Dec 2026.",
+      "title": "AI Seat Cost in Rands: ChatGPT, Claude and Copilot",
+      "description": "See what ChatGPT, Claude and Copilot seats cost your team each year in rands, for 5, 20 and 50 seats. Change the exchange rate and VAT to match your bill.",
       "index": true,
       "modified": "2026-12-24",
       "file": "tools/ai-seat-cost-calculator.html",
@@ -620,10 +629,10 @@
     },
     {
       "path": "/webinar",
-      "title": "Free AI Webinar for SA Owners, 18 November | GrowthCred",
-      "description": "Free live webinar with JCCI on Wednesday 18 November at 18:00 SAST: how to set up AI that already knows your business, so it does your repeat work for you.",
+      "title": "Free AI Class for SA Business Owners | GrowthCred",
+      "description": "Hear when the next free GrowthCred AI class runs. Learn how to set up AI that already knows your business, so it does your repeat work for you.",
       "index": true,
-      "modified": "2026-11-11",
+      "modified": "2027-01-01",
       "file": "webinar.html",
       "prerendered": true
     },
@@ -768,6 +777,7 @@
     "/class": "/webinar",
     "/tools/content-compass": "/resources",
     "/jcci": "/toolkit",
-    "/intensive": "/call"
+    "/intensive": "/call",
+    "/ai-work-audit": "/call"
   }
 }

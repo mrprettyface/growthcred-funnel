@@ -89,6 +89,9 @@ export default function Corporate() {
                     {HERO.headlineMark}
                   </span>
                 </h1>
+                <p className="mt-6 max-w-[52ch] text-xl font-semibold leading-snug text-midnight md:text-2xl">
+                  Can your team draft its next report faster?
+                </p>
                 <p data-direct-answer className="mt-6 max-w-[58ch] rounded-[1.25rem] bg-white/85 px-5 py-4 text-base leading-relaxed text-midnight">
                   {HERO.answer}
                 </p>

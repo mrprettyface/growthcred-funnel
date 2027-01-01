@@ -29,8 +29,8 @@ export const ROI_ANCHOR = "#roi";
 export const HERO = {
   eyebrow: "Corporate AI training",
   /** One static <h1>: "Every employee. Every report. 3× faster." */
-  headlineLead: "Can your team draft its next report",
-  headlineMark: "faster?",
+  headlineLead: "Corporate AI training for teams in",
+  headlineMark: "South Africa.",
   answer: CORPORATE_ANSWER,
   sub: "We aim for a threefold improvement in drafting speed. Your team measures the result on its own work.",
   cta: "Request a team proposal",

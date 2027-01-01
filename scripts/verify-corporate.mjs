@@ -38,7 +38,9 @@ function pageProblems(html) {
   const body = text(main);
   const h1s = [...html.matchAll(/<h1[\s>][\s\S]*?<\/h1>/g)].map((m) => text(m[0]));
   if (h1s.length !== 1) out.push(`${h1s.length} h1`);
-  else if (!/3× faster/.test(h1s[0])) out.push(`h1 does not carry the 3× promise: ${h1s[0]}`);
+  else if (h1s[0] !== "Corporate AI training for teams in South Africa.") out.push(`h1 is not the approved 1 Jan 2027 H1: ${h1s[0]}`);
+  // 1 Jan 2027: the old question H1 stays as the line directly under the new H1.
+  if (!/<\/h1>\s*<p[^>]*>\s*Can your team draft its next report faster\?\s*<\/p>/.test(html)) out.push("the question line under the h1 is missing");
   for (const id of SECTIONS) if (!new RegExp(`<section[^>]*\\bid="${id}"`).test(main)) out.push(`missing section #${id}`);
 
   const scenes = new Set([...main.matchAll(/data-scene="([a-z]+)"/g)].map((m) => m[1]));

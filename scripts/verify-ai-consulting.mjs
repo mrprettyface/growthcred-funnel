@@ -19,7 +19,7 @@ const privacy = await read("dist/privacy.html");
 const checkout = await read("dist/checkout.html");
 const sitemap = await read("dist/sitemap.xml");
 
-assert.equal(title(page), "AI Consulting in South Africa | GrowthCred");
+assert.equal(title(page), "AI Consulting South Africa: Working Systems, Not Slide Decks");
 assert.equal(desc(page), "AI consulting for South African owner-led firms. We find where your week goes, build your own private AI around it, and train your team. Rosebank, Joburg.");
 assert.match(page, /<h1[^>]*>AI consulting that ends in working systems, not a slide deck\.<\/h1>/);
 const body = text(page);

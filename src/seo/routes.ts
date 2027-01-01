@@ -15,7 +15,7 @@ export const SHARE_IMAGE_ALT = "GrowthCred: Private AI for South African owners.
 export type RouteMeta = {path:string; title:string; description:string; index:boolean; canonical?:string; modified?:string; published?:string};
 export const ROUTES: RouteMeta[] = [
   {path:"/",title:"GrowthCred | Private AI Implementation in South Africa",description:"Private AI prepares the routine work. Your people sign it off. Own your intelligence and take on more without adding headcount. Request a call.",index:true,modified:"2026-12-25"},
-  {path:PRIVATE_AI_PATH,title:"Private AI South Africa: Own Your Intelligence | GrowthCred",description:"Your own AI, on your own equipment, set up around your business. Why firms are moving AI in-house, what owning costs, and when it's the wrong call.",index:true,published:"2026-09-29",modified:"2026-09-29"},
+  {path:PRIVATE_AI_PATH,title:"Private AI for Business in South Africa | GrowthCred",description:"Private AI for business: your own AI, on your own equipment or on-premise, set up around your firm. Why firms move AI in-house, and what owning costs.",index:true,published:"2026-09-29",modified:"2026-09-29"},
   {path:CORPORATE_PATH,title:"Corporate AI Training for Teams in South Africa | GrowthCred",description:"Hands-on corporate AI training for South African teams in Johannesburg or online. Staff practise on real reports and SOPs, not videos. Priced per employee.",index:true,published:"2026-09-25",modified:"2026-12-23"},
   {path:"/shop",title:"GrowthCred Shop | Tees Printed in South Africa",description:"GC Mark, Dream and FREE WiFi tees from GrowthCred. Printed on demand in South Africa. Ships in 5 to 7 working days. S to 3XL.",index:true,published:"2026-11-25",modified:"2026-11-25"},
   {path:"/shop/gc-mark-tee",title:"GC Mark Tee R549 | GrowthCred Shop South Africa",description:"Black heavyweight tee with the GrowthCred chest mark. R549. Printed on demand in South Africa. Sizes S to 3XL. Official photos.",index:true,published:"2026-11-25",modified:"2026-11-26"},
@@ -26,7 +26,7 @@ export const ROUTES: RouteMeta[] = [
   {path:"/contact",title:"Contact GrowthCred | AI Training & Automation, Johannesburg",description:"Contact GrowthCred in Johannesburg about online AI workshops, team training requests or business automation. Email and WhatsApp contact options.",index:true,modified:REVIEWED},
   {path:"/ai-for-events",title:"AI for Event Companies: Posters & Websites | GrowthCred",description:"Fumba Productions hosted a VIP suite for J. Cole at FNB Stadium. GrowthCred made the posters with AI and built the website. See how the weekend turned out.",index:true,published:"2026-12-14",modified:"2026-12-14"},
   {path:FAQ_HUB_PATH,title:"AI Implementation & Private AI FAQ (SA) | GrowthCred",description:"Plain answers to the questions South African business owners ask before buying private AI, automation or corporate AI training.",index:true,published:FAQ_HUB_PUBLISHED,modified:FAQ_HUB_PUBLISHED},
-  {path:"/webinar",title:`Free AI Webinar for SA Owners, ${WEBINAR.shortWhen} | GrowthCred`,description:`Free live webinar with JCCI on ${WEBINAR.dayLabel} at ${WEBINAR.timeLabel}: how to set up AI that already knows your business, so it does your repeat work for you.`,index:true,modified:"2026-11-11"},
+  {path:"/webinar",title:"Free AI Class for SA Business Owners | GrowthCred",description:"Hear when the next free GrowthCred AI class runs. Learn how to set up AI that already knows your business, so it does your repeat work for you.",index:true,modified:"2027-01-01"},
   {path:"/class",title:"Free Online AI Class | GrowthCred",description:"Register for our next online AI class.",index:false,canonical:"/webinar"},
   /* The two outcomes of the registration form. Not indexed: they are the inside
      of a funnel, and a thank-you page in search results is a dead end. */
@@ -43,7 +43,7 @@ export const ROUTES: RouteMeta[] = [
   {path:"/privacy",title:"Privacy | GrowthCred",description:"How GrowthCred uses what you type into our forms, who can see it, and how to ask us about your information. We never see your card number.",index:false},
   {path:"/refunds",title:"Refunds | GrowthCred",description:"Read GrowthCred’s refunds policy and contact us with questions.",index:false},
 ];
-export const ALIASES: Record<string,string> = {"/agency":"/ai-automation-south-africa", "/webinar-plain":"/webinar", "/class":"/webinar", "/tools/content-compass":"/resources", "/jcci":"/toolkit", "/intensive":"/call"};
+export const ALIASES: Record<string,string> = {"/agency":"/ai-automation-south-africa", "/webinar-plain":"/webinar", "/class":"/webinar", "/tools/content-compass":"/resources", "/jcci":"/toolkit", "/intensive":"/call", "/ai-work-audit":"/call"};
 export const normalizePath = (p:string) => p.replace(/\/+$/, "") || "/";
 export function routeMeta(path:string): RouteMeta {
   const clean=normalizePath(path);

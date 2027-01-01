@@ -1,0 +1,1 @@
+import{a9 as e}from"./index-Vcs1n6m6.js";function o(t,n={}){const a={event:`gc_${t}`,...n,ts:new Date().toISOString()};typeof window<"u"&&(window.dataLayer=window.dataLayer??[],window.dataLayer.push(a),e(t,n))}export{o as t};
