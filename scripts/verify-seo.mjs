@@ -17,10 +17,14 @@ function validPage(html,route){
  assert.ok(html.includes(route.title.replaceAll('&','&amp;')),route.path+' title');
  assert.match(html,/<meta name="description" content="[^"]+"/);
  assert.ok(html.includes(`href="https://growthcred.co.za${route.canonical??route.path}"`),route.path+' canonical');
- assert.match(html,/<meta property="og:image" content="https:\/\/growthcred\.co\.za\/images\/search-share\.png\?v=2" \/>/);
- assert.match(html,/<meta property="og:image:width" content="1200" \/><meta property="og:image:height" content="630" \/>/);
- assert.match(html,/<meta name="twitter:card" content="summary_large_image" \/>/);
- assert.match(html,/<meta name="twitter:image" content="https:\/\/growthcred\.co\.za\/images\/search-share\.png\?v=2" \/>/);
+ assert.match(html,/<meta property="og:image" content="https:\/\/growthcred\.co\.za\/images\/search-share\.png\?v=2"\s*\/>/,route.path+' og:image');
+ assert.match(html,/<meta property="og:image:type" content="image\/png"\s*\/>/,route.path+' og:image:type');
+ assert.match(html,/<meta property="og:image:width" content="1200"\s*\/>/,route.path+' og:image:width');
+ assert.match(html,/<meta property="og:image:height" content="630"\s*\/>/,route.path+' og:image:height');
+ assert.match(html,/<meta property="og:image:alt" content="[^"]+"\s*\/>/,route.path+' og:image:alt');
+ assert.match(html,/<meta name="twitter:card" content="summary_large_image"\s*\/>/,route.path+' twitter:card');
+ assert.match(html,/<meta name="twitter:image" content="https:\/\/growthcred\.co\.za\/images\/search-share\.png\?v=2"\s*\/>/,route.path+' twitter:image');
+ assert.match(html,/<meta name="twitter:image:alt" content="[^"]+"\s*\/>/,route.path+' twitter:image:alt');
  const json=html.match(/<script id="site-schema" type="application\/ld\+json">([\s\S]*?)<\/script>/);assert.ok(json,route.path+' schema');
  const schema=JSON.parse(json[1]);assert.equal(schema['@context'],'https://schema.org');assert.ok(schema['@graph'].length>=4);
  /* No invented proof in markup. AggregateRating and Review are banned outright:
@@ -76,10 +80,12 @@ for(const key of ['the-drain','the-outcome'])for(const v of imageManifest[key]){
 // Favicon: Google shows a grey globe unless it can fetch a square raster icon
 // that is a multiple of 48px, linked from the homepage and served from the site.
 const pngSize=buf=>({w:buf.readUInt32BE(16),h:buf.readUInt32BE(20)});
+const shareCard=await readFile('dist/images/search-share.png');
+assert.equal(shareCard.subarray(1,4).toString(),'PNG','search-share.png is not a PNG');
+assert.deepEqual(pngSize(shareCard),{w:1200,h:630},'search-share.png must be 1200x630');
 const iconOk=buf=>buf.subarray(1,4).toString()==='PNG'&&pngSize(buf).w===pngSize(buf).h&&pngSize(buf).w%48===0;
 {const bad=Buffer.alloc(24);bad.write('\x89PNG',0,'latin1');bad.writeUInt32BE(50,16);bad.writeUInt32BE(50,20);assert.ok(!iconOk(bad),'favicon size rule cannot fail');}
 for(const icon of ['/favicon-48x48.png','/favicon-96x96.png','/icon-192.png'])assert.ok(iconOk(await readFile('dist'+icon)),icon+' is not a square PNG in a multiple of 48px');
-const shareCard=await readFile('dist/images/search-share.png');assert.equal(shareCard.subarray(1,4).toString(),'PNG','search-share.png is not a PNG');assert.deepEqual(pngSize(shareCard),{w:1200,h:630},'search-share.png must be 1200x630');
 const ico=await readFile('dist/favicon.ico');assert.equal(ico.readUInt16BE(0),0);assert.equal(ico.readUInt16LE(2),1,'favicon.ico is not an icon file');
 for(const route of manifest.routes){const html=await read('dist/'+route.file);assert.match(html,/<link rel="icon" href="\/favicon\.ico" sizes="48x48"/,route.path+' does not link the favicon');}
 assert.match(home,/"logo":\{"@type":"ImageObject","url":"https:\/\/growthcred\.co\.za\/icon-512\.png"/,'Organization logo is not the raster mark');
